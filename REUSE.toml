@@ -1,0 +1,9 @@
+version = 1
+SPDX-PackageName = "docs"
+SPDX-PackageSupplier = "Murus contributors <https://github.com/MurusHV/docs>"
+SPDX-PackageDownloadLocation = "https://github.com/MurusHV/docs"
+
+[[annotations]]
+path = "avp-zh/automotive-virtual-platform-specification-zh.md"
+SPDX-FileCopyrightText = "SOAFEE Hypervisor Working Group and Murus contributors"
+SPDX-License-Identifier = "CC-BY-NC-SA-4.0"
