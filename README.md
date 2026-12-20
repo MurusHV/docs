@@ -4,6 +4,8 @@
 
 本仓库存放 Murus 项目中采用 **CC BY-NC-SA 4.0** 许可的独立文档，与 Apache-2.0 的 `murus` 代码仓库分离。当前正本为 **AVPS（Automotive Virtual Platform Specification）中文整理版**。
 
+> 工作区包含 `murus`、`guests`、`service-vm`、`manifest`、`docs`、`review` 六个仓库；完整的仓库下载、工具链准备、guest 工件构建与验证命令见 [`manifest/README.md`](../manifest/README.md)。本仓库只保存独立许可文档，不参与代码构建。
+
 > 许可边界：本仓库内容为 CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享 4.0 国际），**禁止商业使用**，且不得并入 Apache-2.0 的 `murus` 仓库。详见下文「许可与署名」。
 
 ## 当前内容
