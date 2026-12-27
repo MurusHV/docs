@@ -1,0 +1,689 @@
+[primacy] psci
+[primacy] smc
+[guest1] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[guest2] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[guest2] Linux version 6.18.68 (murus@murus-builder) (aarch64-unknown-linux-gnu-gcc (GCC) 15.2.0, GNU ld (GNU Binutils) 2.45) #4 SMP 2026[guest2] -12-19 00:00:00 UTC
+[guest2] Machine model: Murus Virtual Machine
+[guest2] earlycon: pl11 at MMIO 0x000000000a003000 (options '115200n8')
+[guest1] Linux version 6.18.68 (murus@murus-builder) (aarch64-unknown-linux-gnu-gcc (GCC) 15.2.0, GNU ld (GNU Binutils) 2.45) #4 SMP 2026[guest1] -12-19 00:00:00 UTC
+[guest1] Machine model: Murus Virtual Machine
+[guest1] earlycon: pl11 at MMIO 0x000000000a002000 (options '115200n8')
+[guest2] printk: legacy bootconsole [pl11] enabled
+[guest1] printk: legacy bootconsole [pl11] enabled
+[guest1] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[guest1] Zone ranges:
+[guest1]   DMA      [mem 0x0000000068000000-0x0000000077ffffff]
+[guest1]   DMA32    empty
+[guest1]   Normal   empty
+[guest1] Movable zone start for each node
+[guest1] Early memory node ranges
+[guest1]   node   0: [mem 0x0000000068000000-0x0000000077ffffff]
+[guest1] Initmem setup node 0 [mem 0x0000000068000000-0x0000000077ffffff]
+[guest1] psci: probing for conduit method from DT.
+[guest1] psci: PSCIv1.0 detected in firmware.
+[guest1] psci: Using standard PSCI v0.2 function IDs
+[guest1] psci: MIGRATE_INFO_TYPE not supported.
+[guest1] psci: SMC Calling Convention v1.0
+[guest1] percpu: Embedded 14 pages/cpu s27416 r0 d29928 u57344
+[guest1] Detected PIPT I-cache on CPU0
+[guest1] CPU features: detected: GICv3 CPU interface
+[guest1] CPU features: detected: Spectre-v2
+[guest1] CPU features: detected: Spectre-v4
+[guest1] CPU features: detected: Spectre-BHB
+[guest1] alternatives: applying boot alternatives
+[guest1] Kernel command line: console=ttyAMA0,115200 earlycon rdinit=/init murus.ipc_test=1 root=/dev/vda
+[guest1] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[guest1] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[guest1] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[guest1] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[guest1] software IO TLB: area num 1.
+[guest2] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[guest1] software IO TLB: mapped [mem 0x0000000077eb8000-0x0000000077ef8000] (0MB)
+[guest1] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[guest2] Zone ranges:
+[guest1] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[guest2]   DMA      [mem 0x0000000078000000-0x00000000b7ffffff]
+[guest2]   DMA32    empty
+[guest2]   Normal   empty
+[guest2] Movable zone start for each node
+[guest2] Early memory node ranges
+[guest2]   node   0: [mem 0x0000000078000000-0x00000000b7ffffff]
+[guest1] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[guest2] Initmem setup node 0 [mem 0x0000000078000000-0x00000000b7ffffff]
+[guest1] rcu: Hierarchical RCU implementation.
+[guest1] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1.
+[guest1] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[guest1] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[guest1] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[guest1] GICv3: 988 SPIs implemented
+[guest2] psci: probing for conduit method from DT.
+[guest2] psci: PSCIv1.0 detected in firmware.
+[guest2] psci: Using standard PSCI v0.2 function IDs
+[guest1] GICv3: 0 Extended SPIs implemented
+[guest2] psci: MIGRATE_INFO_TYPE not supported.
+[guest2] psci: SMC Calling Convention v1.0
+[guest1] Root IRQ handler: gic_handle_irq
+[guest1] GICv3: GICv3 features: 16 PPIs
+[guest2] percpu: Embedded 14 pages/cpu s27416 r0 d29928 u57344
+[guest1] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[guest2] Detected PIPT I-cache on CPU0
+[guest2] CPU features: detected: GICv3 CPU interface
+[guest2] CPU features: detected: Spectre-v2
+[guest2] CPU features: detected: Spectre-v4
+[guest2] CPU features: detected: Spectre-BHB
+[guest2] alternatives: applying boot alternatives
+[guest2] Kernel command line: console=ttyAMA0,115200 earlycon rdinit=/init murus.ipc_test=1 root=/dev/vda
+[guest2] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[guest2] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[service] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[guest1] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+[guest2] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[service] Linux version 6.18.68 (murus@murus-builder) (aarch64-unknown-linux-gnu-gcc (GCC) 15.2.0, GNU ld (GNU Binutils) 2.45) #4 SMP 2026[service] -12-19 00:00:00 UTC
+[guest2] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+[service] Machine model: Murus Virtual Machine
+[guest1] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[guest2] software IO TLB: area num 2.
+[guest1] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[service] earlycon: pl11 at MMIO 0x000000000a001000 (options '115200n8')
+[guest2] software IO TLB: mapped [mem 0x00000000b6b00000-0x00000000b6c00000] (1MB)
+[service] printk: legacy bootconsole [pl11] enabled
+[guest2] Built 1 zonelists, mobility grouping on.  Total pages: 262144
+[guest1] arch_timer: cp15 timer running at 62.50MHz (virt).
+[guest2] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[service] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[guest1] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[service] Zone ranges:
+[service]   DMA      [mem 0x0000000058000000-0x0000000067ffffff]
+[service]   DMA32    empty
+[service]   Normal   empty
+[service] Movable zone start for each node
+[guest1] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[service] Early memory node ranges
+[guest2] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[guest2] rcu: Hierarchical RCU implementation.
+[guest2] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=2.
+[guest2] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[service]   node   0: [mem 0x0000000058000000-0x0000000067ffffff]
+[guest2] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[service] Initmem setup node 0 [mem 0x0000000058000000-0x0000000067ffffff]
+[guest2] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[guest1] Console: colour dummy device 80x25
+[guest1] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[guest2] GICv3: 988 SPIs implemented
+[service] psci: probing for conduit method from DT.
+[guest1] pid_max: default: 32768 minimum: 301
+[service] psci: PSCIv1.0 detected in firmware.
+[guest2] GICv3: 0 Extended SPIs implemented
+[service] psci: Using standard PSCI v0.2 function IDs
+[guest2] Root IRQ handler: gic_handle_irq
+[service] psci: MIGRATE_INFO_TYPE not supported.
+[guest2] GICv3: GICv3 features: 16 PPIs
+[service] psci: SMC Calling Convention v1.0
+[guest1] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[guest2] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[service] percpu: Embedded 14 pages/cpu s27416 r0 d29928 u57344
+[guest1] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[service] Detected PIPT I-cache on CPU0
+[service] CPU features: detected: GICv3 CPU interface
+[service] CPU features: detected: Spectre-v2
+[service] CPU features: detected: Spectre-v4
+[service] CPU features: detected: Spectre-BHB
+[service] alternatives: applying boot alternatives
+[guest2] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+[service] Kernel command line: console=ttyAMA0,115200 earlycon rdinit=/init murus.role=service murus.virtio=0xb000000 murus.virtio_notify=[service] 0xc000000 murus.peer_ram=0x68000000:0x10000000 murus.virtio=0xb001000 murus.virtio_notify=0xc001000 murus.peer_ram=0x68000000:0x[guest2] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[service] 10000000 murus.virtio=0xb002000 murus.virtio_notify=0xc002000 murus.peer_ram=0x68000000:0x10000000
+[guest1] rcu: Hierarchical SRCU implementation.
+[guest2] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[service] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[guest1] rcu: 	Max phase no-delay instances is 1000.
+[service] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[guest1] smp: Bringing up secondary CPUs ...
+[service] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[service] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[service] software IO TLB: area num 1.
+[guest1] smp: Brought up 1 node, 1 CPU
+[guest1] SMP: Total of 1 processors activated.
+[guest1] CPU: All CPU(s) started at EL1
+[guest2] arch_timer: cp15 timer running at 62.50MHz (virt).
+[guest1] CPU features: detected: 32-bit EL0 Support
+[service] software IO TLB: mapped [mem 0x0000000067eb9000-0x0000000067ef9000] (0MB)
+[guest2] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[service] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[service] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[service] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[guest1] CPU features: detected: CRC32 instructions
+[guest2] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[guest2] Console: colour dummy device 80x25
+[service] rcu: Hierarchical RCU implementation.
+[guest2] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[guest2] pid_max: default: 32768 minimum: 301
+[service] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1.
+[guest1] alternatives: applying system-wide alternatives
+[service] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[guest2] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[service] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[service] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[guest2] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[guest1] Memory: 242744K/262144K available (5120K kernel code, 700K rwdata, 1024K rodata, 5248K init, 260K bss, 17948K reserved, 0K cma-r[service] GICv3: 988 SPIs implemented
+[guest1] eserved)
+[service] GICv3: 0 Extended SPIs implemented
+[service] Root IRQ handler: gic_handle_irq
+[service] GICv3: GICv3 features: 16 PPIs
+[service] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[guest2] rcu: Hierarchical SRCU implementation.
+[service] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+[guest2] rcu: 	Max phase no-delay instances is 1000.
+[guest2] smp: Bringing up secondary CPUs ...
+[service] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[guest1] devtmpfs: initialized
+[service] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[service] arch_timer: cp15 timer running at 62.50MHz (virt).
+[service] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[guest2] Detected PIPT I-cache on CPU1
+[guest1] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[service] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[guest1] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[guest2] GICv3: CPU1: found redistributor 1 region 0:0x00000000080c0000
+[service] Console: colour dummy device 80x25
+[guest2] CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+[guest1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[guest2] smp: Brought up 1 node, 2 CPUs
+[guest1] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[service] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[service] pid_max: default: 32768 minimum: 301
+[guest1] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[guest1] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[guest2] SMP: Total of 2 processors activated.
+[guest2] CPU: All CPU(s) started at EL1
+[guest2] CPU features: detected: 32-bit EL0 Support
+[service] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[guest2] CPU features: detected: CRC32 instructions
+[guest1] ASID allocator initialised with 65536 entries
+[guest1] Serial: AMBA PL011 UART driver
+[service] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[guest2] alternatives: applying system-wide alternatives
+[guest1] a002000.pl011: ttyAMA0 at MMIO 0xa002000 (irq = 13, base_baud = 0) is a PL011 rev0
+[guest1] printk: console [ttyAMA0] enabled
+[guest1] printk: console [ttyAMA0] enabled
+[guest1] printk: legacy bootconsole [pl11] disabled
+[guest1] printk: legacy bootconsole [pl11] disabled
+[service] rcu: Hierarchical SRCU implementation.
+[service] rcu: 	Max phase no-delay instances is 1000.
+[service] smp: Bringing up secondary CPUs ...
+[service] smp: Brought up 1 node, 1 CPU
+[service] SMP: Total of 1 processors activated.
+[service] CPU: All CPU(s) started at EL1
+[service] CPU features: detected: 32-bit EL0 Support
+[service] CPU features: detected: CRC32 instructions
+[service] alternatives: applying system-wide alternatives
+[guest1] pps_core: LinuxPPS API ver. 1 registered
+[guest1] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[guest1] PTP clock support registered
+[guest1] vgaarb: loaded
+[guest1] clocksource: Switched to clocksource arch_sys_counter
+[service] Memory: 242748K/262144K available (5120K kernel code, 700K rwdata, 1024K rodata, 5248K init, 260K bss, 17944K reserved, 0K cma-r[service] eserved)
+[service] devtmpfs: initialized
+[guest2] Memory: 1010652K/1048576K available (5120K kernel code, 700K rwdata, 1024K rodata, 5248K init, 260K bss, 33760K reserved, 0K cma[guest2] -reserved)
+[guest1] NET: Registered PF_INET protocol family
+[guest1] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[guest1] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[guest1] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[service] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[service] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[guest1] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[guest1] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[guest1] TCP: Hash tables configured (established 2048 bind 2048)
+[guest1] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[guest2] devtmpfs: initialized
+[guest1] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[guest1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[guest1] PCI: CLS 0 bytes, default 64
+[service] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[service] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[service] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[service] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[guest1] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+[service] ASID allocator initialised with 65536 entries
+[service] Serial: AMBA PL011 UART driver
+[guest2] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[guest2] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[service] a001000.pl011: ttyAMA0 at MMIO 0xa001000 (irq = 13, base_baud = 0) is a PL011 rev0
+[service] printk: console [ttyAMA0] enabled
+[service] printk: console [ttyAMA0] enabled
+[service] printk: legacy bootconsole [pl11] disabled
+[service] printk: legacy bootconsole [pl11] disabled
+[guest2] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[guest2] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[service] pps_core: LinuxPPS API ver. 1 registered
+[service] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[service] PTP clock support registered
+[service] vgaarb: loaded
+[service] clocksource: Switched to clocksource arch_sys_counter
+[guest2] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[guest2] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[service] NET: Registered PF_INET protocol family
+[service] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[guest2] ASID allocator initialised with 65536 entries
+[service] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[service] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[guest2] Serial: AMBA PL011 UART driver
+[service] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[service] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[service] TCP: Hash tables configured (established 2048 bind 2048)
+[service] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[service] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[service] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[service] PCI: CLS 0 bytes, default 64
+[service] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+[service] pci-host-generic c0000000.pcie: host bridge /pcie@c0000000 ranges:
+[service] pci-host-generic c0000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[service] pci-host-generic c0000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[service] pci-host-generic c0000000.pcie:      MEM 0x00e0000000..0x00efffffff -> 0x8000000000
+[guest2] a003000.pl011: ttyAMA0 at MMIO 0xa003000 (irq = 13, base_baud = 0) is a PL011 rev0
+[guest2] printk: console [ttyAMA0] enabled
+[guest2] printk: console [ttyAMA0] enabled
+[service] pci-host-generic c0000000.pcie: ECAM at [mem 0xc0000000-0xcfffffff] for [bus 00-ff]
+[service] pci-host-generic c0000000.pcie: PCI host bridge to bus 0000:00
+[service] pci_bus 0000:00: root bus resource [bus 00-ff]
+[service] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[service] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[guest2] printk: legacy bootconsole [pl11] disabled
+[guest2] printk: legacy bootconsole [pl11] disabled
+[service] pci_bus 0000:00: root bus resource [mem 0xe0000000-0xefffffff] (bus address [0x8000000000-0x800fffffff])
+[service] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[service] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[service] pci 0000:00:01.0: BAR 0 [io  0x0000-0x007f]
+[service] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[service] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[service] pci 0000:00:02.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[service] pci 0000:00:02.0: BAR 0 [io  0x0000-0x001f]
+[service] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[service] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[service] pci 0000:00:02.0: ROM [mem 0x00000000-0x0003ffff pref]
+[service] pci 0000:00:03.0: [1af4:1003] type 00 class 0x078000 conventional PCI endpoint
+[service] pci 0000:00:03.0: BAR 0 [io  0x0000-0x003f]
+[service] pci 0000:00:03.0: BAR 1 [mem 0x00000000-0x00000fff]
+[service] pci 0000:00:03.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[service] pci 0000:00:02.0: ROM [mem 0x10000000-0x1003ffff pref]: assigned
+[service] pci 0000:00:01.0: BAR 4 [mem 0xe0000000-0xe0003fff 64bit pref]: assigned
+[service] pci 0000:00:02.0: BAR 4 [mem 0xe0004000-0xe0007fff 64bit pref]: assigned
+[service] pci 0000:00:03.0: BAR 4 [mem 0xe0008000-0xe000bfff 64bit pref]: assigned
+[service] pci 0000:00:01.0: BAR 1 [mem 0x10040000-0x10040fff]: assigned
+[service] pci 0000:00:02.0: BAR 1 [mem 0x10041000-0x10041fff]: assigned
+[service] pci 0000:00:03.0: BAR 1 [mem 0x10042000-0x10042fff]: assigned
+[service] pci 0000:00:01.0: BAR 0 [io  0x1000-0x107f]: assigned
+[guest2] pps_core: LinuxPPS API ver. 1 registered
+[service] pci 0000:00:03.0: BAR 0 [io  0x1080-0x10bf]: assigned
+[guest2] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[guest2] PTP clock support registered
+[service] pci 0000:00:02.0: BAR 0 [io  0x10c0-0x10df]: assigned
+[service] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[guest2] vgaarb: loaded
+[service] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[service] pci_bus 0000:00: resource 6 [mem 0xe0000000-0xefffffff]
+[service] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[guest2] clocksource: Switched to clocksource arch_sys_counter
+[service] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[service] virtio-pci 0000:00:03.0: enabling device (0000 -> 0003)
+[service] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[service] virtio_blk virtio0: [vda] 8704 512-byte logical blocks (4.46 MB/4.25 MiB)
+[service] NET: Registered PF_INET6 protocol family
+[service] Segment Routing with IPv6
+[service] In-situ OAM (IOAM) with IPv6
+[service] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[service] NET: Registered PF_PACKET protocol family
+[service] NET: Registered PF_VSOCK protocol family
+[service] clk: Disabling unused clocks
+[service] Freeing unused kernel memory: 5248K
+[service] Run /init as init process
+[guest2] NET: Registered PF_INET protocol family
+[guest2] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[guest2] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+[guest2] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[service] linux booted
+[guest2] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[service] starting /usr/bin/murus-service
+[guest2] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[service] [murus-service] starting
+[guest2] TCP: Hash tables configured (established 8192 bind 8192)
+[service] [murus-service] regs blk=0xb000000 net=0xb001000 vsock=0xb002000 notify blk=0xc000000 net=0xc001000 vsock=0xc002000 peer=0x68000[service] 000:268435456
+[guest2] UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+[service] virtio_net virtio1 eth0: entered promiscuous mode
+[guest2] UDP-Lite hash table entries: 512 (order: 3, 32768 bytes, linear)
+[service] [murus-service] host net backend eth0
+[guest2] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[guest2] PCI: CLS 0 bytes, default 64
+[service] [murus-service] host vsock backend /dev/vport2p1
+[service] [murus-service] host blk backend /dev/vda
+[guest2] workingset: timestamp_bits=62 max_order=18 bucket_order=0
+[guest2] NET: Registered PF_INET6 protocol family
+[guest2] Segment Routing with IPv6
+[guest2] In-situ OAM (IOAM) with IPv6
+[guest2] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[guest2] NET: Registered PF_PACKET protocol family
+[guest2] NET: Registered PF_VSOCK protocol family
+[guest2] clk: Disabling unused clocks
+[service] [murus-service] blk q0 ready num=256 desc=0x6932c000 avail=0x6932d000 used=0x6932e000
+[guest1] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[guest1] virtio_blk virtio0: [vda] 131072 512-byte logical blocks (67.1 MB/64.0 MiB)
+[guest2] Freeing unused kernel memory: 5248K
+[guest2] Run /init as init process
+[service] [murus-service] net q0 ready num=256 desc=0x69384000 avail=0x69385000 used=0x69386000
+[service] [murus-service] net q1 ready num=256 desc=0x6a114000 avail=0x6a115000 used=0x6a116000
+[service] [murus-service] net q2 ready num=256 desc=0x6a118000 avail=0x6a119000 used=0x6a11a000
+[guest1] NET: Registered PF_INET6 protocol family
+[guest1] Segment Routing with IPv6
+[guest1] In-situ OAM (IOAM) with IPv6
+[guest1] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[guest1] NET: Registered PF_PACKET protocol family
+[service] [murus-service] vsock q0 ready num=256 desc=0x6a140000 avail=0x6a141000 used=0x6a142000
+[service] [murus-service] vsock q1 ready num=256 desc=0x6a144000 avail=0x6a145000 used=0x6a146000
+[service] [murus-service] vsock q2 ready num=256 desc=0x6a148000 avail=0x6a149000 used=0x6a14a000
+[guest1] NET: Registered PF_VSOCK protocol family
+[guest1] clk: Disabling unused clocks
+[guest1] Freeing unused kernel memory: 5248K
+[guest1] Run /init as init process
+[guest2] linux booted
+[guest2] linux ipc test
+[primacy] ipc recv c3 m3-c3
+[guest2] [ipc-linux] send PASS channel=3 to=0
+[guest1] EXT4-fs (vda): mounting ext2 file system using the ext4 subsystem
+[guest1] EXT4-fs (vda): mounted filesystem 4bd8e6f5-c641-6d3c-1d9a-f93668daf0c6 r/w without journal. Quota mode: disabled.
+[guest1] switching to virtio-blk rootfs /dev/vda
+[guest1] linux booted
+[guest1] net test: PASS
+[guest1] vsock ok
+[guest1] vsock test: PASS
+[guest1] linux ipc test
+[primacy] ipc sent c0
+[guest1] [ipc-linux] recv PASS channel=0 from=0
+[primacy] ipc sent c2
+[primacy] guest
+[guest2] [ipc-linux] recv PASS channel=2 from=0
+[guest1] [ipc-linux] recv PASS channel=5 from=3
+[primacy] ipc recv c1 m2-c1
+[guest2] [ipc-linux] recv PASS channel=4 from=2
+[guest1] [ipc-linux] send PASS channel=1 to=0
+[guest1] [ipc-linux] send PASS channel=4 to=3
+[guest2] [ipc-linux] send PASS channel=5 to=2
+[guest1] linux ipc test exit 0
+[guest2] linux ipc test exit 0
+[guest1] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[guest1] Linux version 6.18.68 (murus@murus-builder) (aarch64-unknown-linux-gnu-gcc (GCC) 15.2.0, GNU ld (GNU Binutils) 2.45) #4 SMP 2026[guest1] -12-19 00:00:00 UTC
+[guest1] Machine model: Murus Virtual Machine
+[guest1] earlycon: pl11 at MMIO 0x000000000a002000 (options '115200n8')
+[guest1] printk: legacy bootconsole [pl11] enabled
+[guest1] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[guest1] Zone ranges:
+[guest1]   DMA      [mem 0x0000000068000000-0x0000000077ffffff]
+[guest1]   DMA32    empty
+[guest1]   Normal   empty
+[guest1] Movable zone start for each node
+[guest1] Early memory node ranges
+[guest1]   node   0: [mem 0x0000000068000000-0x0000000077ffffff]
+[guest1] Initmem setup node 0 [mem 0x0000000068000000-0x0000000077ffffff]
+[guest1] psci: probing for conduit method from DT.
+[guest1] psci: PSCIv1.0 detected in firmware.
+[guest1] psci: Using standard PSCI v0.2 function IDs
+[guest1] psci: MIGRATE_INFO_TYPE not supported.
+[guest1] psci: SMC Calling Convention v1.0
+[guest1] percpu: Embedded 14 pages/cpu s27416 r0 d29928 u57344
+[guest1] Detected PIPT I-cache on CPU0
+[guest1] CPU features: detected: GICv3 CPU interface
+[guest1] CPU features: detected: Spectre-v2
+[guest1] CPU features: detected: Spectre-v4
+[guest1] CPU features: detected: Spectre-BHB
+[guest1] alternatives: applying boot alternatives
+[guest1] Kernel command line: console=ttyAMA0,115200 earlycon rdinit=/init murus.ipc_test=1 root=/dev/vda
+[guest1] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[guest1] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[guest1] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[guest1] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[guest1] software IO TLB: area num 1.
+[guest1] software IO TLB: mapped [mem 0x0000000077eb8000-0x0000000077ef8000] (0MB)
+[guest1] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[guest1] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[guest1] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[guest1] rcu: Hierarchical RCU implementation.
+[guest1] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1.
+[guest1] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[guest1] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[guest1] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[guest1] GICv3: 988 SPIs implemented
+[guest1] GICv3: 0 Extended SPIs implemented
+[guest1] Root IRQ handler: gic_handle_irq
+[guest1] GICv3: GICv3 features: 16 PPIs
+[guest1] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[guest1] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+[guest1] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[guest1] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[guest1] arch_timer: cp15 timer running at 62.50MHz (virt).
+[guest1] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[guest1] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[guest1] Console: colour dummy device 80x25
+[guest1] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[guest1] pid_max: default: 32768 minimum: 301
+[guest1] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[guest1] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[guest1] rcu: Hierarchical SRCU implementation.
+[guest1] rcu: 	Max phase no-delay instances is 1000.
+[guest1] smp: Bringing up secondary CPUs ...
+[guest1] smp: Brought up 1 node, 1 CPU
+[guest1] SMP: Total of 1 processors activated.
+[guest1] CPU: All CPU(s) started at EL1
+[guest1] CPU features: detected: 32-bit EL0 Support
+[guest1] CPU features: detected: CRC32 instructions
+[guest1] alternatives: applying system-wide alternatives
+[guest1] Memory: 242744K/262144K available (5120K kernel code, 700K rwdata, 1024K rodata, 5248K init, 260K bss, 17948K reserved, 0K cma-r[guest1] eserved)
+[guest1] devtmpfs: initialized
+[guest1] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[guest1] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[guest1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[guest1] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[guest1] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[guest1] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[guest1] ASID allocator initialised with 65536 entries
+[guest1] Serial: AMBA PL011 UART driver
+[guest1] a002000.pl011: ttyAMA0 at MMIO 0xa002000 (irq = 13, base_baud = 0) is a PL011 rev0
+[guest1] printk: console [ttyAMA0] enabled
+[guest1] printk: console [ttyAMA0] enabled
+[guest1] printk: legacy bootconsole [pl11] disabled
+[guest1] printk: legacy bootconsole [pl11] disabled
+[guest1] pps_core: LinuxPPS API ver. 1 registered
+[guest1] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[guest1] PTP clock support registered
+[guest1] vgaarb: loaded
+[guest1] clocksource: Switched to clocksource arch_sys_counter
+[guest1] NET: Registered PF_INET protocol family
+[guest1] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[guest1] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[guest1] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[guest1] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[guest1] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[guest1] TCP: Hash tables configured (established 2048 bind 2048)
+[guest1] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[guest1] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[guest1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[guest1] PCI: CLS 0 bytes, default 64
+[guest1] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+[guest1] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[service] [murus-service] blk q0 ready num=256 desc=0x6932c000 avail=0x6932d000 used=0x6932e000
+[guest1] virtio_blk virtio0: [vda] 131072 512-byte logical blocks (67.1 MB/64.0 MiB)
+[service] [murus-service] net q0 ready num=256 desc=0x69384000 avail=0x69385000 used=0x69386000
+[service] [murus-service] net q1 ready num=256 desc=0x6a114000 avail=0x6a115000 used=0x6a116000
+[service] [murus-service] net q2 ready num=256 desc=0x6a118000 avail=0x6a119000 used=0x6a11a000
+[guest1] NET: Registered PF_INET6 protocol family
+[guest1] Segment Routing with IPv6
+[guest1] In-situ OAM (IOAM) with IPv6
+[guest1] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[guest1] NET: Registered PF_PACKET protocol family
+[service] [murus-service] vsock q0 ready num=256 desc=0x6a140000 avail=0x6a141000 used=0x6a142000
+[service] [murus-service] vsock q1 ready num=256 desc=0x6a144000 avail=0x6a145000 used=0x6a146000
+[service] [murus-service] vsock q2 ready num=256 desc=0x6a158000 avail=0x6a159000 used=0x6a15a000
+[guest1] NET: Registered PF_VSOCK protocol family
+[guest1] clk: Disabling unused clocks
+[guest1] Freeing unused kernel memory: 5248K
+[guest1] Run /init as init process
+[guest1] EXT4-fs (vda): mounting ext2 file system using the ext4 subsystem
+[guest1] EXT4-fs (vda): warning: mounting unchecked fs, running e2fsck is recommended
+[guest1] EXT4-fs (vda): mounted filesystem 4bd8e6f5-c641-6d3c-1d9a-f93668daf0c6 r/w without journal. Quota mode: disabled.
+[guest1] switching to virtio-blk rootfs /dev/vda
+[guest1] linux booted
+[guest1] net test: PASS
+[service] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[service] Linux version 6.18.68 (murus@murus-builder) (aarch64-unknown-linux-gnu-gcc (GCC) 15.2.0, GNU ld (GNU Binutils) 2.45) #4 SMP 2026[service] -12-19 00:00:00 UTC
+[service] Machine model: Murus Virtual Machine
+[service] earlycon: pl11 at MMIO 0x000000000a001000 (options '115200n8')
+[service] printk: legacy bootconsole [pl11] enabled
+[service] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[service] Zone ranges:
+[service]   DMA      [mem 0x0000000058000000-0x0000000067ffffff]
+[service]   DMA32    empty
+[service]   Normal   empty
+[service] Movable zone start for each node
+[service] Early memory node ranges
+[service]   node   0: [mem 0x0000000058000000-0x0000000067ffffff]
+[service] Initmem setup node 0 [mem 0x0000000058000000-0x0000000067ffffff]
+[service] psci: probing for conduit method from DT.
+[service] psci: PSCIv1.0 detected in firmware.
+[service] psci: Using standard PSCI v0.2 function IDs
+[service] psci: MIGRATE_INFO_TYPE not supported.
+[service] psci: SMC Calling Convention v1.0
+[service] percpu: Embedded 14 pages/cpu s27416 r0 d29928 u57344
+[service] Detected PIPT I-cache on CPU0
+[service] CPU features: detected: GICv3 CPU interface
+[service] CPU features: detected: Spectre-v2
+[service] CPU features: detected: Spectre-v4
+[service] CPU features: detected: Spectre-BHB
+[service] alternatives: applying boot alternatives
+[service] Kernel command line: console=ttyAMA0,115200 earlycon rdinit=/init murus.role=service murus.virtio=0xb000000 murus.virtio_notify=[service] 0xc000000 murus.peer_ram=0x68000000:0x10000000 murus.virtio=0xb001000 murus.virtio_notify=0xc001000 murus.peer_ram=0x68000000:0x[service] 10000000 murus.virtio=0xb002000 murus.virtio_notify=0xc002000 murus.peer_ram=0x68000000:0x10000000
+[service] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[service] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[service] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[service] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[service] software IO TLB: area num 1.
+[service] software IO TLB: mapped [mem 0x0000000067eb9000-0x0000000067ef9000] (0MB)
+[service] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[service] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[service] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[service] rcu: Hierarchical RCU implementation.
+[service] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1.
+[service] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[service] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[service] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[service] GICv3: 988 SPIs implemented
+[service] GICv3: 0 Extended SPIs implemented
+[service] Root IRQ handler: gic_handle_irq
+[service] GICv3: GICv3 features: 16 PPIs
+[service] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[service] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+[service] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[service] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[service] arch_timer: cp15 timer running at 62.50MHz (virt).
+[service] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[service] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[service] Console: colour dummy device 80x25
+[service] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[service] pid_max: default: 32768 minimum: 301
+[service] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[service] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[service] rcu: Hierarchical SRCU implementation.
+[service] rcu: 	Max phase no-delay instances is 1000.
+[service] smp: Bringing up secondary CPUs ...
+[service] smp: Brought up 1 node, 1 CPU
+[service] SMP: Total of 1 processors activated.
+[service] CPU: All CPU(s) started at EL1
+[service] CPU features: detected: 32-bit EL0 Support
+[service] CPU features: detected: CRC32 instructions
+[service] alternatives: applying system-wide alternatives
+[service] Memory: 242748K/262144K available (5120K kernel code, 700K rwdata, 1024K rodata, 5248K init, 260K bss, 17944K reserved, 0K cma-r[service] eserved)
+[service] devtmpfs: initialized
+[service] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[service] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[service] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[service] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[service] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[service] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[service] ASID allocator initialised with 65536 entries
+[service] Serial: AMBA PL011 UART driver
+[service] a001000.pl011: ttyAMA0 at MMIO 0xa001000 (irq = 13, base_baud = 0) is a PL011 rev0
+[service] printk: console [ttyAMA0] enabled
+[service] printk: console [ttyAMA0] enabled
+[service] printk: legacy bootconsole [pl11] disabled
+[service] printk: legacy bootconsole [pl11] disabled
+[service] pps_core: LinuxPPS API ver. 1 registered
+[service] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[service] PTP clock support registered
+[service] vgaarb: loaded
+[service] clocksource: Switched to clocksource arch_sys_counter
+[service] NET: Registered PF_INET protocol family
+[service] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[service] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[service] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[service] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[service] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[service] TCP: Hash tables configured (established 2048 bind 2048)
+[service] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[service] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[service] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[service] PCI: CLS 0 bytes, default 64
+[service] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+[service] pci-host-generic c0000000.pcie: host bridge /pcie@c0000000 ranges:
+[service] pci-host-generic c0000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[service] pci-host-generic c0000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[service] pci-host-generic c0000000.pcie:      MEM 0x00e0000000..0x00efffffff -> 0x8000000000
+[service] pci-host-generic c0000000.pcie: ECAM at [mem 0xc0000000-0xcfffffff] for [bus 00-ff]
+[service] pci-host-generic c0000000.pcie: PCI host bridge to bus 0000:00
+[service] pci_bus 0000:00: root bus resource [bus 00-ff]
+[service] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[service] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[service] pci_bus 0000:00: root bus resource [mem 0xe0000000-0xefffffff] (bus address [0x8000000000-0x800fffffff])
+[service] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[service] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[service] pci 0000:00:01.0: BAR 0 [io  0x1000-0x107f]
+[service] pci 0000:00:01.0: BAR 1 [mem 0x10040000-0x10040fff]
+[service] pci 0000:00:01.0: BAR 4 [mem 0xe0000000-0xe0003fff 64bit pref]
+[service] pci 0000:00:02.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[service] pci 0000:00:02.0: BAR 0 [io  0x10c0-0x10df]
+[service] pci 0000:00:02.0: BAR 1 [mem 0x10041000-0x10041fff]
+[service] pci 0000:00:02.0: BAR 4 [mem 0xe0004000-0xe0007fff 64bit pref]
+[service] pci 0000:00:02.0: ROM [mem 0x00000000-0x0003ffff pref]
+[service] pci 0000:00:03.0: [1af4:1003] type 00 class 0x078000 conventional PCI endpoint
+[service] pci 0000:00:03.0: BAR 0 [io  0x1080-0x10bf]
+[service] pci 0000:00:03.0: BAR 1 [mem 0x10042000-0x10042fff]
+[service] pci 0000:00:03.0: BAR 4 [mem 0xe0008000-0xe000bfff 64bit pref]
+[service] pci 0000:00:02.0: ROM [mem 0x10000000-0x1003ffff pref]: assigned
+[service] pci 0000:00:01.0: BAR 4 [mem 0xe0000000-0xe0003fff 64bit pref]: assigned
+[service] pci 0000:00:02.0: BAR 4 [mem 0xe0004000-0xe0007fff 64bit pref]: assigned
+[service] pci 0000:00:03.0: BAR 4 [mem 0xe0008000-0xe000bfff 64bit pref]: assigned
+[service] pci 0000:00:01.0: BAR 1 [mem 0x10040000-0x10040fff]: assigned
+[service] pci 0000:00:02.0: BAR 1 [mem 0x10041000-0x10041fff]: assigned
+[service] pci 0000:00:03.0: BAR 1 [mem 0x10042000-0x10042fff]: assigned
+[service] pci 0000:00:01.0: BAR 0 [io  0x1000-0x107f]: assigned
+[service] pci 0000:00:03.0: BAR 0 [io  0x1080-0x10bf]: assigned
+[service] pci 0000:00:02.0: BAR 0 [io  0x10c0-0x10df]: assigned
+[service] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[service] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[service] pci_bus 0000:00: resource 6 [mem 0xe0000000-0xefffffff]
+[service] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[service] virtio_blk virtio0: [vda] 8704 512-byte logical blocks (4.46 MB/4.25 MiB)
+[service] NET: Registered PF_INET6 protocol family
+[service] Segment Routing with IPv6
+[service] In-situ OAM (IOAM) with IPv6
+[service] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[service] NET: Registered PF_PACKET protocol family
+[service] NET: Registered PF_VSOCK protocol family
+[service] clk: Disabling unused clocks
+[service] Freeing unused kernel memory: 5248K
+[service] Run /init as init process
+[service] linux booted
+[service] starting /usr/bin/murus-service
+[service] [murus-service] starting
+[service] [murus-service] regs blk=0xb000000 net=0xb001000 vsock=0xb002000 notify blk=0xc000000 net=0xc001000 vsock=0xc002000 peer=0x68000[service] 000:268435456
+[service] virtio_net virtio1 eth0: entered promiscuous mode
+[service] [murus-service] host net backend eth0
+[service] [murus-service] host vsock backend /dev/vport2p1
+[service] [murus-service] host blk backend /dev/vda
+[guest1] Terminated
+[guest1] vsock test: FAIL
+[guest1] linux ipc test

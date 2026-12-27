@@ -1,0 +1,20 @@
+python3 tools/scenario.py test qemu-4vm-irq
+Plan: scenario=qemu-4vm-irq action=test
+  target: 4-VM ASIL-D virtual interrupt admission: vGIC priority/preemption/EOI, generic SPI routing, same-VM SGI injection over HVC #6
+  layout: 4 VMs: primacy Linux @pCPU0 (virtio-net SPI 49); service Linux @pCPU1; guest1 Linux @pCPU2; guest2 Linux 2 vCPU @pCPU3 (virtio-blk SPI 48)
+  config: crates/platform-qemu-virt/config/qemu-4vm-irq.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-irq.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-irq.toml
+  gdb: not required
+  timeout: 180s; estimated duration: 180s; success: Linux placeholder boot (4 VMs); vGIC priority order/preemption/EOI; HVC #6 INVALID/NOT_READY negatives; guest2 bidirectional SGI exactly once; routed SPIs 48/49 delivered only to guest2/primacy; RESULT: PASS; no overflow
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-irq.py --scenario qemu-4vm-irq
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-irq.py --scenario qemu-4vm-irq
+TEST: qemu-4vm-irq: 4-VM ASIL-D virtual interrupt admission: vGIC priority/preemption/EOI, generic SPI routing, same-VM SGI injection over HVC #6
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 14.76s
+qemu-4vm-irq: waiting (10s/180s), missing: ['[service] linux booted', '[primacy] linux booted', '[guest1] linux booted', '[guest2] linux booted', '[primacy] RESULT: PASS', '[guest1] RESULT: PASS', '[guest2] RESULT: PASS', '[irq] spi route vm=primacy intid=49 count=', '[irq] spi route vm=guest2 intid=48 count=', '[guest2] [irq] sgi send from_vcpu=0 to_vcpu=1 intid=8 status=OK', '[guest2] [irq] sgi send from_vcpu=1 to_vcpu=0 intid=9 status=OK', '[guest2] [irq] sgi recv vcpu=0 intid=9 count=1', '[guest2] [irq] sgi recv vcpu=1 intid=8 count=1']
+qemu-4vm-irq: condition met in 17.1s
+qemu-4vm-irq: vGIC priority/preempt/EOI PASS; SPI routing PASS; HVC #6 negatives and bidirectional SGI PASS
+RESULT: PASS (scenario=qemu-4vm-irq)

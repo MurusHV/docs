@@ -1,0 +1,80 @@
+[Murus] Type-1 hypervisor booting
+[Murus] running at EL2 on aarch64
+[Murus] config name="m3" hash=0x49fe72d6f42fecec vms=4 smp=1
+[Murus] vm0 name="primacy" entry=0x50000000 uart=0xa000000 pcpu=0
+[Murus] vm-state vm=primacy idx=0 state=running reason=none seq=0
+[Murus] vm1 name="service" entry=0x58000000 uart=0xa001000 pcpu=1
+[Murus] vm-state vm=service idx=1 state=running reason=none seq=0
+[Murus] vm2 name="guest1" entry=0x68000000 uart=0xa002000 pcpu=2
+[Murus] vm-state vm=guest1 idx=2 state=running reason=none seq=0
+[Murus] vm3 name="guest2" entry=0x78000000 uart=0xa003000 pcpu=3
+[Murus] vm-state vm=guest2 idx=3 state=running reason=none seq=0
+[Murus] entering VM0 (timer-driven preemption every 1ms)
+[switch 1] core=1 vm=1 vcpu=0 counter=0 cntpct=0xe4554af reload=0xe3b9fd2..0xe3ba08e
+[switch 1] core=0 vm=0 vcpu=0 counter=0 cntpct=0xe45892d reload=0xe3a5bd9..0xe3a7210
+[switch 1] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe4a3150 reload=0xe3e4f91..0xe3e508b
+[switch 1] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe4a6551 reload=0xe4508c2..0xe450de2
+[switch 2] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe832df0 reload=0xe6f0ba4..0xe6f10c4
+[switch 2] core=1 vm=1 vcpu=0 counter=0 cntpct=0xe5a7cf2 reload=0xe4a5340..0xe4f119b
+[switch 2] core=0 vm=0 vcpu=0 counter=0 cntpct=0xe8bad3b reload=0xe518932..0xe5194ac
+[switch 3] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe8923d1 reload=0xe855285..0xe8555b2
+[switch 2] core=3 vm=3 vcpu=0 counter=0 cntpct=0xea599b4 reload=0xe88475b..0xe884df3
+[switch 4] core=2 vm=2 vcpu=0 counter=0 cntpct=0xea5f830 reload=0xe9dce58..0xe9dcf52
+[switch 3] core=1 vm=1 vcpu=0 counter=0 cntpct=0xec058a1 reload=0xe924ebd..0xe925593
+[switch 3] core=3 vm=3 vcpu=0 counter=0 cntpct=0xeb9a06a reload=0xeb68b5a..0xeb69424
+[switch 3] core=0 vm=0 vcpu=0 counter=0 cntpct=0xeac64b8 reload=0xe9d1355..0xe9dd916
+[switch 4] core=3 vm=3 vcpu=0 counter=0 cntpct=0xeff609d reload=0xee16979..0xef58b48
+[switch 4] core=1 vm=1 vcpu=0 counter=0 cntpct=0xf0596f2 reload=0xedf0375..0xedf0896
+[switch 5] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf060ba5 reload=0xed5143f..0xed51c4d
+[switch 5] core=3 vm=3 vcpu=0 counter=0 cntpct=0xf11b388 reload=0xf048311..0xf059a5d
+[switch 5] core=1 vm=1 vcpu=0 counter=0 cntpct=0xf1808df reload=0xf06eb47..0xf06f0a6
+[switch 4] core=0 vm=0 vcpu=0 counter=0 cntpct=0xf18caf6 reload=0xee22631..0xeebd0cd
+[switch 6] core=1 vm=1 vcpu=0 counter=0 cntpct=0xf20a91f reload=0xf18bccd..0xf18be06
+[switch 6] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf1cf138 reload=0xf136232..0xf172fd4
+[switch 7] core=1 vm=1 vcpu=0 counter=0 cntpct=0xf375fd2 reload=0xf2e1db4..0xf2e1f2b
+[switch 5] core=0 vm=0 vcpu=0 counter=0 cntpct=0xf3a13f5 reload=0xf2d50a0..0xf39da19
+[switch 6] core=0 vm=0 vcpu=0 counter=0 cntpct=0xf3f8ae2 reload=0xf3b720e..0xf3b74be
+[switch 7] core=0 vm=0 vcpu=0 counter=1124202 cntpct=0xf49a417 reload=0xf40e801..0xf40ece3
+[switch 6] core=3 vm=3 vcpu=0 counter=0 cntpct=0xf54565f reload=0xf17f74b..0xf1cbfe7
+[switch 7] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf4aca86 reload=0xf3746eb..0xf39eab3
+[switch 8] core=1 vm=1 vcpu=0 counter=0 cntpct=0xf4e5449 reload=0xf381537..0xf381631
+[switch 7] core=3 vm=3 vcpu=0 counter=0 cntpct=0xf72f404 reload=0xf6a3c92..0xf6a42eb
+[switch 8] core=0 vm=0 vcpu=0 counter=1124202 cntpct=0xf60fce5 reload=0xf5e5b11..0xf5e6514
+[switch 8] core=3 vm=3 vcpu=0 counter=0 cntpct=0xf89fa0f reload=0xf8481ea..0xf848516
+[switch 9] core=1 vm=1 vcpu=0 counter=0 cntpct=0xf8b1d13 reload=0xf835178..0xf835716
+[switch 10] core=1 vm=1 vcpu=0 counter=0 cntpct=0xf912776 reload=0xf8bd279..0xf8bd334
+[switch 8] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf954377 reload=0xf7ea7de..0xf855f59
+[switch 11] core=1 vm=1 vcpu=0 counter=0 cntpct=0xfa260a4 reload=0xf9d6fc0..0xf9d74e0
+[switch 9] core=0 vm=0 vcpu=0 counter=2521890 cntpct=0xf9c5603 reload=0xf855900..0xf8559fa
+[switch 12] core=1 vm=1 vcpu=0 counter=0 cntpct=0xfbef29b reload=0xfb8459f..0xfb858e9
+[switch 9] core=2 vm=2 vcpu=0 counter=0 cntpct=0xfb16d2e reload=0xfa7fbb3..0xfa80151
+[switch 13] core=1 vm=1 vcpu=0 counter=0 cntpct=0xfd3e94e reload=0xfcaa924..0xfcaae06
+[switch 9] core=3 vm=3 vcpu=0 counter=0 cntpct=0xf9d84bf reload=0xf8ae7da..0xf90c64b
+[switch 10] core=2 vm=2 vcpu=0 counter=0 cntpct=0xfda4cce reload=0xfd3cd79..0xfd96c70
+[switch 14] core=1 vm=1 vcpu=0 counter=0 cntpct=0xfdbf3e6 reload=0xfd4979f..0xfd4981c
+[switch 10] core=0 vm=0 vcpu=0 counter=2521890 cntpct=0xfe3919b reload=0xfc66420..0xfc67055
+[switch 10] core=3 vm=3 vcpu=0 counter=0 cntpct=0xfe3c5da reload=0xfdbdbf9..0xfdbe05e
+[switch 11] core=0 vm=0 vcpu=0 counter=2521890 cntpct=0xff332d4 reload=0xff1ef57..0xff1f62d
+[switch 11] core=2 vm=2 vcpu=0 counter=0 cntpct=0x10064b41 reload=0xfe308e3..0xfe33802
+[switch 11] core=3 vm=3 vcpu=0 counter=0 cntpct=0x101507f6 reload=0x10113727..0x10114d20
+[switch 12] core=0 vm=0 vcpu=0 counter=2521890 cntpct=0x10294bb4 reload=0x1014dc04..0x1014e069
+[switch 12] core=2 vm=2 vcpu=0 counter=0 cntpct=0x102acac3 reload=0x10218578..0x10234113
+[switch 12] core=3 vm=3 vcpu=0 counter=0 cntpct=0x102d0ddd reload=0x10240fdc..0x10241a5c
+[switch 13] core=0 vm=0 vcpu=0 counter=2521890 cntpct=0x102cfdc0 reload=0x102a1a01..0x102a1b78
+[switch 15] core=1 vm=1 vcpu=0 counter=0 cntpct=0xffcaece reload=0xfed0ece..0xfed1bfd
+[switch 13] core=3 vm=3 vcpu=0 counter=0 cntpct=0x103cf13f reload=0x1032df5d..0x103bcdbe
+[switch 13] core=2 vm=2 vcpu=0 counter=0 cntpct=0x103cf90f reload=0x10319f8a..0x10354793
+[switch 14] core=0 vm=0 vcpu=0 counter=2521890 cntpct=0x10401ff1 reload=0x1036d2d7..0x10371bd6
+[switch 16] core=1 vm=1 vcpu=0 counter=0 cntpct=0x103f5704 reload=0x103b4218..0x103bdc64
+[switch 14] core=2 vm=2 vcpu=0 counter=0 cntpct=0x104d4201 reload=0x10488af9..0x104950ba
+[switch 15] core=2 vm=2 vcpu=0 counter=0 cntpct=0x1050142c reload=0x104df3fb..0x104df4f5
+[switch 17] core=1 vm=1 vcpu=0 counter=0 cntpct=0x10522c0f reload=0x104d3167..0x10520638
+[switch 15] core=0 vm=0 vcpu=0 counter=2521890 cntpct=0x1052ff7c reload=0x104a08cf..0x104a0b7e
+[switch 14] core=3 vm=3 vcpu=0 counter=0 cntpct=0x1056b282 reload=0x103e72be..0x103e7917
+[switch 16] core=2 vm=2 vcpu=0 counter=0 cntpct=0x1058831b reload=0x1050d123..0x1050de13
+[switch 16] core=0 vm=0 vcpu=0 counter=3955286 cntpct=0x105e89d5 reload=0x1053bf61..0x1053c05b
+[switch 15] core=3 vm=3 vcpu=0 counter=0 cntpct=0x10608101 reload=0x1057e4e7..0x1057e852
+[Murus] guest async fault vm0 name="primacy" kind=fiq core=0 esr=0x939a004e elr=0x500001a0 far=0xa000000 intid=15
+[Murus] vm-state vm=primacy idx=0 state=guest-fault reason=async-fault seq=0
+[Murus] vm-state vm=primacy idx=0 state=halted reason=async-fault seq=0
+[Murus] core idle

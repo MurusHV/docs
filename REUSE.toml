@@ -7,3 +7,8 @@ SPDX-PackageDownloadLocation = "https://github.com/MurusHV/docs"
 path = "avp-zh/automotive-virtual-platform-specification-zh.md"
 SPDX-FileCopyrightText = "SOAFEE Hypervisor Working Group and Murus contributors"
 SPDX-License-Identifier = "CC-BY-NC-SA-4.0"
+
+[[annotations]]
+path = "murus-refactor/**"
+SPDX-FileCopyrightText = "2026 Murus contributors"
+SPDX-License-Identifier = "CC-BY-NC-SA-4.0"

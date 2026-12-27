@@ -1,0 +1,3 @@
+queue: 0001-murus-ipc.patch then 0002-murus-irq.patch
+result: QUEUE_OK (fresh linux-6.18.68 extraction, driver file byte-identical to guests/kernel/driver/murus-irq.c)
+patchset: 2 1fe760b0855404479b4e113d1c7a4266c72e32681c78cfdf30ab297eefa5c418

@@ -1,0 +1,301 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 161062631232,
+      "run_id": 52088871097,
+      "workflow_name": "CI",
+      "head_branch": "develop",
+      "run_url": "https://api.github.com/repos/MurusHV/murus/actions/runs/52088871097",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWV3e3s8AAAAlgBS3QA",
+      "head_sha": "0cc0f14edab3074c50b18e11b7e73ff54562b224",
+      "url": "https://api.github.com/repos/MurusHV/murus/actions/jobs/161062631232",
+      "html_url": "https://github.com/MurusHV/murus/actions/runs/52088871097/job/161062631232",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-27T09:34:38Z",
+      "started_at": "2026-12-27T09:34:44Z",
+      "completed_at": "2026-12-27T09:40:30Z",
+      "name": "build-and-test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T09:34:45Z",
+          "completed_at": "2026-12-27T09:34:45Z"
+        },
+        {
+          "name": "Build EmbarkStudios/cargo-deny-action@v2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T09:34:45Z",
+          "completed_at": "2026-12-27T09:35:01Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T09:35:01Z",
+          "completed_at": "2026-12-27T09:35:01Z"
+        },
+        {
+          "name": "Run ./.github/actions/setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T09:35:01Z",
+          "completed_at": "2026-12-27T09:35:27Z"
+        },
+        {
+          "name": "Host gates (make check)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T09:35:27Z",
+          "completed_at": "2026-12-27T09:35:47Z"
+        },
+        {
+          "name": "Machine truth check (tools/check-rename.py)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T09:35:47Z",
+          "completed_at": "2026-12-27T09:35:48Z"
+        },
+        {
+          "name": "No-artifact scenarios (make test SCENARIO=...)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T09:35:48Z",
+          "completed_at": "2026-12-27T09:35:57Z"
+        },
+        {
+          "name": "cargo deny (license check)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-27T09:35:57Z",
+          "completed_at": "2026-12-27T09:36:43Z"
+        },
+        {
+          "name": "Install cargo-geiger (pinned 0.14.0)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-27T09:36:43Z",
+          "completed_at": "2026-12-27T09:40:15Z"
+        },
+        {
+          "name": "Unsafe audit (geiger, aarch64 target)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-27T09:40:15Z",
+          "completed_at": "2026-12-27T09:40:21Z"
+        },
+        {
+          "name": "Unsafe hard gate (guest-stub and smmu-shim forbid unsafe)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-27T09:40:21Z",
+          "completed_at": "2026-12-27T09:40:23Z"
+        },
+        {
+          "name": "Unsafe inventory set-equality (F4)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-27T09:40:23Z",
+          "completed_at": "2026-12-27T09:40:24Z"
+        },
+        {
+          "name": "Clean untracked files before REUSE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-27T09:40:24Z",
+          "completed_at": "2026-12-27T09:40:25Z"
+        },
+        {
+          "name": "Install REUSE 6.3.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T09:40:25Z",
+          "completed_at": "2026-12-27T09:40:28Z"
+        },
+        {
+          "name": "REUSE lint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T09:40:28Z",
+          "completed_at": "2026-12-27T09:40:28Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-27T09:40:28Z",
+          "completed_at": "2026-12-27T09:40:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-27T09:40:28Z",
+          "completed_at": "2026-12-27T09:40:28Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/MurusHV/murus/check-runs/161062631232",
+      "labels": [
+        "ubuntu-26.04"
+      ],
+      "runner_id": 1000000074,
+      "runner_name": "GitHub Actions 1000000074",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161062631585,
+      "run_id": 52088871097,
+      "workflow_name": "CI",
+      "head_branch": "develop",
+      "run_url": "https://api.github.com/repos/MurusHV/murus/actions/runs/52088871097",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWV3e3s8AAAAlgBS4oQ",
+      "head_sha": "0cc0f14edab3074c50b18e11b7e73ff54562b224",
+      "url": "https://api.github.com/repos/MurusHV/murus/actions/jobs/161062631585",
+      "html_url": "https://github.com/MurusHV/murus/actions/runs/52088871097/job/161062631585",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-27T09:34:38Z",
+      "started_at": "2026-12-27T09:34:48Z",
+      "completed_at": "2026-12-27T09:43:06Z",
+      "name": "qemu-guest-scenarios",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T09:34:49Z",
+          "completed_at": "2026-12-27T09:34:50Z"
+        },
+        {
+          "name": "Checkout hypervisor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T09:34:50Z",
+          "completed_at": "2026-12-27T09:34:51Z"
+        },
+        {
+          "name": "Checkout guests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T09:34:51Z",
+          "completed_at": "2026-12-27T09:34:52Z"
+        },
+        {
+          "name": "Checkout service-vm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T09:34:52Z",
+          "completed_at": "2026-12-27T09:34:53Z"
+        },
+        {
+          "name": "Run ./murus/.github/actions/setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T09:34:53Z",
+          "completed_at": "2026-12-27T09:35:35Z"
+        },
+        {
+          "name": "Probe guest toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T09:35:35Z",
+          "completed_at": "2026-12-27T09:35:35Z"
+        },
+        {
+          "name": "Build guest artifacts (kernel, BusyBox, initramfs, rootfs)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T09:35:35Z",
+          "completed_at": "2026-12-27T09:39:19Z"
+        },
+        {
+          "name": "Four-VM guest scenarios (make test SCENARIO=...)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-27T09:39:19Z",
+          "completed_at": "2026-12-27T09:41:37Z"
+        },
+        {
+          "name": "Console scenarios, default and non-default escape",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-27T09:41:37Z",
+          "completed_at": "2026-12-27T09:43:02Z"
+        },
+        {
+          "name": "Post Checkout service-vm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-27T09:43:02Z",
+          "completed_at": "2026-12-27T09:43:02Z"
+        },
+        {
+          "name": "Post Checkout guests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-27T09:43:02Z",
+          "completed_at": "2026-12-27T09:43:03Z"
+        },
+        {
+          "name": "Post Checkout hypervisor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-27T09:43:03Z",
+          "completed_at": "2026-12-27T09:43:03Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-27T09:43:03Z",
+          "completed_at": "2026-12-27T09:43:03Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/MurusHV/murus/check-runs/161062631585",
+      "labels": [
+        "ubuntu-26.04"
+      ],
+      "runner_id": 1000000075,
+      "runner_name": "GitHub Actions 1000000075",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

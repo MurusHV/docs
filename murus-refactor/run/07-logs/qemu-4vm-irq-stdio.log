@@ -1,0 +1,150 @@
+[Murus] Type-1 hypervisor booting
+[Murus] running at EL2 on aarch64
+[Murus] config name="irq-test" hash=0xc87d9601427aca45 vms=4 smp=1
+[Murus] vm0 name="primacy" entry=0x50000000 uart=0xa000000 pcpu=0
+[Murus] vm-state vm=primacy idx=0 state=running reason=none seq=0
+[Murus] vm1 name="service" entry=0x58000000 uart=0xa001000 pcpu=1
+[Murus] vm-state vm=service idx=1 state=running reason=none seq=0
+[Murus] vm2 name="guest1" entry=0x68000000 uart=0xa002000 pcpu=2
+[Murus] vm-state vm=guest1 idx=2 state=running reason=none seq=0
+[Murus] vm3 name="guest2" entry=0x78000000 uart=0xa003000 pcpu=3
+[Murus] vm-state vm=guest2 idx=3 state=running reason=none seq=0
+[Murus] entering VM0 (timer-driven preemption every 1ms)
+[switch 1] core=2 vm=2 vcpu=0 counter=0 cntpct=0xcdbc617 reload=0xcd63029..0xcd63067
+[switch 1] core=3 vm=3 vcpu=0 counter=0 cntpct=0xcdbd058 reload=0xcd63161..0xcd631de
+[switch 1] core=0 vm=0 vcpu=0 counter=0 cntpct=0xcdc1d40 reload=0xcd5c019..0xcd5f070
+[switch 1] core=1 vm=1 vcpu=0 counter=0 cntpct=0xcdc18db reload=0xcd62e35..0xcd62e73
+[switch 2] core=3 vm=3 vcpu=0 counter=0 cntpct=0xce78ef0 reload=0xcdfc6fe..0xcdfdac5
+[switch 2] core=2 vm=2 vcpu=0 counter=0 cntpct=0xce78fab reload=0xcdf3482..0xcdf38a9
+[switch 2] core=0 vm=0 vcpu=0 counter=0 cntpct=0xce7bc1a reload=0xce0f194..0xce12035
+[switch 3] core=3 vm=3 vcpu=0 counter=0 cntpct=0xceb5c53 reload=0xce8b1f4..0xce8b426
+[switch 2] core=1 vm=1 vcpu=0 counter=0 cntpct=0xce96621 reload=0xce75070..0xce75225
+[switch 3] core=0 vm=0 vcpu=0 counter=0 cntpct=0xcee875c reload=0xcebd200..0xcec00e0
+[switch 3] core=2 vm=2 vcpu=0 counter=0 cntpct=0xcecdf0b reload=0xcea52f2..0xcea55a1
+[switch 4] core=0 vm=0 vcpu=0 counter=0 cntpct=0xcf2d2ba reload=0xcf0e31f..0xcf0e784
+[switch 4] core=3 vm=3 vcpu=0 counter=0 cntpct=0xcf32965 reload=0xcedbead..0xcedc0e0
+[switch 3] core=1 vm=1 vcpu=0 counter=0 cntpct=0xcf31d6f reload=0xcef5338..0xcef5664
+[switch 4] core=2 vm=2 vcpu=0 counter=0 cntpct=0xcf4ed0e reload=0xcf29ad1..0xcf29d42
+[switch 5] core=0 vm=0 vcpu=0 counter=0 cntpct=0xcf8a822 reload=0xcf4493d..0xcf44da2
+[switch 5] core=3 vm=3 vcpu=0 counter=0 cntpct=0xcf8faa7 reload=0xcf6097b..0xcf63146
+[switch 6] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd013edd reload=0xcfc9022..0xcfc91d8
+[switch 6] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd017975 reload=0xcfaab84..0xcfaad78
+[switch 4] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd015e5c reload=0xcf7ad28..0xcf7ae9f
+[switch 5] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd017a6f reload=0xcf9714e..0xcfa201c
+[switch 7] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd06f63e reload=0xd03acb1..0xd03c886
+[switch 7] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd06a763 reload=0xd026dd8..0xd02723d
+[switch 6] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd0b411f reload=0xd07b180..0xd07b568
+[switch 8] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd0c1ba0 reload=0xd094704..0xd0949f2
+[switch 8] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd0d0d92 reload=0xd0b0e18..0xd0b0fce
+[switch 5] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd0badc3 reload=0xd05f79b..0xd061d72
+[switch 7] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd114e31 reload=0xd0cfdf2..0xd0d0b9e
+[switch 9] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd15cf06 reload=0xd102513..0xd10283f
+[switch 6] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd18f1c2 reload=0xd1594ad..0xd159d77
+[switch 8] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd1e9c33 reload=0xd18a6cf..0xd18b66f
+[switch 9] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd10fce5 reload=0xd0e7f71..0xd0e92f9
+[switch 7] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd287b8b reload=0xd27117b..0xd271563
+[switch 9] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd2b4cbc reload=0xd28d4e6..0xd28d88f
+[switch 10] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd2cec43 reload=0xd2a5b09..0xd2a72f6
+[switch 10] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd279a33 reload=0xd1da5dc..0xd1db34a
+[switch 10] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd30d7ec reload=0xd2e205e..0xd2e3983
+[switch 8] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd2e47ac reload=0xd2c6a61..0xd2c90f4
+[switch 11] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd31f459 reload=0xd2fb371..0xd2fb759
+[switch 11] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd36a120 reload=0xd318a25..0xd31a389
+[switch 11] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd35b1de reload=0xd33127b..0xd3313f2
+[switch 9] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd3b9cc2 reload=0xd360afa..0xd3623a3
+[switch 12] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd482929 reload=0xd44f324..0xd44faf4
+[switch 12] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd46bedb reload=0xd3b3b59..0xd3b6883
+[switch 12] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd48f311 reload=0xd470fe9..0xd4720c2
+[switch 13] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd532c41 reload=0xd4bd653..0xd4c03bc
+[switch 13] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd5363eb reload=0xd4a99eb..0xd4abae0
+[switch 13] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd54cfee reload=0xd4dff4d..0xd4e0141
+[switch 10] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd532db8 reload=0xd48e797..0xd48f4c6
+[switch 14] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd57d176 reload=0xd547de6..0xd549556
+[switch 14] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd604cd9 reload=0xd57727e..0xd5776e3
+[switch 14] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd615967 reload=0xd561791..0xd563ab9
+[switch 11] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd6375b0 reload=0xd5fbd0d..0xd5fc133
+[switch 15] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd6647db reload=0xd62b06c..0xd62d2d8
+[switch 15] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd661263 reload=0xd621eab..0xd6222d2
+[switch 15] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd698727 reload=0xd64c561..0xd64ef9e
+[switch 12] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd69dfc7 reload=0xd66b20e..0xd66c364
+[switch 16] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd6a60af reload=0xd684dec..0xd6852ce
+[switch 16] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd6e6196 reload=0xd6a5823..0xd6a6458
+[switch 13] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd706a95 reload=0xd6d4a88..0xd6d5dd2
+[switch 17] core=2 vm=2 vcpu=0 counter=0 cntpct=0xd71fb37 reload=0xd6f3580..0xd6f5b19
+[switch 16] core=3 vm=3 vcpu=0 counter=0 cntpct=0xd6f367a reload=0xd6bfb15..0xd6cd8c3
+[switch 14] core=1 vm=1 vcpu=0 counter=0 cntpct=0xd756349 reload=0xd72f7e7..0xd7322a0
+[switch 17] core=0 vm=0 vcpu=0 counter=0 cntpct=0xd7535e0 reload=0xd7128c4..0xd7145d2
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] spi route vm=guest2 intid=48 count=1
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] spi route vm=primacy intid=49 count=1
+[irq] spi route vm=primacy intid=49 count=2
+[irq] spi route vm=primacy intid=49 count=3
+[irq] spi route vm=primacy intid=49 count=4
+[irq] spi route vm=primacy intid=49 count=5
+[irq] spi route vm=guest2 intid=48 count=2
+[irq] spi route vm=guest2 intid=48 count=3
+[irq] spi route vm=primacy intid=49 count=6
+[irq] spi route vm=guest2 intid=48 count=4
+[irq] spi route vm=primacy intid=49 count=7
+[irq] spi route vm=guest2 intid=48 count=5
+[irq] spi route vm=guest2 intid=48 count=6
+[irq] spi route vm=guest2 intid=48 count=7
+[irq] spi route vm=guest2 intid=48 count=8
+[irq] spi route vm=guest2 intid=48 count=9
+[irq] spi route vm=guest2 intid=48 count=10
+[irq] spi route vm=guest2 intid=48 count=11
+[irq] spi route vm=guest2 intid=48 count=12
+[irq] spi route vm=primacy intid=49 count=8
+[irq] spi route vm=guest2 intid=48 count=13
+[irq] spi route vm=guest2 intid=48 count=14
+[irq] spi route vm=guest2 intid=48 count=15
+[irq] spi route vm=guest2 intid=48 count=16
+[irq] spi route vm=guest2 intid=48 count=17
+[irq] spi route vm=guest2 intid=48 count=18
+[irq] spi route vm=guest2 intid=48 count=19
+[irq] spi route vm=guest2 intid=48 count=20
+[irq] spi route vm=guest2 intid=48 count=21
+[irq] spi route vm=guest2 intid=48 count=22
+[irq] spi route vm=guest2 intid=48 count=23
+[irq] spi route vm=guest2 intid=48 count=24
+[irq] spi route vm=guest2 intid=48 count=25
+[irq] spi route vm=guest2 intid=48 count=26
+[irq] spi route vm=guest2 intid=48 count=27
+[irq] spi route vm=guest2 intid=48 count=28
+[irq] spi route vm=guest2 intid=48 count=29
+[irq] spi route vm=guest2 intid=48 count=30
+[irq] spi route vm=guest2 intid=48 count=31
+[irq] spi route vm=guest2 intid=48 count=32
+[irq] spi route vm=guest2 intid=48 count=33
+[irq] spi route vm=guest2 intid=48 count=34
+[irq] spi route vm=guest2 intid=48 count=35
+[irq] spi route vm=guest2 intid=48 count=36
+[irq] spi route vm=guest2 intid=48 count=37
+[irq] spi route vm=guest2 intid=48 count=38
+[irq] spi route vm=guest2 intid=48 count=39
+[irq] spi route vm=guest2 intid=48 count=40
+[irq] spi route vm=guest2 intid=48 count=41
+[irq] spi route vm=guest2 intid=48 count=42
+[irq] spi route vm=guest2 intid=48 count=43
+[irq] spi route vm=guest2 intid=48 count=44
+[irq] overflow count=0
+[irq] overflow count=0
+[irq] spi route vm=guest2 intid=48 count=45

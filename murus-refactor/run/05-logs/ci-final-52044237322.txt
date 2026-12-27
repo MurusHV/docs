@@ -1,0 +1,4 @@
+Run 52044237322 head=583e5b0dcc26cb9f7d857b348573d6ff42b0ab3b status=completed conclusion=success url=https://github.com/MurusHV/murus/actions/runs/52044237322
+- build-and-test id=160919935056 status=completed conclusion=success started=2026-12-27T02:26:20Z completed=2026-12-27T02:32:23Z url=https://github.com/MurusHV/murus/actions/runs/52044237322/job/160919935056
+- qemu-guest-scenarios id=160919935387 status=completed conclusion=success started=2026-12-27T02:26:19Z completed=2026-12-27T02:34:28Z url=https://github.com/MurusHV/murus/actions/runs/52044237322/job/160919935387
+Previous runs: 52042610511 head=f57ae0a qemu-guest-scenarios=success, build-and-test=failure (REUSE invalid SPDX expressions); 52039543172 head=4db3ca6 build-and-test=failure (REUSE missing SPDX headers).

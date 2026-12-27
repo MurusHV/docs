@@ -1,0 +1,20 @@
+python3 tools/scenario.py test qemu-4vm-single-uart
+Plan: scenario=qemu-4vm-single-uart action=test
+  target: Single-UART 4-VM shared log and console mux scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-single-uart.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-single-uart.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-B (0x02); source: CONSOLE_ESCAPE
+  note: CONSOLE_ESCAPE overrides [hypervisor] console_escape at build time; the hypervisor is rebuilt with this prefix
+  guest console connection: nc 127.0.0.1 4444 (CONSOLE_PORT or --console-port overrides the port)
+  gdb: not required
+  timeout: 140s; estimated duration: 60s; success: single-UART shared-channel console semantics PASS (tagged EL2/VM log, focused raw, log-only, configurable escape, no heap/busy-wait ring)
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-single-uart.py --scenario qemu-4vm-single-uart
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-single-uart.py --scenario qemu-4vm-single-uart
+TEST: qemu-4vm-single-uart: Single-UART 4-VM shared log and console mux scenario (prefix=Ctrl-B 0x02, source=CONSOLE_ESCAPE)
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 12.82s
+qemu-4vm-single-uart: escape=Ctrl-B single-UART semantics PASS (shared tagged log/raw channel, focus/log-only/pause/tty/respawn/drop counters)
+RESULT: PASS (scenario=qemu-4vm-single-uart)

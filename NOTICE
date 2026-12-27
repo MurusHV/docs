@@ -4,10 +4,12 @@ Murus docs repository
 Copyright 2026 Murus contributors
 
 This repository contains the Chinese edition of the Automotive Virtual
-Platform Specification (AVPS), licensed under the Creative Commons
-Attribution-NonCommercial-ShareAlike 4.0 International License
-(CC BY-NC-SA 4.0). The full license text is in LICENSE
-(LICENSES/CC-BY-NC-SA-4.0.txt).
+Platform Specification (AVPS) and the execution records of the
+2026-12-22 Phase 1 refactor of Murus (plan, batch reports and
+verification logs under murus-refactor/). All content is licensed under
+the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License (CC BY-NC-SA 4.0). The full license text is in
+LICENSE (LICENSES/CC-BY-NC-SA-4.0.txt).
 
 The AVPS specification was published by the SOAFEE Hypervisor Working
 Group (which inherited it from the COVESA/GENIVI Hypervisor Working

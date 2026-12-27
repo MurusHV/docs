@@ -1,0 +1,121 @@
+[Murus] Type-1 hypervisor booting
+[Murus] running at EL2 on aarch64
+[Murus] smmu audit coverage: table=4096 bytes registers=21
+[smmu] enumerate channels: mmio=checked alias=N/A qemu-single-window secure_el3=N/A qemu-no-el3 power_clock_reset=N/A qemu-virt
+[Murus] config name="qemu-4vm-full" hash=0x468a3cc2135abe01 vms=4 smp=1
+[Murus] vm0 name="primacy" entry=0x50000000 uart=0xa000000 pcpu=0
+[Murus] vm-state vm=primacy idx=0 state=running reason=none seq=0
+[Murus] vm1 name="service" entry=0x60000000 uart=0xa001000 pcpu=1
+[Murus] vm-state vm=service idx=1 state=running reason=none seq=0
+[Murus] vm2 name="guest1" entry=0x68000000 uart=0xa002000 pcpu=2
+[Murus] vm-state vm=guest1 idx=2 state=running reason=none seq=0
+[Murus] vm3 name="guest2" entry=0x78000000 uart=0xa003000 pcpu=3
+[Murus] vm-state vm=guest2 idx=3 state=running reason=none seq=0
+[Murus] entering VM0 (timer-driven preemption every 1ms)
+[switch 1] core=0 vm=0 vcpu=0 counter=0 cntpct=0xadd2ee9 reload=0xad910f4..0xad922c7
+[smmu] audit ok entries=64 registers=21 table_hash=0xd891e967f23822f7 state_hash=0x3a59438c1f5f5cf7
+[switch 1] core=2 vm=2 vcpu=0 counter=0 cntpct=0xae0f8e1 reload=0xad99315..0xad99353
+[switch 1] core=3 vm=3 vcpu=0 counter=0 cntpct=0xae18022 reload=0xad99509..0xad99586
+[switch 2] core=0 vm=0 vcpu=0 counter=0 cntpct=0xae1cc10 reload=0xadfe389..0xadfe677
+[switch 2] core=2 vm=2 vcpu=0 counter=0 cntpct=0xae4aa70 reload=0xae2855d..0xae29154
+[smmu] lock ok vm=1 vttbr_table=0x4f100000 pcie_mapped=1 smmu_mmio=AccessNone window_ticks=480812
+[switch 2] core=3 vm=3 vcpu=0 counter=0 cntpct=0xae87fa3 reload=0xae5d0a0..0xae60c32
+[switch 3] core=0 vm=0 vcpu=0 counter=0 cntpct=0xae90e76 reload=0xae5ac7e..0xae5bbe0
+[switch 1] core=1 vm=1 vcpu=0 counter=0 cntpct=0xaec1b77 reload=0xad991dc..0xad99259
+[switch 3] core=2 vm=2 vcpu=0 counter=0 cntpct=0xaec1a7d reload=0xae7d0d5..0xae7d28b
+[smmu] lock probe fault vm1 write=1 esr=0x939f004f far=0x9050020 state_unchanged=1
+[switch 3] core=3 vm=3 vcpu=0 counter=0 cntpct=0xaf297de reload=0xaeb7b8e..0xaeb8419
+[switch 4] core=0 vm=0 vcpu=0 counter=0 cntpct=0xaf344f6 reload=0xaecfe07..0xaed06d1
+[switch 5] core=0 vm=0 vcpu=0 counter=0 cntpct=0xaf8620b reload=0xaf632b8..0xaf63529
+[switch 4] core=3 vm=3 vcpu=0 counter=0 cntpct=0xaf862c7 reload=0xaf4b0fa..0xaf4e4bc
+[switch 4] core=2 vm=2 vcpu=0 counter=0 cntpct=0xaf9e214 reload=0xaf108f1..0xaf10ae5
+[switch 5] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb04532c reload=0xafb73b0..0xafb9429
+[switch 6] core=0 vm=0 vcpu=0 counter=0 cntpct=0xafbf2a4 reload=0xaf9e34c..0xaf9eec6
+[switch 5] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb07aa66 reload=0xb04f316..0xb063f1e
+[switch 6] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb0e1c4d reload=0xb063cad..0xb065788
+[switch 7] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb0e1d47 reload=0xb08cbf3..0xb099369
+[switch 6] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb0fa59c reload=0xb0a5542..0xb0a56f8
+[switch 7] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb11f950 reload=0xb0f96f6..0xb0fad2e
+[switch 8] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb145ca4 reload=0xb112bfe..0xb11511a
+[switch 8] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb1587b7 reload=0xb14220c..0xb142a98
+[switch 7] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb1746bc reload=0xb12e90f..0xb138976
+[switch 9] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb198b4d reload=0xb17e89a..0xb17eb0b
+[switch 9] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb198d41 reload=0xb165298..0xb1668d0
+[switch 10] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb20fb5b reload=0xb1ccfba..0xb1cd131
+[switch 8] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb21cb1e reload=0xb194bd3..0xb194ec1
+[switch 10] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb213cc9 reload=0xb1b8180..0xb1ba796
+[switch 11] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb24b2c5 reload=0xb22408d..0xb224530
+[switch 9] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb2f1e02 reload=0xb23f0ae..0xb23f35d
+[switch 11] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb30475f reload=0xb261023..0xb263e86
+[switch 12] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb313142 reload=0xb279358..0xb279a6c
+[switch 12] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb34278f reload=0xb3295f2..0xb329863
+[switch 10] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb35cabf reload=0xb30cc6d..0xb30e881
+[switch 13] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb381991 reload=0xb349c80..0xb34af4d
+[switch 13] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb39261f reload=0xb364b69..0xb364e18
+[switch 11] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb3bc217 reload=0xb379638..0xb37986b
+[switch 14] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb3d3994 reload=0xb39bfb0..0xb39ec1f
+[switch 14] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb3d9bb9 reload=0xb3b9eb1..0xb3ba5c5
+[switch 12] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb4010e0 reload=0xb3d0b31..0xb3d0ca8
+[switch 15] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb4261a6 reload=0xb3ec555..0xb3ecbae
+[switch 13] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb464aa0 reload=0xb4260ac..0xb428357
+[switch 15] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb48e3e8 reload=0xb4093bc..0xb40bb49
+[switch 16] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb493ef9 reload=0xb4745d8..0xb475578
+[switch 14] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb4b0aef reload=0xb48ceab..0xb48d15a
+[switch 17] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb50a11c reload=0xb4c5774..0xb4c79e0
+[switch 15] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb50f8c1 reload=0xb4de816..0xb4de98d
+[switch 16] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb50fa38 reload=0xb4aabf6..0xb4ab4ff
+[switch 18] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb550c36 reload=0xb521cbf..0xb537441
+[switch 17] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb57e382 reload=0xb55785e..0xb557a13
+[switch 16] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb5807e2 reload=0xb5367cd..0xb536f9d
+[switch 19] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb5afbfd reload=0xb57bb78..0xb57c6b3
+[switch 18] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb5bde8d reload=0xb594256..0xb596b99
+[switch 17] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb5e7d34 reload=0xb5aa225..0xb5aa419
+[switch 20] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb65faaf reload=0xb5cc217..0xb5cd001
+[switch 18] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb66ec24 reload=0xb5fe456..0xb5feaaf
+[switch 19] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb66563d reload=0xb5e53f2..0xb5e5663
+[switch 21] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb6910b9 reload=0xb675f21..0xb67628c
+[switch 22] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb6f6266 reload=0xb6c3d39..0xb6c3fe9
+[switch 20] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb6f6af2 reload=0xb6a3285..0xb6a3a16
+[switch 19] core=2 vm=2 vcpu=0 counter=0 cntpct=0xb71fa76 reload=0xb68956f..0xb6897e0
+[switch 23] core=0 vm=0 vcpu=0 counter=0 cntpct=0xb730e57 reload=0xb70d501..0xb70d82e
+[switch 21] core=3 vm=3 vcpu=0 counter=0 cntpct=0xb86984b reload=0xb72d2c5..0xb72dc4b
+[smmu] shim->linux switch vm1 entry=0x58000000 dtb=0x67ffe000
+[Murus] guest async fault vm2 name="guest1" kind=fiq core=2 esr=0x9393004f elr=0xffff8000804fb948 far=0xffff800080c65064 intid=15
+[Murus] vm-state vm=guest1 idx=2 state=guest-fault reason=async-fault seq=0
+[Murus] vm-state vm=guest1 idx=2 state=halted reason=async-fault seq=0
+[Murus] core idle
+[Murus] vm-state vm=? idx=7 state=restart-rejected reason=invalid-target seq=1
+[Murus] external restart rejected vm=? idx=7 action=1 seq=1 reason=invalid-target
+[Murus] vm-state vm=guest1 idx=2 state=restart-rejected reason=unknown-action seq=1
+[Murus] external restart rejected vm=guest1 idx=2 action=9 seq=1 reason=unknown-action
+[Murus] vm-state vm=primacy idx=0 state=restart-rejected reason=not-allowed seq=1
+[Murus] external restart rejected vm=primacy idx=0 action=1 seq=1 reason=not-allowed
+[Murus] vm-state vm=guest1 idx=2 state=restart-rejected reason=stale-seq seq=0
+[Murus] external restart rejected vm=guest1 idx=2 action=1 seq=0 reason=stale-seq
+[Murus] vm-state vm=guest1 idx=2 state=restart-accepted reason=external-restart seq=1
+[Murus] external restart accepted vm=guest1 idx=2 action=1 seq=1
+[Murus] vm-state vm=guest1 idx=2 state=restart-completed reason=external-restart seq=1
+[Murus] external restart completed vm=guest1 idx=2 action=1 seq=1
+[Murus] vm-state vm=guest1 idx=2 state=running reason=external-restart seq=1
+[Murus] vm-state vm=guest1 idx=2 state=restart-rejected reason=stale-seq seq=1
+[Murus] external restart rejected vm=guest1 idx=2 action=1 seq=1 reason=stale-seq
+[Murus] vm-state vm=guest1 idx=2 state=restart-rejected reason=stale-seq seq=0
+[Murus] external restart rejected vm=guest1 idx=2 action=1 seq=0 reason=stale-seq
+[Murus] vm-state vm=guest1 idx=2 state=restart-rejected reason=not-halted seq=2
+[Murus] external restart rejected vm=guest1 idx=2 action=1 seq=2 reason=not-halted
+[Murus] guest async fault vm1 name="service" kind=fiq core=1 esr=0x9381004f elr=0xffff8000804fb9e8 far=0xffff80f68060 intid=15
+[Murus] vm-state vm=service idx=1 state=guest-fault reason=async-fault seq=0
+[Murus] vm-state vm=service idx=1 state=halted reason=async-fault seq=0
+[Murus] core idle
+[Murus] vm-state vm=service idx=1 state=restart-accepted reason=external-restart seq=2
+[Murus] external restart accepted vm=service idx=1 action=1 seq=2
+[Murus] smmu audit coverage: table=4096 bytes registers=21
+[smmu] enumerate channels: mmio=checked alias=N/A qemu-single-window secure_el3=N/A qemu-no-el3 power_clock_reset=N/A qemu-virt
+[Murus] virtio write dropped: service backend halted
+[Murus] vm-state vm=service idx=1 state=restart-completed reason=external-restart seq=2
+[Murus] external restart completed vm=service idx=1 action=1 seq=2
+[Murus] vm-state vm=service idx=1 state=running reason=external-restart seq=2
+[smmu] audit ok entries=64 registers=21 table_hash=0xd891e967f23822f7 state_hash=0x3a59438c1f5f5cf7
+[smmu] lock ok vm=1 vttbr_table=0x4f100000 pcie_mapped=1 smmu_mmio=AccessNone window_ticks=157188
+[smmu] lock probe fault vm1 write=1 esr=0x939f004f far=0x9050020 state_unchanged=1
+[smmu] shim->linux switch vm1 entry=0x58000000 dtb=0x67ffe000

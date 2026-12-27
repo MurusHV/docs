@@ -1,0 +1,24 @@
+python3 tools/scenario.py test qemu-4vm-service-fault-isolation
+Plan: scenario=qemu-4vm-service-fault-isolation action=test
+  target: 4-VM service-fault isolation scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-service-fault-isolation.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-service-fault-isolation.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-service-fault-isolation.toml
+  gdb: not required
+  timeout: 140s; estimated duration: 120s; success: service halt observed; guest survives; no unauthorized write success
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-service-fault-isolation.py --scenario qemu-4vm-service-fault-isolation
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-service-fault-isolation.py --scenario qemu-4vm-service-fault-isolation
+TEST: qemu-4vm-service-fault-isolation: 4-VM service-fault isolation scenario
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 10.00s
+qemu-4vm-service-fault-isolation: waiting (10s/140s), missing: ['[guest1] linux booted', '[guest1] net test: PASS', '[guest1] vsock test: PASS', '[guest1] isolation-1 stress: PASS', '[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: waiting (20s/140s), missing: ['[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: waiting (30s/140s), missing: ['[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: waiting (41s/140s), missing: ['[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: waiting (51s/140s), missing: ['[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: condition met in 58.2s
+qemu-4vm-service-fault-isolation: service halt observed, guest1 survived, unauthorized write denied
+RESULT: PASS (scenario=qemu-4vm-service-fault-isolation)

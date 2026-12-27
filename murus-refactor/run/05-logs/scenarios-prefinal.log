@@ -1,0 +1,1288 @@
+=== qemu-4vm: make test SCENARIO=qemu-4vm ===
+python3 tools/scenario.py test qemu-4vm
+Plan: scenario=qemu-4vm action=test
+  target: Default 4-VM all-stub interactive run and smoke baseline
+  layout: 4 VMs: primacy stub @pCPU0, service stub @pCPU1, guest1 stub @pCPU2, guest2 stub @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt --features test-run
+  guest artifacts: not required
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm.toml
+  gdb: not required
+  timeout: 30s; estimated duration: 20s; success: 4 VM banner/Plan; TEST PASS with 12 switches
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-smoke.py --scenario qemu-4vm
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-smoke.py --scenario qemu-4vm
+TEST: qemu-4vm: Default 4-VM all-stub interactive run and smoke baseline
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 5.51s
+qemu-4vm: condition met in 0.7s
+qemu-4vm: 4-VM banner, 12-switch deterministic TEST PASS
+RESULT: PASS (scenario=qemu-4vm)
+=== RESULT qemu-4vm rc=0 duration=7s ===
+=== smoke: make test SCENARIO=qemu-4vm-smoke ===
+python3 tools/scenario.py test qemu-4vm-smoke
+Plan: scenario=qemu-4vm-smoke action=test
+  target: 4-VM all-stub deterministic smoke
+  layout: 4 VMs: primacy stub @pCPU0, service stub @pCPU1, guest1 stub @pCPU2, guest2 stub @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt --features test-run
+  guest artifacts: not required
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm.toml
+  gdb: not required
+  timeout: 30s; estimated duration: 20s; success: TEST PASS with 4 VM banners and 12 switches
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-smoke.py --scenario qemu-4vm-smoke
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-smoke.py --scenario qemu-4vm-smoke
+TEST: qemu-4vm-smoke: 4-VM all-stub deterministic smoke
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 2.91s
+qemu-4vm-smoke: condition met in 0.8s
+qemu-4vm-smoke: 4-VM banner, 12-switch deterministic TEST PASS
+RESULT: PASS (scenario=qemu-4vm-smoke)
+=== RESULT smoke rc=0 duration=5s ===
+=== stage2: make test SCENARIO=qemu-4vm-stage2-fault ===
+python3 tools/scenario.py test qemu-4vm-stage2-fault
+Plan: scenario=qemu-4vm-stage2-fault action=test
+  target: Stage-2 fault injection regression
+  layout: 4 VMs: primacy stub @pCPU0, service stub @pCPU1, guest1 stub @pCPU2, guest2 stub @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt --features test-run
+  guest artifacts: not required
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm.toml
+  gdb: /Users/aningsk/.local/gdb-aarch64/bin/aarch64-elf-gdb
+  timeout: 60s; estimated duration: 60s; success: QEMU exit 4, TEST FAIL, guest fault evidence
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-stage2-fault.py --scenario qemu-4vm-stage2-fault
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-stage2-fault.py --scenario qemu-4vm-stage2-fault
+TEST: qemu-4vm-stage2-fault: Stage-2 fault injection regression
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 2.65s
+    Finished `release` profile [optimized] target(s) in 0.11s
+qemu-4vm-stage2-fault: injecting at guest_loop=0x500001a0
+qemu-4vm-stage2-fault: injector fault surfaced as guest fault + TEST FAIL
+RESULT: PASS (scenario=qemu-4vm-stage2-fault)
+=== RESULT stage2 rc=0 duration=6s ===
+=== nested: make test SCENARIO=qemu-4vm-nested-el2-fault ===
+python3 tools/scenario.py test qemu-4vm-nested-el2-fault
+Plan: scenario=qemu-4vm-nested-el2-fault action=test
+  target: Nested EL2 fault injection regression
+  layout: 4 VMs: primacy stub @pCPU0, service stub @pCPU1, guest1 stub @pCPU2, guest2 stub @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt --features test-run
+  guest artifacts: not required
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm.toml
+  gdb: /Users/aningsk/.local/gdb-aarch64/bin/aarch64-elf-gdb
+  timeout: 60s; estimated duration: 60s; success: QEMU exit 5, nested EL2 exception evidence
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-nested-el2-fault.py --scenario qemu-4vm-nested-el2-fault
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-nested-el2-fault.py --scenario qemu-4vm-nested-el2-fault
+TEST: qemu-4vm-nested-el2-fault: Nested EL2 fault injection regression
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 2.84s
+qemu-4vm-nested-el2-fault: injecting at vgic_handle_maintenance=0x40084694
+qemu-4vm-nested-el2-fault: maintenance-path fault surfaced as nested EL2 exception
+RESULT: PASS (scenario=qemu-4vm-nested-el2-fault)
+=== RESULT nested rc=0 duration=6s ===
+=== ipc: make test SCENARIO=qemu-4vm-ipc ===
+python3 tools/scenario.py test qemu-4vm-ipc
+Plan: scenario=qemu-4vm-ipc action=test
+  target: Unified 4-VM six-channel IPC scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-ipc.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-ipc.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-ipc.toml
+  gdb: not required
+  timeout: 180s; estimated duration: 180s; success: 4-VM boot; six paired IPC send/receive evidence; batch 3 completes IPC semantics
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-ipc.py --scenario qemu-4vm-ipc
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-ipc.py --scenario qemu-4vm-ipc
+TEST: qemu-4vm-ipc: Unified 4-VM six-channel IPC scenario
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 14.09s
+qemu-4vm-ipc: waiting (10s/180s), missing: ['[service] linux booted', '[service] service VM staying alive', '[guest1] linux booted', '[guest2] linux booted', '[primacy] guest', '[guest1] linux ipc test exit 0', '[guest2] linux ipc test exit 0', '[primacy] ipc sent c0', '[guest1] [ipc-linux] recv PASS channel=0 from=0', '[guest1] [ipc-linux] send PASS channel=1 to=0', '[primacy] ipc recv c1 m2-c1', '[primacy] ipc sent c2', '[guest2] [ipc-linux] recv PASS channel=2 from=0', '[guest2] [ipc-linux] send PASS channel=3 to=0', '[primacy] ipc recv c3 m3-c3', '[guest1] [ipc-linux] send PASS channel=4 to=3', '[guest2] [ipc-linux] recv PASS channel=4 from=2', '[guest2] [ipc-linux] send PASS channel=5 to=2', '[guest1] [ipc-linux] recv PASS channel=5 from=3']
+qemu-4vm-ipc: waiting (20s/180s), missing: ['[guest2] linux booted', '[primacy] guest', '[guest1] linux ipc test exit 0', '[guest2] linux ipc test exit 0', '[primacy] ipc sent c2', '[guest2] [ipc-linux] recv PASS channel=2 from=0', '[guest2] [ipc-linux] send PASS channel=3 to=0', '[primacy] ipc recv c3 m3-c3', '[guest1] [ipc-linux] send PASS channel=4 to=3', '[guest2] [ipc-linux] recv PASS channel=4 from=2', '[guest2] [ipc-linux] send PASS channel=5 to=2', '[guest1] [ipc-linux] recv PASS channel=5 from=3']
+qemu-4vm-ipc: condition met in 20.5s
+qemu-4vm-ipc: 6 static channels paired; primacy stub + service/guest1/guest2 alive; every doorbell delivered exactly once under guest2 2-vCPU TDM
+RESULT: PASS (scenario=qemu-4vm-ipc)
+=== RESULT ipc rc=0 duration=35s ===
+=== virtio: make test SCENARIO=qemu-4vm-virtio ===
+python3 tools/scenario.py test qemu-4vm-virtio
+Plan: scenario=qemu-4vm-virtio action=test
+  target: 4-VM Linux virtio, net and vsock scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-virtio.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-virtio.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-virtio.toml
+  gdb: not required
+  timeout: 140s; estimated duration: 120s; success: generic guest labels; net test PASS; vsock test PASS; no guest fault
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-virtio.py --scenario qemu-4vm-virtio
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-virtio.py --scenario qemu-4vm-virtio
+TEST: qemu-4vm-virtio: 4-VM Linux virtio, net and vsock scenario
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 16.45s
+qemu-4vm-virtio: waiting (10s/140s), missing: ['[service] linux booted', '[guest1] linux booted', '[guest1] net test: PASS', '[guest1] vsock test: PASS']
+qemu-4vm-virtio: waiting (21s/140s), missing: ['[guest1] linux booted', '[guest1] net test: PASS', '[guest1] vsock test: PASS']
+qemu-4vm-virtio: condition met in 29.1s
+qemu-4vm-virtio: generic guest labels; net/vsock PASS; no guest fault
+RESULT: PASS (scenario=qemu-4vm-virtio)
+=== RESULT virtio rc=0 duration=47s ===
+=== service-fault: make test SCENARIO=qemu-4vm-service-fault-isolation ===
+python3 tools/scenario.py test qemu-4vm-service-fault-isolation
+Plan: scenario=qemu-4vm-service-fault-isolation action=test
+  target: 4-VM service-fault isolation scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-service-fault-isolation.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-service-fault-isolation.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-service-fault-isolation.toml
+  gdb: not required
+  timeout: 140s; estimated duration: 120s; success: service halt observed; guest survives; no unauthorized write success
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-service-fault-isolation.py --scenario qemu-4vm-service-fault-isolation
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-service-fault-isolation.py --scenario qemu-4vm-service-fault-isolation
+TEST: qemu-4vm-service-fault-isolation: 4-VM service-fault isolation scenario
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 17.69s
+qemu-4vm-service-fault-isolation: waiting (10s/140s), missing: ['[guest1] linux booted', '[guest1] net test: PASS', '[guest1] vsock test: PASS', '[guest1] isolation-1 stress: PASS', '[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: waiting (20s/140s), missing: ['[guest1] linux booted', '[guest1] net test: PASS', '[guest1] vsock test: PASS', '[guest1] isolation-1 stress: PASS', '[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: waiting (31s/140s), missing: ['[guest1] isolation-1 stress: PASS', '[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: waiting (41s/140s), missing: ['[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: waiting (51s/140s), missing: ['[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: waiting (61s/140s), missing: ['[guest1] isolation-2 service halt observed', '[guest1] isolation-2 guest still alive', '[guest1] isolation-3 unauthorized alias write', '[Murus] virtio write dropped: service backend halted', '[Murus] guest fault vm2']
+qemu-4vm-service-fault-isolation: condition met in 65.2s
+qemu-4vm-service-fault-isolation: service halt observed, guest1 survived, unauthorized write denied
+RESULT: PASS (scenario=qemu-4vm-service-fault-isolation)
+=== RESULT service-fault rc=0 duration=83s ===
+=== smmu-pcie: make test SCENARIO=qemu-4vm-smmu-pcie ===
+python3 tools/scenario.py test qemu-4vm-smmu-pcie
+Plan: scenario=qemu-4vm-smmu-pcie action=test
+  target: 4-VM SMMUv3/PCIe two-stage scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux (EL1 shim + SMMU) @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-smmu-pcie.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-smmu-pcie.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3,iommu=smmuv3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-smmu-pcie.toml
+  gdb: not required
+  timeout: 300s; estimated duration: 240s; success: SMMU five-step order, table/state hashes and ID snapshot; PCIe/virtio binding; guest1 net/vsock PASS
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-smmu.py --scenario qemu-4vm-smmu-pcie --mode normal
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-smmu.py --scenario qemu-4vm-smmu-pcie --mode normal
+TEST: qemu-4vm-smmu-pcie: 4-VM SMMUv3/PCIe two-stage scenario
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 20.55s
+qemu-4vm-smmu-pcie: waiting (10s/300s), missing: ['[service] linux booted', 'PCI host bridge to bus 0000:00', '[service] virtio_blk virtio0: [vda]', '[guest1] net test: PASS', '[guest1] vsock test: PASS']
+qemu-4vm-smmu-pcie: waiting (20s/300s), missing: ['[guest1] net test: PASS', '[guest1] vsock test: PASS']
+qemu-4vm-smmu-pcie: condition met in 22.4s
+[Murus] Type-1 hypervisor booting
+[Murus] running at EL2 on aarch64
+[Murus] smmu audit coverage: table=4096 bytes registers=21
+[smmu] enumerate channels: mmio=checked alias=N/A qemu-single-window secure_el3=N/A qemu-no-el3 power_clock_reset=N/A qemu-virt
+[Murus] config name="m4" hash=0x51cb90878642545c vms=4 smp=1
+[Murus] vm0 name="primacy" entry=0x50000000 uart=0xa000000 pcpu=0
+[Murus] vm1 name="service" entry=0x60000000 uart=0xa001000 pcpu=1
+[Murus] vm2 name="guest1" entry=0x68000000 uart=0xa002000 pcpu=2
+[Murus] vm3 name="guest2" entry=0x78000000 uart=0xa003000 pcpu=3
+[Murus] entering VM0 (timer-driven preemption every 1ms)
+[switch 1] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe08fee2 reload=0xdff7d89..0xdff7dc7
+[switch 1] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe090b56 reload=0xe049733..0xe04a2ac
+[switch 1] core=0 vm=0 vcpu=0 counter=0 cntpct=0xe091bf0 reload=0xdff8a79..0xdffc3d9
+[switch 2] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe196d2f reload=0xe0e24c1..0xe16df60
+[switch 2] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe1857d7 reload=0xe0c4870..0xe0c4c58
+[switch 3] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe23d3c8 reload=0xe226803..0xe2377bd
+[smmu] audit ok entries=64 registers=21 table_hash=0xd891e967f23822f7 state_hash=0x3a59438c1f5f5cf7
+[switch 4] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe28d9ab reload=0xe254e33..0xe254faa
+[switch 3] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe28e13d reload=0xe24bc72..0xe24c28d
+[switch 5] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe2c8425 reload=0xe2ae0b6..0xe2ae74e
+[switch 2] core=0 vm=0 vcpu=0 counter=0 cntpct=0xe2e2794 reload=0xe19b95b..0xe21c049
+[smmu] lock ok vm=1 vttbr_table=0x4f100000 pcie_mapped=1 smmu_mmio=AccessNone window_ticks=2890000
+[switch 4] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe2fbdd4 reload=0xe2d0452..0xe2d0b28
+[switch 1] core=1 vm=1 vcpu=0 counter=0 cntpct=0xe336ea7 reload=0xe08a355..0xe08a837
+[switch 5] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe3538a9 reload=0xe333354..0xe333548
+[switch 6] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe354de7 reload=0xe2ef1f9..0xe2f0b9b
+[switch 3] core=0 vm=0 vcpu=0 counter=0 cntpct=0xe397dae reload=0xe30ca62..0xe30cc18
+[switch 2] core=1 vm=1 vcpu=0 counter=0 cntpct=0xe3e097f reload=0xe35f88e..0xe35fd32
+[switch 6] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe3e0de4 reload=0xe37172d..0xe371a1b
+[switch 4] core=0 vm=0 vcpu=0 counter=0 cntpct=0xe3e1c4c reload=0xe3a71d2..0xe3a7404
+[switch 7] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe3e0c2f reload=0xe379815..0xe3798d1
+[switch 3] core=1 vm=1 vcpu=0 counter=0 cntpct=0xe4b88d2 reload=0xe3f7295..0xe3f78af
+[switch 7] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe4d4a0a reload=0xe4aa77a..0xe4bfb52
+[switch 5] core=0 vm=0 vcpu=0 counter=0 cntpct=0xe5306ca reload=0xe4b6721..0xe4b6bc4
+[switch 8] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe50fe09 reload=0xe4ceb8e..0xe4ceebb
+[switch 8] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe647ace reload=0xe5b3351..0xe644883
+[smmu] lock probe fault vm1 write=1 esr=0x939f004f far=0x9050020 state_unchanged=1
+[switch 9] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe7aea75 reload=0xe7036f5..0xe70455c
+[switch 9] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe7bd785 reload=0xe67d4b7..0xe67d5b1
+[switch 10] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe7dfb9d reload=0xe7bc10f..0xe7bc5b2
+[switch 6] core=0 vm=0 vcpu=0 counter=0 cntpct=0xe7e203c reload=0xe670244..0xe670d41
+[switch 10] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe8798cc reload=0xe7c50db..0xe7c51d5
+[switch 11] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe8b63fd reload=0xe880dbd..0xe881493
+[switch 7] core=0 vm=0 vcpu=0 counter=742598 cntpct=0xe950ab1 reload=0xe8b2d4d..0xe8b2fbe
+[switch 11] core=3 vm=3 vcpu=0 counter=0 cntpct=0xe9b84e5 reload=0xe943ed5..0xe9a55ea
+[switch 12] core=2 vm=2 vcpu=0 counter=0 cntpct=0xe9c1628 reload=0xe94fbcc..0xe94ff37
+[switch 13] core=2 vm=2 vcpu=0 counter=0 cntpct=0xea4bcc2 reload=0xe9c8a9d..0xe9c8b1a
+[switch 8] core=0 vm=0 vcpu=0 counter=2533990 cntpct=0xea4dcbd reload=0xe95cd07..0xe95ce01
+[switch 14] core=2 vm=2 vcpu=0 counter=0 cntpct=0xeb09673 reload=0xea6a77b..0xea6b371
+[switch 12] core=3 vm=3 vcpu=0 counter=0 cntpct=0xea6cd91 reload=0xe9bffb2..0xea4bace
+[switch 9] core=0 vm=0 vcpu=0 counter=2533990 cntpct=0xebdb45c reload=0xeb6327c..0xeb7b5ef
+[switch 15] core=2 vm=2 vcpu=0 counter=0 cntpct=0xebf814c reload=0xeb89514..0xeb89a35
+[switch 10] core=0 vm=0 vcpu=0 counter=5660229 cntpct=0xed9428f reload=0xed06d54..0xed072f1
+[switch 13] core=3 vm=3 vcpu=0 counter=0 cntpct=0xeda4808 reload=0xec7b71a..0xec7bbbe
+[switch 16] core=2 vm=2 vcpu=0 counter=0 cntpct=0xedd9733 reload=0xed8a64f..0xed8b37e
+[switch 11] core=0 vm=0 vcpu=0 counter=6131475 cntpct=0xedd98aa reload=0xeda37eb..0xeda39df
+[switch 12] core=0 vm=0 vcpu=0 counter=7537466 cntpct=0xee99312 reload=0xee385c1..0xee38738
+[switch 17] core=2 vm=2 vcpu=0 counter=0 cntpct=0xeeda0ab reload=0xede6253..0xede6735
+[switch 14] core=3 vm=3 vcpu=0 counter=0 cntpct=0xee99d15 reload=0xedb276c..0xedb28e3
+[switch 18] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf01a27f reload=0xef96bb6..0xef96f9e
+[switch 19] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf12e571 reload=0xf04ee3f..0xf04ef77
+[switch 13] core=0 vm=0 vcpu=0 counter=11097699 cntpct=0xf050011 reload=0xeeff615..0xeeffc6e
+[switch 15] core=3 vm=3 vcpu=0 counter=0 cntpct=0xf1b24c5 reload=0xf042d21..0xf043203
+[switch 14] core=0 vm=0 vcpu=0 counter=12026974 cntpct=0xf1c3867 reload=0xf188d32..0xf188f26
+[switch 16] core=3 vm=3 vcpu=0 counter=0 cntpct=0xf2551fe reload=0xf1c8fce..0xf1c94b0
+[switch 15] core=0 vm=0 vcpu=0 counter=12026974 cntpct=0xf29ba69 reload=0xf26ba97..0xf29804e
+[switch 20] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf2a58dc reload=0xf136cb2..0xf137d4c
+[switch 21] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf2fc837 reload=0xf2acb9b..0xf2acc56
+[switch 22] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf393a2f reload=0xf308bc6..0xf308fae
+[switch 16] core=0 vm=0 vcpu=0 counter=12026974 cntpct=0xf39715c reload=0xf2a4709..0xf30a1fd
+[switch 23] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf47eb2c reload=0xf3f3996..0xf3f47fd
+[switch 17] core=3 vm=3 vcpu=0 counter=0 cntpct=0xf4d571c reload=0xf277617..0xf277a7c
+[switch 17] core=0 vm=0 vcpu=0 counter=12823363 cntpct=0xf56e4ab reload=0xf4d3e35..0xf4d477c
+[switch 18] core=3 vm=3 vcpu=0 counter=0 cntpct=0xf57f753 reload=0xf53bffb..0xf53c3a4
+[switch 24] core=2 vm=2 vcpu=0 counter=0 cntpct=0xf5a1e5a reload=0xf4ff508..0xf4ff602
+[switch 19] core=3 vm=3 vcpu=0 counter=0 cntpct=0xf5d960c reload=0xf586a51..0xf586b0c
+[switch 18] core=0 vm=0 vcpu=0 counter=12823363 cntpct=0xf65ec14 reload=0xf57e11c..0xf5a11e6
+[smmu] shim->linux switch vm1 entry=0x58000000 dtb=0x67ffe000
+[primacy] psci
+[primacy] smc
+[primacy] guest
+[primacy] vtimer
+[primacy] vtimer
+[guest2] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+
+[guest1] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+
+[guest1] Linux version 6.18.68 (murus@murus-builder) (aarch64-linux-gnu-gcc (GCC) 15.2.0, GNU ld (GNU Binutils) 2.45) #54 SMP 2026-12-19 [guest1] 00:00:00 UTC
+
+[guest1] Machine model: Murus Virtual Machine
+
+[guest2] Linux version 6.18.68 (murus@murus-builder) (aarch64-linux-gnu-gcc (GCC) 15.2.0, GNU ld (GNU Binutils) 2.45) #54 SMP 2026-12-19 [guest2] 00:00:00 UTC
+
+[guest2] Machine model: Murus Virtual Machine
+
+[guest2] earlycon: pl11 at MMIO 0x000000000a003000 (options '115200n8')
+
+[guest2] printk: legacy bootconsole [pl11] enabled
+
+[guest1] earlycon: pl11 at MMIO 0x000000000a002000 (options '115200n8')
+
+[guest2] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+
+[guest1] printk: legacy bootconsole [pl11] enabled
+
+[guest2] Zone ranges:
+
+[guest2]   DMA      [mem 0x0000000078000000-0x00000000b7ffffff]
+
+[guest2]   DMA32    empty
+
+[guest2]   Normal   empty
+
+[guest2] Movable zone start for each node
+
+[guest2] Early memory node ranges
+
+[guest1] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+
+[guest1] Zone ranges:
+
+[guest2]   node   0: [mem 0x0000000078000000-0x00000000b7ffffff]
+
+[guest1]   DMA      [mem 0x0000000068000000-0x0000000077ffffff]
+
+[guest1]   DMA32    empty
+
+[guest1]   Normal   empty
+
+[guest1] Movable zone start for each node
+
+[guest1] Early memory node ranges
+
+[guest1]   node   0: [mem 0x0000000068000000-0x0000000077ffffff]
+
+[guest1] Initmem setup node 0 [mem 0x0000000068000000-0x0000000077ffffff]
+
+[guest2] Initmem setup node 0 [mem 0x0000000078000000-0x00000000b7ffffff]
+
+[guest1] psci: probing for conduit method from DT.
+
+[guest1] psci: PSCIv1.0 detected in firmware.
+
+[guest1] psci: Using standard PSCI v0.2 function IDs
+
+[guest1] psci: MIGRATE_INFO_TYPE not supported.
+
+[guest1] psci: SMC Calling Convention v1.0
+
+[guest2] psci: probing for conduit method from DT.
+
+[guest2] psci: PSCIv1.0 detected in firmware.
+
+[guest2] psci: Using standard PSCI v0.2 function IDs
+
+[guest1] percpu: Embedded 14 pages/cpu s27416 r0 d29928 u57344
+
+[guest2] psci: MIGRATE_INFO_TYPE not supported.
+
+[guest2] psci: SMC Calling Convention v1.0
+
+[guest2] percpu: Embedded 14 pages/cpu s27416 r0 d29928 u57344
+
+[guest1] Detected PIPT I-cache on CPU0
+
+[guest2] Detected PIPT I-cache on CPU0
+
+[guest1] CPU features: detected: GICv3 CPU interface
+
+[guest1] CPU features: detected: Spectre-v2
+
+[guest1] CPU features: detected: Spectre-v4
+
+[guest1] CPU features: detected: Spectre-BHB
+
+[guest2] CPU features: detected: GICv3 CPU interface
+
+[guest2] CPU features: detected: Spectre-v2
+
+[guest2] CPU features: detected: Spectre-v4
+
+[guest2] CPU features: detected: Spectre-BHB
+
+[guest2] alternatives: applying boot alternatives
+
+[guest2] Kernel command line: console=ttyAMA0,115200 earlycon rdinit=/init root=/dev/vda
+
+[guest1] alternatives: applying boot alternatives
+
+[guest1] Kernel command line: console=ttyAMA0,115200 earlycon rdinit=/init root=/dev/vda
+
+[guest1] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+
+[guest2] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+
+[guest2] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+
+[guest1] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+
+[guest2] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+
+[guest1] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+
+[guest2] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+
+[guest1] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+
+[guest1] software IO TLB: area num 1.
+
+[guest2] software IO TLB: area num 2.
+
+[guest1] software IO TLB: mapped [mem 0x0000000077eb9000-0x0000000077ef9000] (0MB)
+
+[guest1] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+
+[guest2] software IO TLB: mapped [mem 0x00000000b6b00000-0x00000000b6c00000] (1MB)
+
+[guest2] Built 1 zonelists, mobility grouping on.  Total pages: 262144
+
+[guest1] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+
+[guest2] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+
+[guest1] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+
+[guest2] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+
+[guest1] rcu: Hierarchical RCU implementation.
+
+[guest1] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1.
+
+[guest2] rcu: Hierarchical RCU implementation.
+
+[guest1] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+
+[guest2] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=2.
+
+[guest2] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+
+[guest2] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+
+[guest1] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+
+[guest2] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+
+[guest1] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+
+[guest2] GICv3: 988 SPIs implemented
+
+[guest2] GICv3: 0 Extended SPIs implemented
+
+[guest1] GICv3: 988 SPIs implemented
+
+[guest2] Root IRQ handler: gic_handle_irq
+
+[guest1] GICv3: 0 Extended SPIs implemented
+
+[guest2] GICv3: GICv3 features: 16 PPIs
+
+[guest1] Root IRQ handler: gic_handle_irq
+
+[guest1] GICv3: GICv3 features: 16 PPIs
+
+[guest1] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+
+[guest2] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+
+[guest1] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+
+[guest2] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+
+[guest1] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+
+[guest1] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+
+[service] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+
+[guest2] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+
+[guest1] arch_timer: cp15 timer running at 62.50MHz (virt).
+
+[guest1] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+
+[service] Linux version 6.18.68 (murus@murus-builder) (aarch64-linux-gnu-gcc (GCC) 15.2.0, GNU ld (GNU Binutils) 2.45) #54 SMP 2026-12-19 [service] 00:00:00 UTC
+
+[service] Machine model: Murus Virtual Machine
+
+[service] earlycon: pl11 at MMIO 0x000000000a001000 (options '115200n8')
+
+[service] printk: legacy bootconsole [pl11] enabled
+
+[guest2] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+
+[guest2] arch_timer: cp15 timer running at 62.50MHz (virt).
+
+[guest2] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+
+[guest2] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+
+[service] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+
+[guest1] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+
+[guest1] Console: colour dummy device 80x25
+
+[guest1] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+
+[guest1] pid_max: default: 32768 minimum: 301
+
+[service] Zone ranges:
+
+[service]   DMA      [mem 0x0000000058000000-0x0000000067ffffff]
+
+[service]   DMA32    empty
+
+[service]   Normal   empty
+
+[service] Movable zone start for each node
+
+[guest2] Console: colour dummy device 80x25
+
+[service] Early memory node ranges
+
+[service]   node   0: [mem 0x0000000058000000-0x0000000067ffffff]
+
+[service] Initmem setup node 0 [mem 0x0000000058000000-0x0000000067ffffff]
+
+[guest1] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+
+[guest1] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+
+[guest2] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+
+[service] psci: probing for conduit method from DT.
+
+[guest2] pid_max: default: 32768 minimum: 301
+
+[service] psci: PSCIv1.0 detected in firmware.
+
+[service] psci: Using standard PSCI v0.2 function IDs
+
+[guest2] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+
+[service] psci: MIGRATE_INFO_TYPE not supported.
+
+[guest2] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+
+[service] psci: SMC Calling Convention v1.0
+
+[service] percpu: Embedded 14 pages/cpu s27416 r0 d29928 u57344
+
+[service] Detected PIPT I-cache on CPU0
+
+[service] CPU features: detected: GICv3 CPU interface
+
+[service] CPU features: detected: Spectre-v2
+
+[service] CPU features: detected: Spectre-v4
+
+[service] CPU features: detected: Spectre-BHB
+
+[service] alternatives: applying boot alternatives
+
+[service] Kernel command line: console=ttyAMA0,115200 earlycon rdinit=/init murus.role=service murus.virtio=0xb000000 murus.virtio_notify=[service] 0xc000000 murus.peer_ram=0x68000000:0x10000000 murus.virtio=0xb001000 murus.virtio_notify=0xc001000 murus.peer_ram=0x68000000:0x[guest1] rcu: Hierarchical SRCU implementation.
+
+[guest1] rcu: 	Max phase no-delay instances is 1000.
+
+[service] 10000000 murus.virtio=0xb002000 murus.virtio_notify=0xc002000 murus.peer_ram=0x68000000:0x10000000
+
+[guest2] rcu: Hierarchical SRCU implementation.
+
+[guest2] rcu: 	Max phase no-delay instances is 1000.
+
+[guest2] smp: Bringing up secondary CPUs ...
+
+[service] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+
+[guest1] smp: Bringing up secondary CPUs ...
+
+[guest1] smp: Brought up 1 node, 1 CPU
+
+[service] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+
+[service] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+
+[service] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+
+[service] software IO TLB: area num 1.
+
+[service] software IO TLB: mapped [mem 0x0000000067eb9000-0x0000000067ef9000] (0MB)
+
+[service] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+
+[service] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+
+[service] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+
+[guest1] SMP: Total of 1 processors activated.
+
+[guest1] CPU: All CPU(s) started at EL1
+
+[guest1] CPU features: detected: 32-bit EL0 Support
+
+[guest1] CPU features: detected: CRC32 instructions
+
+[guest1] alternatives: applying system-wide alternatives
+
+[service] rcu: Hierarchical RCU implementation.
+
+[guest2] Detected PIPT I-cache on CPU1
+
+[service] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1.
+
+[guest2] GICv3: CPU1: found redistributor 1 region 0:0x00000000080c0000
+
+[service] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+
+[service] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+
+[guest2] CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+
+[guest2] smp: Brought up 1 node, 2 CPUs
+
+[service] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+
+[guest1] Memory: 243192K/262144K available (5120K kernel code, 700K rwdata, 1024K rodata, 4800K init, 259K bss, 17496K reserved, 0K cma-r[guest2] SMP: Total of 2 processors activated.
+
+[guest1] eserved)
+
+[guest2] CPU: All CPU(s) started at EL1
+
+[guest2] CPU features: detected: 32-bit EL0 Support
+
+[guest2] CPU features: detected: CRC32 instructions
+
+[service] GICv3: 988 SPIs implemented
+
+[service] GICv3: 0 Extended SPIs implemented
+
+[service] Root IRQ handler: gic_handle_irq
+
+[service] GICv3: GICv3 features: 16 PPIs
+
+[service] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+
+[service] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+
+[guest2] alternatives: applying system-wide alternatives
+
+[guest1] devtmpfs: initialized
+
+[service] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+
+[service] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+
+[service] arch_timer: cp15 timer running at 62.50MHz (virt).
+
+[service] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+
+[service] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+
+[guest1] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+
+[guest1] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+
+[service] Console: colour dummy device 80x25
+
+[guest1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+
+[guest1] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+
+[guest1] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+
+[service] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+
+[guest1] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+
+[service] pid_max: default: 32768 minimum: 301
+
+[guest1] ASID allocator initialised with 65536 entries
+
+[guest1] Serial: AMBA PL011 UART driver
+
+[service] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+
+[service] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+
+[guest1] a002000.pl011: ttyAMA0 at MMIO 0xa002000 (irq = 13, base_baud = 0) is a PL011 rev0
+
+[guest1] printk: console [ttyAMA0] enabled
+
+[guest1] printk: console [ttyAMA0] enabled
+
+[service] rcu: Hierarchical SRCU implementation.
+
+[service] rcu: 	Max phase no-delay instances is 1000.
+
+[guest1] printk: legacy bootconsole [pl11] disabled
+
+[guest1] printk: legacy bootconsole [pl11] disabled
+
+[service] smp: Bringing up secondary CPUs ...
+
+[service] smp: Brought up 1 node, 1 CPU
+
+[service] SMP: Total of 1 processors activated.
+
+[service] CPU: All CPU(s) started at EL1
+
+[guest1] pps_core: LinuxPPS API ver. 1 registered
+
+[service] CPU features: detected: 32-bit EL0 Support
+
+[service] CPU features: detected: CRC32 instructions
+
+[guest1] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+
+[guest1] PTP clock support registered
+
+[guest1] vgaarb: loaded
+
+[service] alternatives: applying system-wide alternatives
+
+[guest1] clocksource: Switched to clocksource arch_sys_counter
+
+[guest2] Memory: 1011100K/1048576K available (5120K kernel code, 700K rwdata, 1024K rodata, 4800K init, 259K bss, 33308K reserved, 0K cma[service] Memory: 243192K/262144K available (5120K kernel code, 700K rwdata, 1024K rodata, 4800K init, 259K bss, 17496K reserved, 0K cma-r[service] eserved)
+
+[guest2] -reserved)
+
+[guest1] NET: Registered PF_INET protocol family
+
+[service] devtmpfs: initialized
+
+[guest1] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+
+[guest1] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+
+[guest1] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+
+[guest1] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+
+[guest2] devtmpfs: initialized
+
+[service] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+
+[service] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+
+[guest1] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+
+[guest1] TCP: Hash tables configured (established 2048 bind 2048)
+
+[guest1] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+
+[service] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+
+[guest1] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+
+[guest1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+
+[guest1] PCI: CLS 0 bytes, default 64
+
+[guest2] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+
+[guest1] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+
+[service] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+
+[service] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+
+[guest2] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+
+[service] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+
+[service] ASID allocator initialised with 65536 entries
+
+[service] Serial: AMBA PL011 UART driver
+
+[guest2] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+
+[service] a001000.pl011: ttyAMA0 at MMIO 0xa001000 (irq = 13, base_baud = 0) is a PL011 rev0
+
+[guest2] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+
+[guest2] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+
+[service] printk: console [ttyAMA0] enabled
+
+[guest2] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+
+[service] printk: console [ttyAMA0] enabled
+
+[service] printk: legacy bootconsole [pl11] disabled
+
+[guest2] ASID allocator initialised with 65536 entries
+
+[service] printk: legacy bootconsole [pl11] disabled
+
+[guest2] Serial: AMBA PL011 UART driver
+
+[service] pps_core: LinuxPPS API ver. 1 registered
+
+[service] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+
+[service] PTP clock support registered
+
+[service] vgaarb: loaded
+
+[service] clocksource: Switched to clocksource arch_sys_counter
+
+[guest2] a003000.pl011: ttyAMA0 at MMIO 0xa003000 (irq = 13, base_baud = 0) is a PL011 rev0
+
+[guest2] printk: console [ttyAMA0] enabled
+
+[service] NET: Registered PF_INET protocol family
+
+[guest2] printk: console [ttyAMA0] enabled
+
+[service] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+
+[service] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+
+[service] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+
+[guest2] printk: legacy bootconsole [pl11] disabled
+
+[service] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+
+[guest2] printk: legacy bootconsole [pl11] disabled
+
+[service] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+
+[service] TCP: Hash tables configured (established 2048 bind 2048)
+
+[service] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+
+[service] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+
+[service] NET: Registered PF_UNIX/PF_LOCAL protocol family
+
+[service] PCI: CLS 0 bytes, default 64
+
+[service] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+
+[guest2] pps_core: LinuxPPS API ver. 1 registered
+
+[guest2] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+
+[guest2] PTP clock support registered
+
+[guest2] vgaarb: loaded
+
+[service] pci-host-generic c0000000.pcie: host bridge /pcie@c0000000 ranges:
+
+[service] pci-host-generic c0000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+
+[service] pci-host-generic c0000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+
+[guest2] clocksource: Switched to clocksource arch_sys_counter
+
+[service] pci-host-generic c0000000.pcie:      MEM 0x00e0000000..0x00efffffff -> 0x8000000000
+
+[service] pci-host-generic c0000000.pcie: ECAM at [mem 0xc0000000-0xcfffffff] for [bus 00-ff]
+
+[service] pci-host-generic c0000000.pcie: PCI host bridge to bus 0000:00
+
+[service] pci_bus 0000:00: root bus resource [bus 00-ff]
+
+[service] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+
+[service] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+
+[service] pci_bus 0000:00: root bus resource [mem 0xe0000000-0xefffffff] (bus address [0x8000000000-0x800fffffff])
+
+[service] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+
+[service] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+
+[service] pci 0000:00:01.0: BAR 0 [io  0x0000-0x007f]
+
+[service] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+
+[service] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+
+[service] pci 0000:00:02.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+
+[service] pci 0000:00:02.0: BAR 0 [io  0x0000-0x001f]
+
+[service] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+
+[guest2] NET: Registered PF_INET protocol family
+
+[guest2] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+
+[service] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+
+[service] pci 0000:00:02.0: ROM [mem 0x00000000-0x0003ffff pref]
+
+[service] pci 0000:00:03.0: [1af4:1003] type 00 class 0x078000 conventional PCI endpoint
+
+[service] pci 0000:00:03.0: BAR 0 [io  0x0000-0x003f]
+
+[service] pci 0000:00:03.0: BAR 1 [mem 0x00000000-0x00000fff]
+
+[guest2] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+
+[service] pci 0000:00:03.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+
+[service] pci 0000:00:02.0: ROM [mem 0x10000000-0x1003ffff pref]: assigned
+
+[service] pci 0000:00:01.0: BAR 4 [mem 0xe0000000-0xe0003fff 64bit pref]: assigned
+
+[service] pci 0000:00:02.0: BAR 4 [mem 0xe0004000-0xe0007fff 64bit pref]: assigned
+
+[service] pci 0000:00:03.0: BAR 4 [mem 0xe0008000-0xe000bfff 64bit pref]: assigned
+
+[guest2] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+
+[service] pci 0000:00:01.0: BAR 1 [mem 0x10040000-0x10040fff]: assigned
+
+[service] pci 0000:00:02.0: BAR 1 [mem 0x10041000-0x10041fff]: assigned
+
+[guest2] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+
+[service] pci 0000:00:03.0: BAR 1 [mem 0x10042000-0x10042fff]: assigned
+
+[guest2] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+
+[service] pci 0000:00:01.0: BAR 0 [io  0x1000-0x107f]: assigned
+
+[service] pci 0000:00:03.0: BAR 0 [io  0x1080-0x10bf]: assigned
+
+[service] pci 0000:00:02.0: BAR 0 [io  0x10c0-0x10df]: assigned
+
+[service] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+
+[guest2] TCP: Hash tables configured (established 8192 bind 8192)
+
+[guest2] UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+
+[guest2] UDP-Lite hash table entries: 512 (order: 3, 32768 bytes, linear)
+
+[guest2] NET: Registered PF_UNIX/PF_LOCAL protocol family
+
+[guest2] PCI: CLS 0 bytes, default 64
+
+[service] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+
+[service] pci_bus 0000:00: resource 6 [mem 0xe0000000-0xefffffff]
+
+[service] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+
+[guest2] workingset: timestamp_bits=62 max_order=18 bucket_order=0
+
+[service] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+
+[service] virtio-pci 0000:00:03.0: enabling device (0000 -> 0003)
+
+[guest2] NET: Registered PF_INET6 protocol family
+
+[guest2] Segment Routing with IPv6
+
+[guest2] In-situ OAM (IOAM) with IPv6
+
+[guest2] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+
+[service] virtio_blk virtio0: 1/0/0 default/read/poll queues
+
+[service] virtio_blk virtio0: [vda] 7680 512-byte logical blocks (3.93 MB/3.75 MiB)
+
+[guest2] NET: Registered PF_PACKET protocol family
+
+[guest2] NET: Registered PF_VSOCK protocol family
+
+[service] NET: Registered PF_INET6 protocol family
+
+[guest2] clk: Disabling unused clocks
+
+[service] Segment Routing with IPv6
+
+[service] In-situ OAM (IOAM) with IPv6
+
+[service] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+
+[service] NET: Registered PF_PACKET protocol family
+
+[service] NET: Registered PF_VSOCK protocol family
+
+[service] clk: Disabling unused clocks
+
+[service] Freeing unused kernel memory: 4800K
+
+[service] Run /init as init process
+
+[guest2] Freeing unused kernel memory: 4800K
+
+[guest2] Run /init as init process
+
+[service] linux booted
+
+[service] starting /usr/bin/murus-service
+
+[service] [murus-service] starting
+
+[service] [murus-service] regs blk=0xb000000 net=0xb001000 vsock=0xb002000 notify blk=0xc000000 net=0xc001000 vsock=0xc002000 peer=0x68000[service] 000:268435456
+
+[service] virtio_net virtio1 eth0: entered promiscuous mode
+
+[service] [murus-service] host net backend eth0
+
+[service] [murus-service] host vsock backend /dev/vport2p1
+
+[service] [murus-service] host blk backend /dev/vda
+
+[guest2] linux booted
+
+[guest2] net test: FAIL (eth0 missing)
+
+[guest2] vsock connect (cid 2 port 1234): No such device
+
+[guest2] vsock test: FAIL
+
+[guest1] virtio_blk virtio0: 1/0/0 default/read/poll queues
+
+[service] [murus-service] blk q0 ready num=256 desc=0x68f2c000 avail=0x68f2d000 used=0x68f2e000
+
+[guest1] virtio_blk virtio0: [vda] 131072 512-byte logical blocks (67.1 MB/64.0 MiB)
+
+[service] [murus-service] net q0 ready num=256 desc=0x68f84000 avail=0x68f85000 used=0x68f86000
+
+[service] [murus-service] net q1 ready num=256 desc=0x68fa4000 avail=0x68fa5000 used=0x68fa6000
+
+[service] [murus-service] net q2 ready num=256 desc=0x68fa8000 avail=0x68fa9000 used=0x68faa000
+
+[guest1] NET: Registered PF_INET6 protocol family
+
+[guest1] Segment Routing with IPv6
+
+[guest1] In-situ OAM (IOAM) with IPv6
+
+[guest1] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+
+[guest1] NET: Registered PF_PACKET protocol family
+
+[service] [murus-service] vsock q0 ready num=256 desc=0x69b60000 avail=0x69b61000 used=0x69b62000
+
+[service] [murus-service] vsock q1 ready num=256 desc=0x69b64000 avail=0x69b65000 used=0x69b66000
+
+[service] [murus-service] vsock q2 ready num=256 desc=0x69b78000 avail=0x69b79000 used=0x69b7a000
+
+[guest1] NET: Registered PF_VSOCK protocol family
+
+[guest1] clk: Disabling unused clocks
+
+[guest1] Freeing unused kernel memory: 4800K
+
+[guest1] Run /init as init process
+
+[guest1] EXT4-fs (vda): mounting ext2 file system using the ext4 subsystem
+
+[guest1] EXT4-fs (vda): mounted filesystem 4bd8e6f5-c641-6d3c-1d9a-f93668daf0c6 r/w without journal. Quota mode: disabled.
+
+[guest1] switching to virtio-blk rootfs /dev/vda
+
+[guest1] linux booted
+
+[guest1] net test: PASS
+
+[guest1] vsock ok
+
+[guest1] vsock test: PASS
+
+
+RESULT: PASS (scenario=qemu-4vm-smmu-pcie)
+=== RESULT smmu-pcie rc=0 duration=44s ===
+=== smmu-audit-reject: make test SCENARIO=qemu-4vm-smmu-audit-reject ===
+python3 tools/scenario.py test qemu-4vm-smmu-audit-reject
+Plan: scenario=qemu-4vm-smmu-audit-reject action=test
+  target: 4-VM SMMU audit rejection scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux (EL1 shim + SMMU) @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-smmu-audit-reject.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-smmu-audit-reject.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3,iommu=smmuv3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-smmu-audit-reject.toml
+  gdb: not required
+  timeout: 140s; estimated duration: 120s; success: audit failed: refusing to lock; service Linux not entered
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-smmu.py --scenario qemu-4vm-smmu-audit-reject --mode audit-reject
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-smmu.py --scenario qemu-4vm-smmu-audit-reject --mode audit-reject
+TEST: qemu-4vm-smmu-audit-reject: 4-VM SMMU audit rejection scenario
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 13.33s
+qemu-4vm-smmu-audit-reject: condition met in 4.2s
+[Murus] Type-1 hypervisor booting
+[Murus] running at EL2 on aarch64
+[Murus] smmu audit coverage: table=4096 bytes registers=21
+[smmu] enumerate channels: mmio=checked alias=N/A qemu-single-window secure_el3=N/A qemu-no-el3 power_clock_reset=N/A qemu-virt
+[Murus] config name="m4-sa003" hash=0xdece84b59ed5d40f vms=4 smp=1
+[Murus] vm0 name="primacy" entry=0x50000000 uart=0xa000000 pcpu=0
+[Murus] vm1 name="service" entry=0x60000000 uart=0xa001000 pcpu=1
+[Murus] vm2 name="guest1" entry=0x68000000 uart=0xa002000 pcpu=2
+[Murus] vm3 name="guest2" entry=0x78000000 uart=0xa003000 pcpu=3
+[Murus] entering VM0 (timer-driven preemption every 1ms)
+[smmu] audit failed table=0 table_hash=0 ids=1 registers=1 state_hash_ok=0 table_hash=0x4d70fbe2539e2aff expected_table_hash=0xd891e967f23822f7 state_hash=0xec492b1e7549b5f expected_state_hash=0x3a59438c1f5f5cf7
+[smmu] audit failed: refusing to lock; service VM Linux not entered
+[switch [Murus] platform exit status=1
+[Murus] Type-1 hypervisor booting
+[Murus] running at EL2 on aarch64
+
+RESULT: PASS (scenario=qemu-4vm-smmu-audit-reject)
+=== RESULT smmu-audit-reject rc=0 duration=19s ===
+=== console-default: make test SCENARIO=qemu-4vm-console ===
+python3 tools/scenario.py test qemu-4vm-console
+Plan: scenario=qemu-4vm-console action=test
+  target: Dual-UART 4-VM console mux, tty and escape semantics
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-console.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-console.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-console.toml
+  guest console connection: nc 127.0.0.1 4444 (CONSOLE_PORT or --console-port overrides the port)
+  gdb: not required
+  timeout: 140s; estimated duration: 120s; success: dual-UART console semantics PASS (tagged UART0 log, focused UART1 raw, configurable escape, tty/respawn, pause/log-only, drop counters, QEMU monitor smoke)
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-console.py --scenario qemu-4vm-console
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-console.py --scenario qemu-4vm-console
+TEST: qemu-4vm-console: Dual-UART 4-VM console mux, tty and escape semantics (prefix=Ctrl-A 0x01, source=crates/platform-qemu-virt/config/qemu-4vm-console.toml)
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 11.26s
+qemu-4vm-console: escape=Ctrl-A dual-UART semantics PASS (focus/log-only/pause/tty/respawn/drop counters/QEMU monitor)
+RESULT: PASS (scenario=qemu-4vm-console)
+=== RESULT console-default rc=0 duration=45s ===
+=== console-0x1d: env CONSOLE_ESCAPE=0x1d make test SCENARIO=qemu-4vm-console ===
+python3 tools/scenario.py test qemu-4vm-console
+Plan: scenario=qemu-4vm-console action=test
+  target: Dual-UART 4-VM console mux, tty and escape semantics
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-console.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-console.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-] (0x1d); source: CONSOLE_ESCAPE
+  note: CONSOLE_ESCAPE overrides [hypervisor] console_escape at build time; the hypervisor is rebuilt with this prefix
+  guest console connection: nc 127.0.0.1 4444 (CONSOLE_PORT or --console-port overrides the port)
+  gdb: not required
+  timeout: 140s; estimated duration: 120s; success: dual-UART console semantics PASS (tagged UART0 log, focused UART1 raw, configurable escape, tty/respawn, pause/log-only, drop counters, QEMU monitor smoke)
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-console.py --scenario qemu-4vm-console
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-console.py --scenario qemu-4vm-console
+TEST: qemu-4vm-console: Dual-UART 4-VM console mux, tty and escape semantics (prefix=Ctrl-] 0x1d, source=CONSOLE_ESCAPE)
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 11.64s
+qemu-4vm-console: escape=Ctrl-] dual-UART semantics PASS (focus/log-only/pause/tty/respawn/drop counters/QEMU monitor)
+RESULT: PASS (scenario=qemu-4vm-console)
+=== RESULT console-0x1d rc=0 duration=47s ===
+=== single-uart-default: make test SCENARIO=qemu-4vm-single-uart ===
+python3 tools/scenario.py test qemu-4vm-single-uart
+Plan: scenario=qemu-4vm-single-uart action=test
+  target: Single-UART 4-VM shared log and console mux scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-single-uart.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-single-uart.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-single-uart.toml
+  guest console connection: nc 127.0.0.1 4444 (CONSOLE_PORT or --console-port overrides the port)
+  gdb: not required
+  timeout: 140s; estimated duration: 60s; success: single-UART shared-channel console semantics PASS (tagged EL2/VM log, focused raw, log-only, configurable escape, no heap/busy-wait ring)
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-single-uart.py --scenario qemu-4vm-single-uart
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-single-uart.py --scenario qemu-4vm-single-uart
+TEST: qemu-4vm-single-uart: Single-UART 4-VM shared log and console mux scenario (prefix=Ctrl-A 0x01, source=crates/platform-qemu-virt/config/qemu-4vm-single-uart.toml)
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 10.92s
+qemu-4vm-single-uart: escape=Ctrl-A single-UART semantics PASS (shared tagged log/raw channel, focus/log-only/pause/tty/respawn/drop counters)
+RESULT: PASS (scenario=qemu-4vm-single-uart)
+=== RESULT single-uart-default rc=0 duration=47s ===
+=== single-uart-0x02: env CONSOLE_ESCAPE=0x02 make test SCENARIO=qemu-4vm-single-uart ===
+python3 tools/scenario.py test qemu-4vm-single-uart
+Plan: scenario=qemu-4vm-single-uart action=test
+  target: Single-UART 4-VM shared log and console mux scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-single-uart.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-single-uart.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-B (0x02); source: CONSOLE_ESCAPE
+  note: CONSOLE_ESCAPE overrides [hypervisor] console_escape at build time; the hypervisor is rebuilt with this prefix
+  guest console connection: nc 127.0.0.1 4444 (CONSOLE_PORT or --console-port overrides the port)
+  gdb: not required
+  timeout: 140s; estimated duration: 60s; success: single-UART shared-channel console semantics PASS (tagged EL2/VM log, focused raw, log-only, configurable escape, no heap/busy-wait ring)
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-single-uart.py --scenario qemu-4vm-single-uart
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-single-uart.py --scenario qemu-4vm-single-uart
+TEST: qemu-4vm-single-uart: Single-UART 4-VM shared log and console mux scenario (prefix=Ctrl-B 0x02, source=CONSOLE_ESCAPE)
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 7.64s
+qemu-4vm-single-uart: escape=Ctrl-B single-UART semantics PASS (shared tagged log/raw channel, focus/log-only/pause/tty/respawn/drop counters)
+RESULT: PASS (scenario=qemu-4vm-single-uart)
+=== RESULT single-uart-0x02 rc=0 duration=36s ===
+=== tdm: make test SCENARIO=qemu-4vm-tdm ===
+python3 tools/scenario.py test qemu-4vm-tdm
+Plan: scenario=qemu-4vm-tdm action=test
+  target: 4-VM TDM boot/TDM/deterministic scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-tdm.toml
+  config: crates/platform-qemu-virt/config/qemu-4vm-tdm-budget.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-tdm.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-tdm.toml
+  gdb: not required
+  timeout: 200s; estimated duration: 180s; success: guest2 2 vCPU boot; net/vsock PASS; TDM evidence; TEST PASS
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-tdm.py --scenario qemu-4vm-tdm --mode all
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-tdm.py --scenario qemu-4vm-tdm --mode all
+TEST: qemu-4vm-tdm mode=all: 4-VM TDM boot/TDM/deterministic scenario
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 7.49s
+qemu-4vm-tdm/boot: waiting (10s/200s), missing: ['[guest1] net test: PASS', '[guest1] vsock test: PASS']
+qemu-4vm-tdm/boot: condition met in 10.6s
+qemu-4vm-tdm/boot: guest2 2 vCPU SMP and generic guest1 data path PASS
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 8.90s
+qemu-4vm-tdm/tdm: collected PCPU-timed budget samples vcpu0=304 vcpu1=25
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 7.77s
+qemu-4vm-tdm/test-run: condition met in 3.2s
+qemu-4vm-tdm/test-run: deterministic TEST PASS
+RESULT: PASS (scenario=qemu-4vm-tdm)
+=== RESULT tdm rc=0 duration=45s ===
+=== tdm-smp: make test SCENARIO=qemu-4vm-tdm-smp ===
+python3 tools/scenario.py test qemu-4vm-tdm-smp
+Plan: scenario=qemu-4vm-tdm-smp action=test
+  target: 4-VM TDM SMP secondary-CPU boot scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-tdm.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-tdm.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-tdm.toml
+  gdb: not required
+  timeout: 200s; estimated duration: 150s; success: guest2 2 vCPU SMP boot evidence
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-tdm.py --scenario qemu-4vm-tdm-smp --mode boot
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-tdm.py --scenario qemu-4vm-tdm-smp --mode boot
+TEST: qemu-4vm-tdm-smp mode=boot: 4-VM TDM SMP secondary-CPU boot scenario
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 7.39s
+qemu-4vm-tdm-smp/boot: waiting (10s/200s), missing: ['[guest1] net test: PASS', '[guest1] vsock test: PASS']
+qemu-4vm-tdm-smp/boot: condition met in 18.1s
+qemu-4vm-tdm-smp/boot: guest2 2 vCPU SMP and generic guest1 data path PASS
+RESULT: PASS (scenario=qemu-4vm-tdm-smp)
+=== RESULT tdm-smp rc=0 duration=25s ===
+=== tdm-budget: make test SCENARIO=qemu-4vm-tdm-budget ===
+python3 tools/scenario.py test qemu-4vm-tdm-budget
+Plan: scenario=qemu-4vm-tdm-budget action=test
+  target: 4-VM TDM budget measurement scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-tdm-budget.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-tdm-budget.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-tdm-budget.toml
+  gdb: not required
+  timeout: 200s; estimated duration: 60s; success: at least 20 TDM samples per vCPU; budget/period evidence
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-tdm.py --scenario qemu-4vm-tdm-budget --mode tdm
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-tdm.py --scenario qemu-4vm-tdm-budget --mode tdm
+TEST: qemu-4vm-tdm-budget mode=tdm: 4-VM TDM budget measurement scenario
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 8.13s
+qemu-4vm-tdm-budget/tdm: collected PCPU-timed budget samples vcpu0=366 vcpu1=25
+RESULT: PASS (scenario=qemu-4vm-tdm-budget)
+=== RESULT tdm-budget rc=0 duration=14s ===
+=== tdm-deterministic: make test SCENARIO=qemu-4vm-tdm-deterministic ===
+python3 tools/scenario.py test qemu-4vm-tdm-deterministic
+Plan: scenario=qemu-4vm-tdm-deterministic action=test
+  target: 4-VM TDM deterministic run scenario
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-tdm.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-tdm.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt --features test-run
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-tdm.toml
+  gdb: not required
+  timeout: 90s; estimated duration: 60s; success: TEST PASS (4-VM/TDM test-run)
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-tdm.py --scenario qemu-4vm-tdm-deterministic --mode test-run
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-tdm.py --scenario qemu-4vm-tdm-deterministic --mode test-run
+TEST: qemu-4vm-tdm-deterministic mode=test-run: 4-VM TDM deterministic run scenario
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 7.98s
+qemu-4vm-tdm-deterministic/test-run: condition met in 3.3s
+qemu-4vm-tdm-deterministic/test-run: deterministic TEST PASS
+RESULT: PASS (scenario=qemu-4vm-tdm-deterministic)
+=== RESULT tdm-deterministic rc=0 duration=12s ===
+=== full: make test SCENARIO=qemu-4vm-full ===
+python3 tools/scenario.py test qemu-4vm-full
+Plan: scenario=qemu-4vm-full action=test
+  target: Cumulative 4-VM + TDM + IPC + virtio + SMMU/PCIe + console reference
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-full.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-full.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3,iommu=smmuv3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-full.toml
+  guest console connection: nc 127.0.0.1 4444 (CONSOLE_PORT or --console-port overrides the port)
+  gdb: not required
+  timeout: 300s; estimated duration: 240s; success: cumulative product-form PASS: 4 VMs + TDM vCPU1, SMMU audit/lock/probe/pcie, virtio blk/net/serial, guest1 net/vsock, 6 paired IPC channels, dual-UART console focus/pause/help
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-full.py --scenario qemu-4vm-full
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-full.py --scenario qemu-4vm-full
+TEST: qemu-4vm-full: Cumulative 4-VM + TDM + IPC + virtio + SMMU/PCIe + console reference (prefix=Ctrl-A 0x01)
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 11.49s
+qemu-4vm-full: 4 VMs, SMMU/PCIe + virtio, 6 paired IPC channels, guest2 2-vCPU TDM, dual-UART console mux and focus/pause/help verified
+RESULT: PASS (scenario=qemu-4vm-full)
+=== RESULT full rc=0 duration=34s ===

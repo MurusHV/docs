@@ -1,0 +1,9 @@
+0x000000004008b940 in ?? ()
+Breakpoint 1 at 0x40087fb8
+[Switching to Thread 1.2]
+
+Thread 2 hit Breakpoint 1, 0x0000000040087fb8 in ?? ()
+[Inferior 1 (process 1) detached]
+warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+warning: multi-threaded target stopped without sending a thread-id, using first non-exited thread

@@ -1,0 +1,34 @@
+python3 tools/scenario.py test qemu-4vm-vm-restart
+Plan: scenario=qemu-4vm-vm-restart action=test
+  target: ADR-018/INV-10 platform-issued single-VM restart with validation, SMMU owner rebuild and state publication
+  layout: 4 VMs: primacy stub @pCPU0, service Linux @pCPU1, guest1 Linux @pCPU2, guest2 Linux (2 vCPU) @pCPU3
+  config: crates/platform-qemu-virt/config/qemu-4vm-full.toml
+  build: MURUS_CONFIG=crates/platform-qemu-virt/config/qemu-4vm-full.toml /Users/aningsk/.cargo/bin/cargo build --release --target aarch64-unknown-none -p murus-platform-qemu-virt
+  guest artifacts: required (never rebuilt automatically; freshness not checked); build: guests/scripts/build-all.sh; guide: guests/README.md
+  qemu: virt,virtualization=on,gic-version=3,iommu=smmuv3 (QEMU 10.2.1 (CI) / 11.1.3 (local))
+  console escape: Ctrl-A (0x01); source: crates/platform-qemu-virt/config/qemu-4vm-full.toml
+  gdb: /Users/aningsk/.local/gdb-aarch64/bin/aarch64-elf-gdb
+  timeout: 300s; estimated duration: 240s; success: legal restart accepted and completed with seq/state publication; target re-enters boot; invalid/stale/duplicate/non-allowlisted commands rejected without state change; SMMU owner replays the five steps or is deterministically rejected
+  script: /Library/Developer/CommandLineTools/usr/bin/python3 tools/test-vm-restart.py --scenario qemu-4vm-vm-restart
+  exec: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/aningsk/work/Hypervisor/murus/tools/test-vm-restart.py --scenario qemu-4vm-vm-restart
+TEST: qemu-4vm-vm-restart: ADR-018/INV-10 platform-issued single-VM restart with validation, SMMU owner rebuild and state publication
+   Compiling murus-platform-qemu-virt v0.2.1 (/Users/aningsk/work/Hypervisor/murus/crates/platform-qemu-virt)
+    Finished `release` profile [optimized] target(s) in 9.23s
+    Finished `release` profile [optimized] target(s) in 0.08s
+qemu-4vm-vm-restart boot: waiting (10s/300s), missing: ['[guest1] linux booted', '[guest1] net test: PASS', '[guest1] vsock test: PASS', '[guest2] linux booted']
+qemu-4vm-vm-restart boot: condition met in 12.6s
+qemu-4vm-vm-restart guest1 fault: condition met in 0.4s
+qemu-4vm-vm-restart reject invalid-target: condition met in 0.4s
+qemu-4vm-vm-restart reject unknown-action: condition met in 0.4s
+qemu-4vm-vm-restart reject not-allowlisted: condition met in 0.4s
+qemu-4vm-vm-restart reject zero-seq: condition met in 0.4s
+qemu-4vm-vm-restart guest1 restart accepted/completed: condition met in 2.6s
+qemu-4vm-vm-restart guest1 reboot work markers: condition met in 12.1s
+qemu-4vm-vm-restart reject duplicate-seq: condition met in 0.4s
+qemu-4vm-vm-restart reject stale-seq: condition met in 0.4s
+qemu-4vm-vm-restart reject not-halted: condition met in 0.3s
+qemu-4vm-vm-restart service fault: condition met in 0.4s
+qemu-4vm-vm-restart service restart accepted/completed: condition met in 1.7s
+qemu-4vm-vm-restart service SMMU owner rebuild: condition met in 4.6s
+qemu-4vm-vm-restart: rejections rejected without state change; guest1 and SMMU-owner service restarted through the shared path; SMMU five-step replay proven
+RESULT: PASS (scenario=qemu-4vm-vm-restart)
