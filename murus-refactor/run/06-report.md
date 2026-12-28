@@ -1,8 +1,8 @@
 # Murus 2026-12-22 重构 — 批次 6：ASIL-D 仪表准入不变量（完成报告）
 
 - 执行日期：2026-12-27
-- 唯一规范真值：`murus/doc/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
-- 本批子提示词：`murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/06-ASIL-D准入不变量.md`
+- 唯一规范真值：`murus-archive/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
+- 本批子提示词：`murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/06-ASIL-D准入不变量.md`
 - 批次 0 坐标：`~/work/Hypervisor/docs/murus-refactor/run/00-plan-and-coordinates.md`
 - 开工核对（与批次 5 报告一致）：`murus develop @ 583e5b0`（`docs: ignore historical SPDX examples in REUSE lint`）、`guests develop @ 4691b59`、`service-vm develop @ 75ac9dd`；三份工作树开工时干净。
 - 交付 commit（已推送至 GitHub `develop`；未创建远端 PR）：
@@ -10,7 +10,7 @@
   - `guests` `91738350c16d7ed7bc649b7c943000c63b1732a9` — `feat(batch6): add virtio-mmio IRQ guest test payload`
   - `service-vm` `3aebde0ab1316fb6a904fa061d7f34a451b26555` — `fix(service): track peer RAM range per virtio device`
   - 报告与日志不在上述仓库（工作区根目录不是 git 仓库）。
-- 结论：本批完成。`make test SCENARIO=qemu-4vm-irq` PASS（17.1s 条件满足）；16 个既有场景全部 PASS；`make check` 退出 0；`../tarball/m3` 已重建并生成 `SHA256SUMS`。ADR-017 INV-7 已在 `doc/phase2-preflight.md` 登记为“已满足（Phase 1 QEMU 级）”；INV-9/INV-10 仍待批次 7。未进入批次 7。
+- 结论：本批完成。`make test SCENARIO=qemu-4vm-irq` PASS（17.1s 条件满足）；16 个既有场景全部 PASS；`make check` 退出 0；`../tarball/m3` 已重建并生成 `SHA256SUMS`。ADR-017 INV-7 已在 `murus-archive/design/phase2-preflight.md` 登记为“已满足（Phase 1 QEMU 级）”；INV-9/INV-10 仍待批次 7。未进入批次 7。
 
 ---
 
@@ -21,7 +21,7 @@
 - 核心：`crates/hv-core/src/vgic.rs`（优先级有序静态 `PendingQueue`：`PendingEntry{intid,priority}`、数值优先级出队、去重、显式溢出计数；容量仍为常量 `MAX_PENDING=8`）、`crates/hv-core/src/vgic_mmio.rs`（优先级默认 `0xA0` 的 per-vCPU 取用）、`crates/hv-core/src/boot.rs`（per-vCPU 静态虚拟中断状态、通用 SPI 路由、HVC #6、guest GIC 优先级注入、优先级队列出队、溢出/路由标记）、`crates/hv-core/src/config.rs`（仅新增 `hypervisor.irq_test` 测试钩子；不改现有字段语义）。
 - 配置/DT：`crates/config-tool/src/lib.rs`、`crates/config-tool/src/dtb.rs`（生成 `irq_test`、guest DT `murus,vm-name` 与 `murus.irq_test=1` 启动参数；不改既有节点语义）。
 - 场景：`crates/platform-qemu-virt/config/qemu-4vm-irq.toml`（新增）、`scenarios.json`、`tools/test-irq.py`（新增）、`tools/check-rename.py`（route A 配置真值检查）、`.github/workflows/ci.yml`（加入 `qemu-guest-scenarios`）。
-- 文档：`CHANGELOG.md`、`NOTES.md`、`README.md`、`CONTRIBUTING.md`、`doc/architecture-decisions.md`（ADR-017 追加实现说明/攻击面/证据）、`doc/aou-assumptions.md`（AOU-032）、`doc/phase2-preflight.md`、`doc/architecture-freeze.md`、`doc/phase1-audit.md`、`doc/requirements.md`、`doc/traceability-report.md`、`doc/user/scenarios.md`、`tools/unsafe-inventory.tsv`（325 处 unsafe 精确匹配）。
+- 文档：`CHANGELOG.md`、`NOTES.md`、`README.md`、`CONTRIBUTING.md`、`murus-archive/design/architecture-decisions.md`（ADR-017 追加实现说明/攻击面/证据）、`murus-archive/design/aou-assumptions.md`（AOU-032）、`murus-archive/design/phase2-preflight.md`、`murus-archive/design/architecture-freeze.md`、`murus-archive/audits/phase1-audit.md`、`murus-archive/design/requirements.md`、`murus-archive/design/traceability-report.md`、`doc/user/scenarios.md`、`tools/unsafe-inventory.tsv`（325 处 unsafe 精确匹配）。
 
 `guests`（commit `9173835`，8 个已跟踪文件 + 5 个新增文件）：
 
@@ -61,9 +61,9 @@
 
 ### 2.5 文档与追踪
 
-- `doc/architecture-decisions.md`：ADR-017 追加实现说明、攻击面与 INV-7 证据，不改写 ADR-009/010 历史。
-- `doc/phase2-preflight.md`：INV-7 登记为“已满足（Phase 1 QEMU 级；批次 6 `qemu-4vm-irq` 实跑）”；INV-9/INV-10 保持“待批次 7 闭合”；UART 验证说明保留，`console_inject_rx` 嵌套/异常路径保留。
-- `doc/requirements.md` E1 更新（90 需求条目；`tools/traceability.py --check` 输出 `90 requirements, 25 doctests, 65 waivers, 0 uncovered`）；`doc/aou-assumptions.md` 增加 AOU-032（HVC #6 边界/攻击面）；`doc/architecture-freeze.md`/`doc/phase1-audit.md` 追加记录；`CHANGELOG.md`/`NOTES.md` 更新。
+- `murus-archive/design/architecture-decisions.md`：ADR-017 追加实现说明、攻击面与 INV-7 证据，不改写 ADR-009/010 历史。
+- `murus-archive/design/phase2-preflight.md`：INV-7 登记为“已满足（Phase 1 QEMU 级；批次 6 `qemu-4vm-irq` 实跑）”；INV-9/INV-10 保持“待批次 7 闭合”；UART 验证说明保留，`console_inject_rx` 嵌套/异常路径保留。
+- `murus-archive/design/requirements.md` E1 更新（90 需求条目；`tools/traceability.py --check` 输出 `90 requirements, 25 doctests, 65 waivers, 0 uncovered`）；`murus-archive/design/aou-assumptions.md` 增加 AOU-032（HVC #6 边界/攻击面）；`murus-archive/design/architecture-freeze.md`/`murus-archive/audits/phase1-audit.md` 追加记录；`CHANGELOG.md`/`NOTES.md` 更新。
 
 ## 3. 可机判证据
 

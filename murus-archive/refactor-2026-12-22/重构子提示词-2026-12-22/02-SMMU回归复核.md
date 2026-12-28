@@ -3,7 +3,7 @@
 
 # 批次 2：SMMU 回归复核
 
-> 迁移说明：本文原位于 `murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/02-SMMU回归复核.md`，2026-12-28 迁至 `docs/murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/02-SMMU回归复核.md`。文中出现的 `doc/...` 路径为迁移前位置，原路径与新路径的对应关系见 `../../README.md` 的原路径映射表。
+> 迁移说明：本文原位于 `murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/02-SMMU回归复核.md`，2026-12-28 迁至 `docs/murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/02-SMMU回归复核.md`。文中指向已迁出文件的路径已同步为迁移后位置；仍指向 murus 产品文档的路径保持原样。原路径与新路径的对应关系见 `../../README.md` 的原路径映射表。
 
 > 总纲：`../开发机重构提示词-2026-12-22.md`（唯一规范真值，冲突时以总纲为准）。  
 依赖：批次 1 完成并确认（配置已改名/按 4-VM 重排/坐标重算，SMMU 配置已按 §2.6 调整到新槽位）。后续：批次 3、4、5；重构主体完成后另有批次 6（INV-7 补齐，见 `06-ASIL-D准入不变量.md`）与批次 7（故障遏制、复位一致性与外部重启接口，见 `07-故障遏制与恢复接口.md`）。  
@@ -27,7 +27,7 @@
     - SA-003 注入模式：`audit failed: refusing to lock; service VM Linux not entered`，并禁止 `audit ok`/`lock ok`/`lock probe fault`/`shim->linux switch`/`[service] linux booted`；
     - 禁止 guest DT 出现 `smmuv3`、guest 驱动出现 `arm-smmu`；保留 `[smmu] enumerate channels`、窗口时长证据及 AOU-023..026、EVID-M4-* 追溯 ID。
 4. **非回归与边界**：确认 `primacy` 不被 `service` shim 窗口阻塞且不映射/编程 SMMU MMIO；`guest1`/`guest2` 按启动偏序在 `service` 之后启动且不引入等待就绪/`boot_group` 分阶段；`hv_irq_handler` 在 shim 窗口内处理 timer IRQ 时重装载 CNTHP 的修复不回归（窗口正常结束、无 timer 风暴日志）；确认除 `qemu-4vm-smmu-pcie`、`qemu-4vm-smmu-audit-reject` 与 `qemu-4vm-full` 外其他场景未映射 SMMU MMIO（含 `qemu-4vm-irq` 不启用 SMMU/PCIe）；`qemu-4vm-full` 的 SMMU 五步/审计断言由批次 5 组合验收复核，本批只确认其坐标与两阶段语义与 `qemu-4vm-smmu-pcie` 一致；不得为了让测试变绿修改五步语义、跳步、放宽审计比较或修改 QEMU SMMU 功能子集边界说明。
-5. **证据/文档同步（追加而非改写历史）**：同步 ADR-003 实现备注、ADR-010、AOU-023..026、EVID-M4-*、`doc/phase1-audit.md` 等中文档追加说明与追溯引用；保留 Phase 2 真板重枚举说明；不抹去历史记录。
+5. **证据/文档同步（追加而非改写历史）**：同步 ADR-003 实现备注、ADR-010、AOU-023..026、EVID-M4-*、`murus-archive/audits/phase1-audit.md` 等中文档追加说明与追溯引用；保留 Phase 2 真板重枚举说明；不抹去历史记录。
 
 ## 3. 本批验收与完成报告
 必须实际执行并记录完整输出/日志路径：

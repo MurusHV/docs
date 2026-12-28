@@ -1,8 +1,8 @@
 # Murus 2026-12-22 重构 — 批次 1：基础层与 4-VM 重排（完成报告）
 
 - 执行日期：2026-12-26
-- 唯一规范真值：`murus/doc/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
-- 本批子提示词：`murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/01-基础层与4VM重排.md`
+- 唯一规范真值：`murus-archive/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
+- 本批子提示词：`murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/01-基础层与4VM重排.md`
 - 数值施工依据：`~/work/Hypervisor/docs/murus-refactor/run/00-plan-and-coordinates.md`
 - 基线：`murus` `develop` `c3cf9f0`、`guests` `develop` `ea13e22`（与批次 0 记录一致；实际 HEAD 以新提交为准）
 - 交付 commit：
@@ -233,7 +233,7 @@
 1. **名称迁移方向（已澄清，已关闭）**：总纲 §2.1 的身份迁移为 `adas→guest1、service 保留`；批次 0 §2.1 的 `adas→service、service→guest1` 是按新槽位承接旧位置的顺序调整说明。两者维度不同、无实质冲突；本批按总纲及批次 0 的数值坐标/功能归属（service=index1、SMMU owner；guest1=旧 adas 的 virtio/guest 角色）执行。
 2. **`qemu-4vm-ipc` 当前失败**：这是批次 3 的完整 IPC 验收项（`complete_batch: 3`）；批次 1 仅完成配置/场景入口合并，未改 HVC#4/多端点/guest 测试程序。service 当前在配置中无端点，通用 `ipc_test` 却会对它跑测试；请确认由批次 3 统一按端点/角色收敛 `init` 行为（或明确“service 不运行 IPC 测试”的实现归属）。
 3. **`qemu-4vm-full`**：按子提示词只建配置与骨架；`make test` 返回 2 是预期占位，不能当作通过。
-4. **CI/当前架构文档**：`.github/workflows/ci.yml`、`doc/architecture-*.md`、`doc/aou-assumptions.md`、`doc/phase2-preflight.md` 等仍含旧目标/旧业务角色名，属于批次 5 的 CI/文档收口；历史交接文档、CHANGELOG 迁移映射按白名单保留。本批未越范围修改。
+4. **CI/当前架构文档**：`.github/workflows/ci.yml`、`murus-archive/design/architecture-*.md`、`murus-archive/design/aou-assumptions.md`、`murus-archive/design/phase2-preflight.md` 等仍含旧目标/旧业务角色名，属于批次 5 的 CI/文档收口；历史交接文档、CHANGELOG 迁移映射按白名单保留。本批未越范围修改。
 5. **`qemu-4vm-single-uart.toml`**：批次 1 已建立独立配置并纳入元数据；`single_uart` 字段/单 UART 完整语义按批次 4/5 落地。
 6. **工件摘要**：本地完整重建使 `guests/artifacts.lock` 记录的大小/哈希较基线变化（含 `busybox`、`murus-service`、`vsock-test` 等）；`guests` 工件已重建并校验通过。批次 5 仍按计划处理 `artifacts.lock`/`SHA256SUMS` 的遗留收口。
 7. **`make check` 环境适配**：本机 `cargo deny` 因 advisory DB 只读锁失败时，Makefile 回退到复制数据库并 `--offline` 检查；本机未安装 `reuse`，按现有约定 `SKIP REUSE lint`，不是伪称通过。

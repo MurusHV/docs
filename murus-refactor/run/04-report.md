@@ -1,8 +1,8 @@
 # Murus 2026-12-22 重构 — 批次 4：console 与单 UART（完成报告）
 
 - 执行日期：2026-12-26
-- 唯一规范真值：`murus/doc/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
-- 本批子提示词：`murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/04-console与单UART.md`
+- 唯一规范真值：`murus-archive/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
+- 本批子提示词：`murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/04-console与单UART.md`
 - 批次 0 坐标：`~/work/Hypervisor/docs/murus-refactor/run/00-plan-and-coordinates.md`
 - 开工核对：与批次 3 报告 `03-report.md` 的当前基线一致，两份工作树均干净：
   - `murus` `develop` `639d5ae4809e2be349cddfa8a7b482325a6ca58c`
@@ -48,7 +48,7 @@
 - `tools/test-console.py`、`tools/test-single-uart.py`、新增 `tools/console_check.py`
   - 共用断言：双 UART 语义（UART0 完整日志含焦点镜像、UART1 焦点原始流 + `[murus-console]` 控制消息）、`p` 暂停/恢复（仅暂停 guest 行，EL2 日志仍可见，焦点 VM 仍可工作）、`log-only`、双按前缀字面量、焦点 0..4、帮助/非法命令/状态（各 VM `rx-dropped` + `tx-dropped`）、guest 伪造顶层 `[EL2]` 标签拒绝、两 Linux VM 交互、控制终端与 Ctrl-C/作业控制、shell respawn、无 `can't access tty`、`keep_bootcon` 移除后每个 Linux VM `Freeing unused kernel memory` 恰一次、QEMU monitor `quit` 冒烟（使用与 `make run` 相同的 QEMU 参数，`-monitor stdio` 上发 `quit` 且退出码 0）。
   - 以上断言对实际生效前缀循环执行，因此默认 `Ctrl-A` 与非默认 `Ctrl-]` 走同一验证逻辑。
-- 文档：`README.md`、`CHANGELOG.md`、`NOTES.md`、`doc/architecture-decisions.md`（ADR-015 更正、ADR-016 单 UART、ADR-007 追加 QEMU 形态定位）、`doc/architecture-freeze.md`、`doc/platform-trait-freeze.md`（`platform-trait-1.2.0`）、`doc/phase1-audit.md`、`doc/phase2-preflight.md`、`doc/prompt-phase1.md`。
+- 文档：`README.md`、`CHANGELOG.md`、`NOTES.md`、`murus-archive/design/architecture-decisions.md`（ADR-015 更正、ADR-016 单 UART、ADR-007 追加 QEMU 形态定位）、`murus-archive/design/architecture-freeze.md`、`murus-archive/design/platform-trait-freeze.md`（`platform-trait-1.2.0`）、`murus-archive/audits/phase1-audit.md`、`murus-archive/design/phase2-preflight.md`、`murus-archive/prompts/prompt-phase1.md`。
 - `tools/unsafe-inventory.tsv`：同步本批新增/调整的 12 个 unsafe 站点（共 312 个，与 inventory 完全一致）。
 
 `guests`（commit `1bf4315`，2 个文件）：
@@ -97,10 +97,10 @@
 
 ## 5. 文档与架构记录
 
-- `doc/architecture-decisions.md`：ADR-015 更正（双 UART 语义、交互控制、行/字符模式说明、`nc` 与 QEMU monitor 口径）；新增 ADR-016 单物理 UART 目标形态；ADR-007 追加 QEMU 产品形态定位（4-VM 通用场景与单 UART 目标的关系）。
-- `doc/architecture-freeze.md`、`doc/platform-trait-freeze.md`：同步 `platform-trait-1.2.0` 与 `console_output_dropped`；说明 1.1.0/1.2.0 console 方法均带默认实现。
-- `doc/phase1-audit.md`：追加批次 4 证据行（双 UART/单 UART、escape、keep_bootcon、nc、monitor、平台 trait、QEMU 版本限制）。
-- `doc/phase2-preflight.md`、`doc/prompt-phase1.md`、`NOTES.md`、`CHANGELOG.md`、`README.md`：同步入口、配置、连接方式、限制与历史口径；当前改动范围已清除串口转发工具依赖表述。
+- `murus-archive/design/architecture-decisions.md`：ADR-015 更正（双 UART 语义、交互控制、行/字符模式说明、`nc` 与 QEMU monitor 口径）；新增 ADR-016 单物理 UART 目标形态；ADR-007 追加 QEMU 产品形态定位（4-VM 通用场景与单 UART 目标的关系）。
+- `murus-archive/design/architecture-freeze.md`、`murus-archive/design/platform-trait-freeze.md`：同步 `platform-trait-1.2.0` 与 `console_output_dropped`；说明 1.1.0/1.2.0 console 方法均带默认实现。
+- `murus-archive/audits/phase1-audit.md`：追加批次 4 证据行（双 UART/单 UART、escape、keep_bootcon、nc、monitor、平台 trait、QEMU 版本限制）。
+- `murus-archive/design/phase2-preflight.md`、`murus-archive/prompts/prompt-phase1.md`、`NOTES.md`、`CHANGELOG.md`、`README.md`：同步入口、配置、连接方式、限制与历史口径；当前改动范围已清除串口转发工具依赖表述。
 
 ---
 
@@ -143,7 +143,7 @@ qemu-4vm-single-uart: escape=Ctrl-] single-UART semantics PASS (shared tagged lo
 
 ### 6.3 其他核对
 
-- 当前改动范围 `git grep -n socat -- . ':!doc/refactor-2026-12-22'` 无输出；Makefile、README、工具脚本、用户提示均不要求串口转发工具。
+- 当前改动范围 `git grep -n socat -- . ':!murus-archive/refactor-2026-12-22'` 无输出；Makefile、README、工具脚本、用户提示均不要求串口转发工具。
 - 用户可见前缀文案由 `config.console_escape` 驱动；代码中 `Ctrl-A` 仅作为 `console_escape_name(0x01)` 的名称映射与允许范围示例出现，不作为当前前缀写死。
 
 ---

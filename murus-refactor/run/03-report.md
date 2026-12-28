@@ -1,8 +1,8 @@
 # Murus 2026-12-22 重构 — 批次 3：统一 IPC 多端点（完成报告）
 
 - 执行日期：2026-12-26
-- 唯一规范真值：`murus/doc/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
-- 本批子提示词：`murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/03-统一IPC多端点.md`
+- 唯一规范真值：`murus-archive/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
+- 本批子提示词：`murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/03-统一IPC多端点.md`
 - 批次 0 数值依据：`~/work/Hypervisor/docs/murus-refactor/run/00-plan-and-coordinates.md`
 - 批次 1 报告：`~/work/Hypervisor/docs/murus-refactor/run/01-report.md`
 - 开工基线（与当前仓库一致，工作树干净）：
@@ -48,7 +48,7 @@
   - 保留 `guest`/`psci`/`smc`/`vtimer`/`ipc sent`/`ipc recv` 输出与 `guest_loop` 符号；镜像仍 < 0x1000（实测扁平后 3049 B），不覆盖 descriptor/counter/栈。
 - `tools/test-ipc.py`
   - 断言 4-VM 启动、`service` 启动存活、6 条通道逐条 sender+receiver 配对、每个成功标记**恰好一次**（无漏收/重复）；允许早期 `NOT_READY`（不列为 forbidden）；失败打印日志尾部。
-- 文档：`doc/aou-assumptions.md`（AOU-030/031）、`doc/architecture-decisions.md`（ADR-013/014）、`doc/architecture-freeze.md`、`doc/phase1-audit.md`（追加批次 3 行）。
+- 文档：`murus-archive/design/aou-assumptions.md`（AOU-030/031）、`murus-archive/design/architecture-decisions.md`（ADR-013/014）、`murus-archive/design/architecture-freeze.md`、`murus-archive/audits/phase1-audit.md`（追加批次 3 行）。
 - `tools/unsafe-inventory.tsv`：同步 13 个新增/调整 unsafe 站点。
 
 `guests`（commit `4a9b739`）：

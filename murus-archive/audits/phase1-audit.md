@@ -1,8 +1,8 @@
 <!-- SPDX-FileCopyrightText: 2026 Murus contributors -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Phase 1 完成度审计（对照 `doc/prompt-phase1.md`）
+# Phase 1 完成度审计（对照 `murus-archive/prompts/prompt-phase1.md`）
 
-> 迁移说明：本文原位于 `murus/doc/phase1-audit.md`，2026-12-28 迁至 `docs/murus-archive/audits/phase1-audit.md`。文中出现的 `doc/...` 路径为迁移前位置，原路径与新路径的对应关系见 `../README.md` 的原路径映射表。
+> 迁移说明：本文原位于 `murus/doc/phase1-audit.md`，2026-12-28 迁至 `docs/murus-archive/audits/phase1-audit.md`。文中指向已迁出文件的路径已同步为迁移后位置；仍指向 murus 产品文档的路径保持原样。原路径与新路径的对应关系见 `../README.md` 的原路径映射表。
 
 审计日期：2026-12-21。范围为 M1–M5 及 prompt 中的横切要求。结论分三等：
 **完成**、**完成但有已记录偏差**、**未满足**。

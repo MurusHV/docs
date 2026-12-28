@@ -1,8 +1,8 @@
 # Murus 2026-12-22 重构 — 批次 2：SMMU 回归复核（完成报告）
 
 - 执行日期：2026-12-26
-- 唯一规范真值：`murus/doc/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
-- 本批子提示词：`murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/02-SMMU回归复核.md`
+- 唯一规范真值：`murus-archive/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
+- 本批子提示词：`murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/02-SMMU回归复核.md`
 - 批次 0 数值依据：`~/work/Hypervisor/docs/murus-refactor/run/00-plan-and-coordinates.md`
 - 批次 1 报告：`~/work/Hypervisor/docs/murus-refactor/run/01-report.md`
 - 开工基线（与批次 1 报告一致）：
@@ -26,15 +26,15 @@
   - audit-reject 模式在保留原有拒绝/禁止项基础上，新增 `ids=1`（ID 快照未变）、`registers=1`（寄存器审计通过）、`table_hash=0`、`state_hash_ok=0` 断言。
 - `scenarios.json`
   - 两个 SMMU 场景的 `success` 从“batch 2 finalizes assertions”占位改为实际判据（五步顺序/哈希/ID 快照/PCIe/virtio/guest1 数据面；审计拒绝且不进入 service Linux）。
-- `doc/architecture-decisions.md`
+- `murus-archive/design/architecture-decisions.md`
   - ADR-003 追加“4-VM 基线复核（2026-12-26，重构批次 2）”与“证据命令更新（批次 2）”，记录坐标、断言、EVID-M4-* 保留及新旧命令映射。
   - ADR-010 第 4 项下追加 4-VM 重排复核，确认单一 `boot_group`、启动偏序、`primacy` 自包含且不被 shim 窗口阻塞，B/C 定案仍留 Phase 2。
-- `doc/aou-assumptions.md`
+- `murus-archive/design/aou-assumptions.md`
   - AOU-023 追加 QEMU SMMUv3 子集边界、64 项/21 寄存器/ID 快照与 N/A 保留。
   - AOU-024 追加 PCIe 坐标不变、`host_vm=service`（index 1/pCPU1）、INTx 35..38、DTB/descriptor/UART 坐标、guest DT 无 SMMU 节点。
   - AOU-025 追加旧 `vm2`→新 `vm1`、far、switch 入口、五步顺序与 audit-reject ID 断言。
   - AOU-026 追加 `[adas]`→`[guest1]` 历史称呼对应、新证据命令与 vhost-vsock-pci 限制保留。
-- `doc/phase1-audit.md`
+- `murus-archive/audits/phase1-audit.md`
   - 里程碑表追加“4-VM 重排 SMMU 复核（重构批次 2，2026-12-26）”行；旧 `test-m4`/`test-m4-sa003` 行保留为历史记录。
 
 ## 2. 4-VM 重排后的 SMMU 索引/地址/断言值
@@ -178,7 +178,7 @@ EXIT=0
 
 - 追溯 ID 全部保留：`EVID-M4-SMMU-WINDOW`、`EVID-M4-SA003-1`、`EVID-M4-SA003-3`、`EVID-M4-S2-STE`、`EVID-M4-PCIE`、`EVID-M4-HOST-DATA`。
 - 执行命令统一记录为 `make test SCENARIO=qemu-4vm-smmu-pcie`、`make test SCENARIO=qemu-4vm-smmu-audit-reject`；旧 `tools/test-m4.py normal|sa003`、`make test-m4` 保留为历史记录。
-- 文档同步位置：ADR-003（含 EVID 命令更新）、ADR-010 第 4 项、AOU-023..026、`doc/phase1-audit.md` 里程碑表。
+- 文档同步位置：ADR-003（含 EVID 命令更新）、ADR-010 第 4 项、AOU-023..026、`murus-archive/audits/phase1-audit.md` 里程碑表。
 - `scenarios.json` 中两个场景的成功判据已从批次 1 的占位文本改为批次 2 实际判据。
 
 ## 6. 未复跑项与偏差

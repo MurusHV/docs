@@ -3,7 +3,7 @@
 
 # 批次 6：ASIL-D 仪表准入不变量（ADR-017 INV-7 补齐）
 
-> 迁移说明：本文原位于 `murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/06-ASIL-D准入不变量.md`，2026-12-28 迁至 `docs/murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/06-ASIL-D准入不变量.md`。文中出现的 `doc/...` 路径为迁移前位置，原路径与新路径的对应关系见 `../../README.md` 的原路径映射表。
+> 迁移说明：本文原位于 `murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/06-ASIL-D准入不变量.md`，2026-12-28 迁至 `docs/murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/06-ASIL-D准入不变量.md`。文中指向已迁出文件的路径已同步为迁移后位置；仍指向 murus 产品文档的路径保持原样。原路径与新路径的对应关系见 `../../README.md` 的原路径映射表。
 
 > 总纲：`../开发机重构提示词-2026-12-22.md`（唯一规范真值，冲突时以总纲为准）。  
 依赖：批次 1–5 均完成并确认（4-VM 通用基线/入口/命名、SMMU、IPC、console/单 UART、CI/文档收口与 ADR-017 合入均已完成且验收通过，或已给出如实未复跑依据）。本批是 Phase 1 收尾的独立补项批次，独立于重构主体；后续：批次 7（故障遏制、复位一致性与外部重启接口，ADR-017 INV-9/INV-10 + ADR-018，见 `07-故障遏制与恢复接口.md`）。  
@@ -11,7 +11,7 @@
 >
 
 ## 1. 开工必读与边界
-阅读总纲 §1（尤其第 4 条安全路径与 ADR-017 不得回退、第 7 条范围纪律的批次 6 例外）、§2.1（4-VM 布局与载荷矩阵）、§2.3（`qemu-4vm-irq` 行）、§6.1、§6.2 第 14 项、§7、§8；阅读 `doc/architecture-decisions.md` 中 ADR-017（批次 5 已按草案合入）、`doc/phase2-preflight.md` 的「ASIL-D 仪表准入不变量」对照表与「Phase 1 遗留/已知偏差」中 vGIC 未勾选项、`doc/architecture-freeze.md`、`crates/hv-core/src/vgic.rs`、`vgic_mmio.rs`、`boot.rs`、`arch/sysregs.rs`、`arch/context.rs`、`partition.rs`、`scheduler.rs`、`crates/platform-qemu-virt/src/` 的中断接线与 `crates/platform-qemu-virt/config/` 现有配置、`tools/` 现有测试脚本与场景元数据。
+阅读总纲 §1（尤其第 4 条安全路径与 ADR-017 不得回退、第 7 条范围纪律的批次 6 例外）、§2.1（4-VM 布局与载荷矩阵）、§2.3（`qemu-4vm-irq` 行）、§6.1、§6.2 第 14 项、§7、§8；阅读 `murus-archive/design/architecture-decisions.md` 中 ADR-017（批次 5 已按草案合入）、`murus-archive/design/phase2-preflight.md` 的「ASIL-D 仪表准入不变量」对照表与「Phase 1 遗留/已知偏差」中 vGIC 未勾选项、`murus-archive/design/architecture-freeze.md`、`crates/hv-core/src/vgic.rs`、`vgic_mmio.rs`、`boot.rs`、`arch/sysregs.rs`、`arch/context.rs`、`partition.rs`、`scheduler.rs`、`crates/platform-qemu-virt/src/` 的中断接线与 `crates/platform-qemu-virt/config/` 现有配置、`tools/` 现有测试脚本与场景元数据。
 
 本批**只做 ADR-017 的 INV-7 补齐**：vGIC 优先级/抢占语义、通用 SPI 注入、SGI 注入（新增 `HVC #6`，同 VM 内跨 vCPU）与虚拟 UART 中断核验（已有 `console_inject_rx`，见 §2.2 第 5 条），并补齐对应断言、场景、需求/追溯/证据与文档。以下明确不做（与总纲 §1 第 7 条/§7 一致）：
 
@@ -68,9 +68,9 @@
 4. 将该场景接入 CI 的真实入口 `make test SCENARIO=qemu-4vm-irq`：按路线 A 归入 `qemu-guest-scenarios`（`build-all.sh` 之后执行），两逻辑 job（或按总纲 §6.1 允许的 build-artifacts + 场景 matrix 拆分）清单与场景元数据一致；同步 `tools/check-rename.py`（或等价可机判检查）对场景/配置真值（4 VM、名称集合/槽位/绑定/载荷、场景元数据与 `make help` 同源、无旧名/旧脚本）的覆盖，确保新配置/场景不破坏既有检查。
 
 ### 2.4 需求、追溯、文档与证据同步
-1. 需求 ID 即模块路径（`doc/requirements.md` §1：无需人工编号，新增/修改的模块/函数/类型 doc-comment 自然成为需求 ID）；为 vGIC 优先级/抢占、per-vCPU 状态、通用 SPI 注入、`HVC #6` SGI（含 ABI/边界/状态码）、`qemu-4vm-irq` 相关条目补齐 doc-comment 四要素（Behavior/Examples/Safety/Panics）与状态机；更新 `doc/requirements.md` E1 覆盖表、`AOU`（新增 `HVC #6` 假设条目，说明同 VM 跨 vCPU 边界与攻击面；真实板中断延迟/WCET 仍保留 Phase 2 标注 AOU-028 等）、`EVID` 与 `tools/traceability.py --check` 结果；`CHANGELOG.md` 按 release 记录新增/变更的需求 ID 集合；需求只新增/更新状态，不删除既有 ID。
-2. `doc/phase2-preflight.md`：将「Phase 1 遗留/已知偏差」未勾选项 vGIC 优先级/抢占、SPI/SGI 注入（及虚拟 UART 中断核验，注明已有 `console_inject_rx`）勾销并注明 `qemu-4vm-irq` 证据；保留未勾选项“完整嵌套/异常路径”留 Phase 2（不得把原整行简单勾选）；「ASIL-D 仪表准入不变量」对照表中 INV-7 由“未满足/需在批次 6 闭合”改为“已满足（Phase 1 QEMU 级）”并登记证据；其余 Phase 1 未勾选项（服务 VM 后端故障恢复等）与 Phase 2 真板证据门保留不动。
-3. `doc/architecture-freeze.md`、`doc/phase1-audit.md` 追加本批变更说明（不改写历史）；`doc/architecture-decisions.md` 的 ADR-017 追加实现备注（vGIC 优先级/抢占、SPI/SGI 注入与 `HVC #6` 的实现边界/攻击面/证据），并把 INV-7 行的现状由“未满足”回填为“已满足（Phase 1 QEMU 级）”并登记证据（ADR-009/010 历史表述不改写）；`CHANGELOG.md`/`NOTES.md` 记录新增场景/配置、`HVC #6` 与语义补齐。
+1. 需求 ID 即模块路径（`murus-archive/design/requirements.md` §1：无需人工编号，新增/修改的模块/函数/类型 doc-comment 自然成为需求 ID）；为 vGIC 优先级/抢占、per-vCPU 状态、通用 SPI 注入、`HVC #6` SGI（含 ABI/边界/状态码）、`qemu-4vm-irq` 相关条目补齐 doc-comment 四要素（Behavior/Examples/Safety/Panics）与状态机；更新 `murus-archive/design/requirements.md` E1 覆盖表、`AOU`（新增 `HVC #6` 假设条目，说明同 VM 跨 vCPU 边界与攻击面；真实板中断延迟/WCET 仍保留 Phase 2 标注 AOU-028 等）、`EVID` 与 `tools/traceability.py --check` 结果；`CHANGELOG.md` 按 release 记录新增/变更的需求 ID 集合；需求只新增/更新状态，不删除既有 ID。
+2. `murus-archive/design/phase2-preflight.md`：将「Phase 1 遗留/已知偏差」未勾选项 vGIC 优先级/抢占、SPI/SGI 注入（及虚拟 UART 中断核验，注明已有 `console_inject_rx`）勾销并注明 `qemu-4vm-irq` 证据；保留未勾选项“完整嵌套/异常路径”留 Phase 2（不得把原整行简单勾选）；「ASIL-D 仪表准入不变量」对照表中 INV-7 由“未满足/需在批次 6 闭合”改为“已满足（Phase 1 QEMU 级）”并登记证据；其余 Phase 1 未勾选项（服务 VM 后端故障恢复等）与 Phase 2 真板证据门保留不动。
+3. `murus-archive/design/architecture-freeze.md`、`murus-archive/audits/phase1-audit.md` 追加本批变更说明（不改写历史）；`murus-archive/design/architecture-decisions.md` 的 ADR-017 追加实现备注（vGIC 优先级/抢占、SPI/SGI 注入与 `HVC #6` 的实现边界/攻击面/证据），并把 INV-7 行的现状由“未满足”回填为“已满足（Phase 1 QEMU 级）”并登记证据（ADR-009/010 历史表述不改写）；`CHANGELOG.md`/`NOTES.md` 记录新增场景/配置、`HVC #6` 与语义补齐。
 4. 操作层文档（README/`doc/user/`/`CONTRIBUTING`/场景元数据）按需补充 `qemu-4vm-irq` 场景说明，统一通用名（禁止业务角色名作为 VM 标识）。
 
 ## 3. 本批验收与完成报告

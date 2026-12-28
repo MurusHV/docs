@@ -1,8 +1,8 @@
 # Murus 2026-12-22 重构 — 批次 7：故障遏制、复位一致性与外部重启接口（完成报告）
 
 - 执行日期：2026-12-27
-- 唯一规范真值：`murus/doc/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
-- 本批子提示词：`murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/07-故障遏制与恢复接口.md`
+- 唯一规范真值：`murus-archive/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
+- 本批子提示词：`murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/07-故障遏制与恢复接口.md`
 - 批次 0 坐标：`~/work/Hypervisor/docs/murus-refactor/run/00-plan-and-coordinates.md`
 - 开工核对（与批次 6 报告一致）：`murus develop @ 0cc0f14`、`guests develop @ 9173835`、`service-vm develop @ 3aebde0`；三份工作树开工时干净。
 - 交付 commit（已推送至 GitHub `MurusHV/murus` 与 Gitee `murus/murus` 的 `develop`；未创建远端 PR）：
@@ -21,7 +21,7 @@
 - 核心修改：`crates/hv-core/src/platform.rs`（`Platform` trait EVOLUTION：新增带默认实现的 `poll_platform_command`/`publish_vm_state`/`wait_for_idle`；既有方法与 `El2Irq` 语义不变）、`crates/hv-core/src/arch/vectors.rs`（lower FIQ/SError 分别进入异步故障处理，lower sync/IRQ 与 EL2 fatal 路径不变）、`crates/hv-core/src/arch/sysregs.rs`（GICv3 Group-0 访问助手 `ICC_IAR0_EL1`/`ICC_EOIR0_EL1`/`ICC_IGRPEN0_EL1`）、`crates/hv-core/src/boot.rs`（`hv_async_handler`、平台命令轮询与状态发布、`reset_vm` 完整清理、SMMU owner 复位后五步重建、PSCI/guest fault/外部重启状态发布）、`crates/hv-core/src/config.rs`（静态 `restart_allowlist` 字段、校验未知/重复、`ErrorCode::RestartAllowlist`=0x02C）、`crates/hv-core/src/lib.rs`（导出 `lifecycle`）、`crates/hv-core/src/ipc.rs`（`clear_all_pending`）、`crates/hv-core/src/virtio.rs`（按 VM 复位 pending/设备队列状态）、`crates/hv-core/src/vgic.rs`（每 vCPU pending 队列清空）。
 - 平台/配置工具：`crates/platform-qemu-virt/src/fixture.rs`（新增；非 guest 映射的控制/状态区与静态布局，明确 QEMU 测试夹具而非架构模型）、`crates/platform-qemu-virt/src/gic.rs`（Group-0 FIQ 使能/应答，仅平台夹具路径；Group-1 既有路由语义不变）、`crates/platform-qemu-virt/src/lib.rs`（实现新平台方法、idle 唤醒）、`crates/platform-qemu-virt/config/qemu-4vm-full.toml`（`restart_allowlist = ["service", "guest1"]`，test-only 开关保持 false）、`crates/config-tool/src/lib.rs`、`crates/config-tool/src/dtb.rs`（`restart_allowlist` 解析/生成/校验/DTB）。
 - 场景/工具：`tools/test-vm-fault-isolation.py`（新增）、`tools/test-vm-restart.py`（新增）、`scenarios.json`（登记两个新场景，19 个）、`tools/check-platform-boundary.py`（允许 `lifecycle` 公共根）、`tools/unsafe-inventory.tsv`（369 站点精确匹配）、`.github/workflows/ci.yml`（`qemu-guest-scenarios` 加入两个新场景）。
-- 文档：`doc/architecture-decisions.md`（ADR-017 INV-9/INV-10 回填 + 批次 7 实现说明；ADR-018 全文合入，紧随 ADR-017，移除草案/交接链接但保留历史纯文本引用）、`doc/platform-trait-freeze.md`（`platform-trait-1.3.0` 方法表/变更记录）、`doc/phase2-preflight.md`（ASIL-D 对照表 INV-6 口径对齐、INV-9/INV-10/ADR-018 登记与 Phase 2 证据门）、`doc/aou-assumptions.md`（AOU-009 更正与 `EVID-NO-WATCHDOG` 追加日期更正；新增 AOU-033..037 与 `EVID-PLATFORM-EVENT`/`EVID-VM-ASYNC-FAULT` 等）、`doc/requirements.md`（需求 ID/doctest/waiver 更新至 97 条、26 doctest、71 waiver）、`doc/user/scenarios.md`（19 场景，Phase 2 边界）、`README.md`、`doc/README.md`、`doc/architecture-freeze.md`、`doc/phase1-audit.md`、`CHANGELOG.md`、`NOTES.md`。
+- 文档：`murus-archive/design/architecture-decisions.md`（ADR-017 INV-9/INV-10 回填 + 批次 7 实现说明；ADR-018 全文合入，紧随 ADR-017，移除草案/交接链接但保留历史纯文本引用）、`murus-archive/design/platform-trait-freeze.md`（`platform-trait-1.3.0` 方法表/变更记录）、`murus-archive/design/phase2-preflight.md`（ASIL-D 对照表 INV-6 口径对齐、INV-9/INV-10/ADR-018 登记与 Phase 2 证据门）、`murus-archive/design/aou-assumptions.md`（AOU-009 更正与 `EVID-NO-WATCHDOG` 追加日期更正；新增 AOU-033..037 与 `EVID-PLATFORM-EVENT`/`EVID-VM-ASYNC-FAULT` 等）、`murus-archive/design/requirements.md`（需求 ID/doctest/waiver 更新至 97 条、26 doctest、71 waiver）、`doc/user/scenarios.md`（19 场景，Phase 2 边界）、`README.md`、`doc/README.md`、`murus-archive/design/architecture-freeze.md`、`murus-archive/audits/phase1-audit.md`、`CHANGELOG.md`、`NOTES.md`。
 
 `guests`/`service-vm`：无改动；未重建 `../tarball/m3`（`tarball/m3/SHA256SUMS` 仍为批次 6 的 9 工件）。
 

@@ -1,8 +1,8 @@
 # Murus 2026-12-22 重构 — 批次 5：CI、文档拆分与遗留项收口（完成报告）
 
 - 执行日期：2026-12-26（2026-12-27 完成远端 CI 复跑与确认）
-- 唯一规范真值：`murus/doc/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
-- 本批子提示词：`murus/doc/refactor-2026-12-22/重构子提示词-2026-12-22/05-CI文档与遗留项收口.md`
+- 唯一规范真值：`murus-archive/refactor-2026-12-22/开发机重构提示词-2026-12-22.md`
+- 本批子提示词：`murus-archive/refactor-2026-12-22/重构子提示词-2026-12-22/05-CI文档与遗留项收口.md`
 - 批次 0 坐标：`~/work/Hypervisor/docs/murus-refactor/run/00-plan-and-coordinates.md`
 - 开工核对（批次 1–4 报告一致）：`murus develop @ e326aaa`、`guests develop @ 1bf4315`、`service-vm @ 39f6caf`；三份工作树开工时干净。
 - 交付 commit：
@@ -22,9 +22,9 @@
 - 可机判检查：`tools/check-rename.py`（新增，§6.3）、`Makefile`（接入 `check`）。
 - 场景/脚本：`scenarios.json`（`qemu-4vm-full` 元数据与命令真值）、`tools/check-docs-commands.py`、`tools/ram_mib.sh`（`-m` 单一真值）、`tools/test-full.py`（新增产品形态累积场景）、`tools/test-smmu.py`、`tools/test-stage2-fault.py`、`tools/test-single-uart.py`、`tools/testlib.py`。
 - 产品代码修复（批次 1–4 发现的缺口）：`crates/hv-core/src/boot.rs`（test-run 结束时已完成的核等待全部核到达 12 次切换，消除 `TEST PASS` 计数竞态）。
-- 文档：`README.md`、`CONTRIBUTING.md`、`NOTES.md`、`CHANGELOG.md`、`doc/README.md`（新增门户）、`doc/user/{quickstart,scenarios,console,troubleshooting}.md`（新增）、`doc/architecture-decisions.md`（ADR-017 合入、ADR-009/010 追加更正）、`doc/architecture-freeze.md`、`doc/phase1-audit.md`、`doc/phase2-preflight.md`（INV-1..10 对照表登记）、`doc/project-vision.md`（追加更正）、`doc/toolchain-setup.md`。
+- 文档：`README.md`、`CONTRIBUTING.md`、`NOTES.md`、`CHANGELOG.md`、`doc/README.md`（新增门户）、`doc/user/{quickstart,scenarios,console,troubleshooting}.md`（新增）、`murus-archive/design/architecture-decisions.md`（ADR-017 合入、ADR-009/010 追加更正）、`murus-archive/design/architecture-freeze.md`、`murus-archive/audits/phase1-audit.md`、`murus-archive/design/phase2-preflight.md`（INV-1..10 对照表登记）、`murus-archive/design/project-vision.md`（追加更正）、`murus-archive/design/toolchain-setup.md`。
 
-- `murus` 后续收口修正：`f57ae0a` 为缺失 SPDX 头的文档/脚本补头并覆盖 `scenarios.json`；`583e5b0` 在 `doc/refactor-2026-12-22/开发机问题交接-2026-12-21.md` 中用 `REUSE-IgnoreStart/End` 包住历史 SPDX 示例，避免 REUSE 把示例误判为许可表达式。
+- `murus` 后续收口修正：`f57ae0a` 为缺失 SPDX 头的文档/脚本补头并覆盖 `scenarios.json`；`583e5b0` 在 `murus-archive/refactor-2026-12-22/开发机问题交接-2026-12-21.md` 中用 `REUSE-IgnoreStart/End` 包住历史 SPDX 示例，避免 REUSE 把示例误判为许可表达式。
 
 `guests`（commit `4691b59`，8 个文件）：
 
@@ -54,12 +54,12 @@ check-rename: PASS (role names, connection scheme, escape, config truth, scenari
 
 - 入口：`README.md` 保留总览，`doc/README.md` 作为文档门户；用户文档拆到 `doc/user/quickstart.md`、`doc/user/scenarios.md`、`doc/user/console.md`、`doc/user/troubleshooting.md`；贡献/设计记录在 `CONTRIBUTING.md`、`NOTES.md`、`CHANGELOG.md`。
 - 当前用户文档所有命令均来自真实入口（`make help/test/run`、`tools/scenario.py`、`nc 127.0.0.1 4444`）；`tools/check-docs-commands.py` 校验 7 个顶层 action、16 个场景，`make check` 通过。
-- ADR-017 已按草案合入 `doc/architecture-decisions.md`（`## ADR-017`，L355），并更新 `doc/phase2-preflight.md` 不变量表：INV-7 待批次 6（`qemu-4vm-irq` 不在本批）、INV-9/INV-10 待批次 7；`doc/project-vision.md` 追加更正，ADR-009/010 追加更正。
+- ADR-017 已按草案合入 `murus-archive/design/architecture-decisions.md`（`## ADR-017`，L355），并更新 `murus-archive/design/phase2-preflight.md` 不变量表：INV-7 待批次 6（`qemu-4vm-irq` 不在本批）、INV-9/INV-10 待批次 7；`murus-archive/design/project-vision.md` 追加更正，ADR-009/010 追加更正。
 
 ### 2.4 产品形态累积参考场景 `qemu-4vm-full`
 
 - `tools/test-full.py`：真实 4-VM 场景（primacy stub、service Linux、guest1 Linux、guest2 Linux 2-vCPU TDM），同一配置同时启用 4-VM/TDM、IPC、virtio、SMMU/PCIe、console；验证 SMMU audit→lock→probe fault→shim 顺序与摘要、PCIe ECAM、virtio blk/net/serial、guest1 数据面、guest2 TDM、双 UART 焦点/log-only/暂停/帮助、console escape；等待组合日志完成标记，不使用墙钟判据。
-- `scenarios.json` 注册，`qemu-guest-scenarios` 以 `make test SCENARIO=qemu-4vm-full` 执行；`doc/phase2-preflight.md` 已登记为产品形态累积参考场景。`qemu-4vm-irq` 只作为 INV-7 的批次 6 未满足说明出现，未创建配置、场景或步骤。
+- `scenarios.json` 注册，`qemu-guest-scenarios` 以 `make test SCENARIO=qemu-4vm-full` 执行；`murus-archive/design/phase2-preflight.md` 已登记为产品形态累积参考场景。`qemu-4vm-irq` 只作为 INV-7 的批次 6 未满足说明出现，未创建配置、场景或步骤。
 
 ### 2.5 遗留项：lock / SHA256SUMS / `-m` / 超时
 
@@ -70,7 +70,7 @@ check-rename: PASS (role names, connection scheme, escape, config truth, scenari
 - 所有 `-m` 入口经 `tools/ram_mib.sh` / `testlib.ram_mib()` 从 `crates/platform-qemu-virt/src/memory.rs` 的 `RAM_SIZE_MIB` 派生，脚本在无法解析时 exit 1，不静默回退。
 - `keep_bootcon`：已在批次 4 从 DTB bootargs 移除并保留 `earlycon`；`tools/test-console.py`/`tools/test-single-uart.py` 均断言每个 Linux VM 的 `Freeing unused kernel memory` 只出现一次（共 3 条），批次 5 回归通过。
 - 超时短路：CI 无工件故障场景使用 `timeout 60s`；场景 runner 保留元数据 timeout，单 UART 回归额外做 6 次重复验证（见 §4）。
-- 当前 live 文件（`murus`、`guests`、`service-vm`）对 `artifacts.lock` 零引用；剩余匹配仅在只读的重构规范/问题交接历史文档中（`doc/refactor-2026-12-22/`），按“不改历史证据”保留。
+- 当前 live 文件（`murus`、`guests`、`service-vm`）对 `artifacts.lock` 零引用；剩余匹配仅在只读的重构规范/问题交接历史文档中（`murus-archive/refactor-2026-12-22/`），按“不改历史证据”保留。
 
 ## 3. §6.2 第 1–13 项逐项证据（可机判）
 
@@ -83,7 +83,7 @@ check-rename: PASS (role names, connection scheme, escape, config truth, scenari
 | 5 | 单 UART 目标形态 | `qemu-4vm-single-uart` 默认、`0x1d`、`0x02` 各 PASS；见 §4；单通道共享日志/焦点/暂停/escape，无堆或忙等（批次 4 交付 + 本批回归） |
 | 6 | 批次 1–5 全部场景 PASS | 见 §4 逐项结果；批次 6 的 `qemu-4vm-irq` 与批次 7 场景**不在本批实现/登记**；`qemu-4vm-full` PASS |
 | 7 | 配置/脚本语义保持 | `qemu-4vm-*` 配置、`scenarios.json`、`tools/test-*.py` 均按真实入口执行；`check-rename.py` 的配置/场景/CI 真值项 PASS；`check-docs-commands.py: PASS (7 top-level actions, 16 scenarios)` |
-| 8 | 文档拆分 + ADR-017/vision/ADR 更正 + preflight | `doc/README.md`、`doc/user/*`、`CONTRIBUTING`、`NOTES`、`CHANGELOG` 已拆分；`doc/architecture-decisions.md` L355 ADR-017、L118/L138 ADR-009/010 更正；`doc/project-vision.md` 追加更正；`doc/phase2-preflight.md` L70/L72/L73 登记 INV-7/9/10 |
+| 8 | 文档拆分 + ADR-017/vision/ADR 更正 + preflight | `doc/README.md`、`doc/user/*`、`CONTRIBUTING`、`NOTES`、`CHANGELOG` 已拆分；`murus-archive/design/architecture-decisions.md` L355 ADR-017、L118/L138 ADR-009/010 更正；`murus-archive/design/project-vision.md` 追加更正；`murus-archive/design/phase2-preflight.md` L70/L72/L73 登记 INV-7/9/10 |
 | 9 | 遗留项闭合（lock/SHA256SUMS/keep_bootcon/`-m`/超时） | 见 §2.5；`verify-artifacts` 与 `SHA256SUMS` `fc209c51…`/`0cdd3bb3…` 等 8 项匹配；无 `--write-lock`；live 路径零 lock 引用；`keep_bootcon` 已移除且 console/single-uart 断言每个 Linux VM 只打印一次 `Freeing unused kernel memory` |
 | 10 | 主机门禁、CI 两逻辑 job、最终报告 | 本机 `make check` rc=0、`check-rename` PASS；CI 结构与本地等价命令见 §2.1/§7；本报告 + `05-logs/` |
 | 11 | SMMU 五步语义 | `qemu-4vm-smmu-pcie` PASS、`qemu-4vm-smmu-audit-reject` PASS、`qemu-4vm-full` 内含 audit→lock→probe fault→shim 顺序/摘要断言并 PASS |
