@@ -59,7 +59,7 @@
 
 本目录全部文档为 **Apache-2.0**：逐文件 SPDX 头保持原样，完整许可文本见 [`../LICENSES/Apache-2.0.txt`](../LICENSES/Apache-2.0.txt)。版权归 Murus contributors。本目录与 Apache-2.0 的 `murus` 仓库许可兼容，可由 `murus` 引用。
 
-本目录的 Apache-2.0 许可与仓库中 `avp-zh/`、`murus-refactor/` 的 CC BY-NC-SA 4.0 许可相互独立。
+本目录的 Apache-2.0 许可与仓库中 `avp-zh/` 的 CC BY-NC-SA 4.0 许可相互独立；与 `murus-refactor/` 同为 Apache-2.0。
 
 ## 关联
 

@@ -7,12 +7,12 @@ This repository contains:
   * the Chinese edition of the Automotive Virtual Platform
     Specification (AVPS) under avp-zh/, licensed under CC BY-NC-SA 4.0;
   * the execution records of the 2026-12-22 Phase 1 refactor of Murus
-    (plan, batch reports and verification logs under murus-refactor/),
-    licensed under CC BY-NC-SA 4.0;
-  * archive documents migrated from the Apache-2.0 murus repository
+    (plan, batch reports and verification logs under murus-refactor/)
+    and archive documents migrated from the Apache-2.0 murus repository
     doc/ on 2026-12-28 under murus-archive/, licensed under the Apache
-    License, Version 2.0 (each file keeps its original SPDX header; the
-    full license text is in LICENSES/Apache-2.0.txt).
+    License, Version 2.0 (murus-archive/ files keep their original SPDX
+    headers; murus-refactor/ is covered by the REUSE.toml annotation;
+    the full license text is in LICENSES/Apache-2.0.txt).
 
 The full CC BY-NC-SA 4.0 license text is in LICENSE
 (LICENSES/CC-BY-NC-SA-4.0.txt).
@@ -31,7 +31,7 @@ footer/footnote link that says "CC-BY-SA" is treated as a typo and the
 stricter non-commercial terms apply.
 
 CC BY-NC-SA 4.0 prohibits commercial use and requires attribution and
-share-alike for derivative works. The CC-licensed parts (avp-zh/ and
-murus-refactor/) must not be merged into the Apache-2.0 murus code
-repository. The murus-archive/ directory is Apache-2.0 and
-license-compatible with murus; murus may reference it.
+share-alike for derivative works. The CC-licensed part (avp-zh/) must not
+be merged into the Apache-2.0 murus code repository. The murus-archive/
+and murus-refactor/ directories are Apache-2.0 and license-compatible
+with murus; murus may reference them.
