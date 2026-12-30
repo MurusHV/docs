@@ -101,3 +101,10 @@
 - **`docs` 基线**：`develop` 上包含交付 commit `9a572cc` 及本报告/README 索引提交（以 `git -C docs rev-parse HEAD` 为准）；`github` 与 `gitee` 应同步到该 HEAD，开工先 `git status -sb` 确认干净。
 - **本会话定案约束**：镜像源目标模型为 staging 外置 + 按 VM kind 校验 + 不映射 guest stage-2 + 四条重载路径共用校验 + SMMU 两阶段次序不变 + 预期不改 `Platform` trait；实现命名须用角色/功能语义名，不得用里程碑编号（`M*`/`m*`）；`tarball/m3` 等现存名称由会话 2/后续按 handoff 与 prompt 统一改，历史证据不改写。
 - **已知注意点**：`architecture-freeze.md` 已按「触及」追加说明，后续会话不要再改写其历史正文；`platform-trait-freeze.md` 任何版本变更须按 EVOLUTION 规则登记；AOU 证据在 M6–M8 实现前不得提前写为已取得。
+
+## 7. 2026-12-30 后续状态更新（负责人裁决）
+
+- 负责人在会话后确认认可 ADR-019，ADR-019 状态条目已更新为「已裁决（2026-12-30，负责人确认认可；草案 2026-12-29）」。
+- 同步更新 AOU-038～041 的标题与证据状态措辞：去掉「草案」表述，证据状态改为「ADR-019 已于 2026-12-30 裁决（M6–M9 尚未实施），QEMU 证据待回填」；证据内容与待验状态不变。
+- `architecture-freeze.md` 与 `platform-trait-freeze.md` 中 2026-12-30 追加说明的「草案」措辞同步去掉。
+- 本报告 §1–§6 保留会话当时的事实记录，不改写；本节记录其后的裁决更新。

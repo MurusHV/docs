@@ -412,7 +412,7 @@
 
 ## ADR-019：4-VM 各自独立系统镜像（外置镜像源 + 按角色构建）（2026-12）
 
-- **状态**：草案（2026-12-29），已合入本文档归档；开发里程碑（M6–M9）见 2026-12-29 的 4-VM 独立镜像移交文档（独立于本 ADR，不作为 ADR 正文的链接）。
+- **状态**：已裁决（2026-12-30，负责人确认认可；草案 2026-12-29），已合入本文档归档；开发里程碑（M6–M9）见 2026-12-29 的 4-VM 独立镜像移交文档（独立于本 ADR，不作为 ADR 正文的链接）。
 - **背景**：当前 4-VM QEMU 形态下 hypervisor 与 guest 镜像存在三层嵌套打包：`murus-config` 构建期把每个 VM 镜像包装为 64 字节 MURU 头的 `vm{i}_{name}.mimg` 并经 `include_bytes!` 编入 `murus` ELF 的 `.rodata`（`crates/config-tool/src/lib.rs`、`crates/hv-core/src/config.rs` 的 `VmConfig.image: &'static [u8]`、`crates/hv-core/src/image.rs` 的 `ImageInfo.payload: &'static [u8]`），QEMU 只以 `-kernel murus` 启动（`tools/scenario.py`）；`Image` 通过 `CONFIG_INITRAMFS_SOURCE` 内嵌 initramfs，而 initramfs 又同时装入 service 后端、guest 测试载荷与一份 `rootfs.ext2`（`guests/scripts/build-kernel.sh`、`build-initramfs.sh`、`build-rootfs.sh`）；service/guest1/guest2 三个 Linux VM 共用同一份 `Image` 与同一份 rootfs，role-aware `/init` 只在运行时区分角色。QEMU 是 Murus 的产品形态：既用于展示特性，也承担真板部署前的提前技术研发（ADR-007、ADR-016、ADR-017 INV-8「产品路径一致」与最大代码面共享原则）。因此「4 个 VM 各持一份独立系统镜像」是产品形态的必要能力，而不是可选优化：当前「一份共享镜像 + 角色感知 init」的占位形态既无法展示 4 个独立 guest 系统，也无法为真板「每 VM 独立镜像分区、独立构建与加载」建立同构的工程与验证路径。本 ADR 还须保持既有约束不被削弱：INV-2 内存隔离、INV-3 配置静态可审计、INV-5 `primacy` 启动自包含、INV-6 确定性失效出口、INV-9/INV-10 故障遏制与复位一致；ADR-003/004 的 SMMU program-then-lock 两阶段启动（service 的 Linux 镜像与 DTB 在审计并锁定后装载）；ADR-008 的范围纪律（不引入过量机制）。
 - **决定**：
     1. **4-VM 四种独立系统镜像作为 QEMU 产品形态的目标形态**：4-VM 参考配置的 `primacy`、`service`、`guest1`、`guest2` 每个 VM 使用一份角色专属系统镜像——独立产物、独立身份、独立内容契约（`primacy` 可为 bare-metal stub 或 RTOS 占位；其余为按角色裁剪的 Linux；后续可替换为真实 RTOS/Android 镜像而不改本 ADR 的镜像源模型）。镜像与 VM 一一绑定，不要求共享内核版本、initramfs 或 rootfs。`murus-hv-core`/`murus-config` 与校验器保持任意 VM 数量、任意镜像源通用，4 只是 QEMU 参考配置。
