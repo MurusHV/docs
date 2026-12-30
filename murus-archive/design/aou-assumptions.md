@@ -428,3 +428,11 @@
 **为什么成立**：ADR-019 决定 5/6 要求 INV-10「未锁定前不放行」不因镜像源改为 staging 被绕过，且重载不得成为校验旁路；四条路径复用同一函数可从代码结构与场景证据双向验证。
 
 **证据 ID**：`EVID-IMAGE-RELOAD`（证据状态：M6 已实现 QEMU 形态——`crates/hv-core/src/boot.rs` 以 `validate_staged_image`/`load_staged_image`、`validate_vm_image`/`load_vm_image`、`validate_shim_image`/`load_shim_image` 统一校验与拷贝；冷启动在任何 VM 进入前预校验全部 VM 与 shim 并在失败时整机退出，`reset_vm` 先重校验目标（或 shim）再清状态/重载，`smmu_handle_probe_fault` 在 SMMU 锁定与锁定后写探测完成后才调用 `load_vm_image`，`handle_psci` CPU_ON 二次拉起同一校验 helper 重新校验 staging（不覆盖运行中的 VM 内存，避免破坏 guest 状态）；`qemu-4vm-image-reload-reject` 在 guest1 staging 处破坏 CRC 后经外部重启触发 `reset_vm`，必须 `rebuild-failed` 且不完成，恢复后正常重载并完成 guest1 启动；`qemu-4vm-vm-restart` 等回归保持；Phase 2 真板待验）。**失效后果**：若任一路径跳过校验或提前装载 Linux，可能放行非法镜像或让未锁定 SMMU 进入新生命周期，破坏 INV-6/INV-10；相关回归与负例应阻断。
+
+## AOU-042 角色镜像标记是构建/观测契约，EL2 仅按 kind 校验（ADR-019，M7）
+
+**假设**：`service`、`guest1`、`guest2` 与 `primacy` 各自独立构建，角色专属的 `/etc/murus-role`、`/init` 标记、外置 `rootfs` 标签与 echo 日志用于构建自检、直接启动核验和 M8 的运行时可观测性断言，不是 EL2 认证输入。EL2 仍只校验 MURU 格式、CRC 与镜像 `kind`；staging 由受信平台写入（AOU-038），因此同 `kind` 的 Linux 角色镜像互换不被 EL2 拒绝，也不宣称是安全边界；不同 `kind`（如 bare-metal 镜像放入 Linux VM staging）仍由 EL2 拒绝。M7 不切换 11 份 Linux 场景的 `image` 指向，既有场景继续消费过渡共享镜像；角色镜像的直接启动证据与 M8 场景切换前的过渡状态须分别记录，不得混写。
+
+**为什么成立**：ADR-019 与交接把镜像来源认证留到 Phase 2；角色标记解决的是「这台 VM 启动的是哪份角色产物」和「服务后端与 guest 测试载荷不再混装」，而 EL2 的静态镜像合同只有格式/CRC/kind。若让 EL2 依赖角色内容，会把构建期测试标记误当成可信身份并扩大安全边界。现有 staging 写入者可信假设（AOU-038）才是同 kind 可替换的前提。
+
+**证据 ID**：`EVID-ROLE-IMAGES`（证据状态：M7 已实现 QEMU 形态——`guests/scripts/build-all.sh` 产出 `Image.service`/`Image.guest1`/`Image.guest2`、对应 initramfs/rootfs、`service-linux.img`/`guest1-linux.img`/`guest2-linux.img` 与 `primacy-stub.img`，并调用 `verify-artifacts.py --write-sums`；`verify-artifacts.py` 逐镜像校验 MURU 头/CRC/kind、嵌入式 initramfs 与 rootfs 归属、角色 `murus-role` 标记、服务后端与 guest 测试载荷互斥、预期 ext2 标签与 `primacy` < `0x1000`，22 项产物 SHA-256 登记且四份角色包装镜像互不相同；直接启动 `role-boot-{service,guest1,guest2}.log` 分别输出各自 `murus-role:` 与角色启动标记；`qemu-4vm-image-reject` 重跑确认不同 kind 等 EL2 负例仍整机拒绝；`qemu-4vm-vm-restart` 复跑确认既有共享镜像场景回归；M8 将才把 11 份配置切到各角色镜像。Phase 2 真板身份/签名待验）。**失效后果**：若把角色标记当作 EL2 认证，会声称同 kind 镜像互换是「被拒绝的负例」，掩盖受信 staging 可被替换的事实；若构建自检不校验载荷互斥或标记，可能把混合/错误角色镜像交付给 M8，导致运行时 `image/service` 错配且无法仅靠 EL2 `kind` 发现；修复方向是补构建契约与 M8 场景断言，而不是弱化 EL2 校验。
