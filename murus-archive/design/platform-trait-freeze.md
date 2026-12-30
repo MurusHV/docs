@@ -100,3 +100,4 @@ python3 tools/check-platform-boundary.py
 - **本 ADR 预期不改 `Platform` trait 的方法签名或语义，不在 `platform-trait-1.3.0` 的冻结变更面内**；冻结版本保持 `platform-trait-1.3.0`。
 - 若 M6–M9 实施中确需新增平台接口（例如让平台参与 staging 布局声明），按本文件 EVOLUTION 规则追加带默认实现的方法，并在 ADR/CHANGELOG 记录、提升版本号；不得以镜像外置为由修改既有方法语义。
 - 本说明是 ADR-019 裁决时的预期口径，不构成实现证据；实施后的状态以 M6–M9 证据与本文件版本记录为准。
+- M6 实施结果（2026-12-30）：未新增或修改 `Platform` trait 方法，冻结版本保持 `platform-trait-1.3.0`；staging 布局、镜像校验与 QEMU `-device loader` 预置均在 `hv-core`/`config-tool`/`platform-qemu-virt` 的内部实现与配置生成层完成（证据见 `aou-assumptions.md` AOU-038–041 与 `murus-distinct-images/run/03-report.md`）。

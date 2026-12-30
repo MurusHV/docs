@@ -25,6 +25,8 @@
 - [ ] 独立镜像的构建与可替换性在真板链复核：4 个镜像分别构建、可独立替换，且构建期不再由 hypervisor ELF 内嵌；MURU 头、角色标记、SHA256 产物契约在真板流程中保持一致。
 - [ ] Phase 2 真实 Linux/Android 目标镜像按「各 VM 独立镜像」落地后复核（Phase 1 仍为占位镜像；本清单不提前勾选 M6–M9 收口项，收口后按里程碑结果更新）。
 
+> 2026-12-30 状态：M6 已在 QEMU 形态实现 staging 布局/校验、四条装载路径与 staging 不进入任何 guest stage-2 的场景证据（见 `murus-distinct-images/run/03-report.md`）；本节各真板前置项仍未勾选，待 Phase 2 真板链（RK3588S BSP/ATF/U-Boot 占用与加载契约）复核。
+
 ## Phase 1 遗留/已知偏差
 
 - [x] FP/SIMD 上下文：M4 静态 1:1 直接放行（AOU-019），M5 TDM 通过 EL1 helper 保存/恢复（AOU-029）；`fp-audit` 保持 0。

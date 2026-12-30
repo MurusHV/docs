@@ -403,7 +403,7 @@
 
 **为什么成立**：ADR-019 决定 2/4/7 把镜像源模型定为「外置 staging + 静态布局」，以保持 INV-3 静态可审计与 INV-5 `primacy` 启动自包含；QEMU 用 `-device loader` 预置物理内存，与真板引导器模型同构。镜像来源的认证/签名不在本假设范围（ADR-019 决定 8 留 Phase 2）；本假设只承诺 staging 的写入者可信、一次写入且运行期不变。
 
-**证据 ID**：`EVID-IMAGE-STAGING`（证据状态：ADR-019 已于 2026-12-30 裁决（M6–M9 尚未实施），QEMU 证据待 M6–M8 落地后由场景/配置自检回填；Phase 2 真板引导器加载契约、保留内存与可信性证据待验）。**失效后果**：若平台/引导器未预置、多次改写或在运行期重写 staging，EL2 校验可能放行与声明不一致的镜像或读到撕裂数据，破坏镜像身份与 INV-3；若可疑写入者可行，须回到 Phase 2 安全决策补充身份/授权机制。
+**证据 ID**：`EVID-IMAGE-STAGING`（证据状态：M6 已实现 QEMU 形态——`crates/hv-core/src/config.rs` 以静态 `image::ImageSource { base, max_len, kind }` 描述每个 VM/shim 的 staging 源，`tools/testlib.py` 的 `staging_images()` 按该配置注入 `-device loader,file=<img>,addr=<pa>,force-raw=on`，QEMU 在 VM 启动前一次预置、EL2 只读 staging；`qemu-4vm-image-reject` 验证缺失/截断/坏 magic/坏 version/kind 不匹配/CRC 错/超 64 MiB/超 staging 上限均整机拒绝；`qemu-4vm-staging-hidden` 证明 staging 不映射进 4 个 VM 的 stage-2；Phase 2 真板引导器加载契约、保留内存与「一次写入且运行期不变」的可信性证据待验，当前 QEMU 侧依赖受信场景装载器，不是 EL2 强制的一次性写入）。**失效后果**：若平台/引导器未预置、多次改写或在运行期重写 staging，EL2 校验可能放行与声明不一致的镜像或读到撕裂数据，破坏镜像身份与 INV-3；若可疑写入者可行，须回到 Phase 2 安全决策补充身份/授权机制。
 
 ## AOU-039 EL2 在装载前读取并校验 staging 镜像（ADR-019）
 
@@ -411,7 +411,7 @@
 
 **为什么成立**：ADR-019 决定 2/3/8 把镜像内容静态校验部分下沉为启动期 EL2 校验 + 构建期自检，以支持镜像脱离 hypervisor 独立重构建与替换；配置校验器在构建/启动前拒绝 staging 布局重叠、越界、对齐与上限错误。校验是格式/类型/边界自洽检查，不是来源认证（签名/期望哈希留 Phase 2）。
 
-**证据 ID**：`EVID-IMAGE-VALIDATE`（证据状态：ADR-019 已于 2026-12-30 裁决（M6–M9 尚未实施），QEMU 正向/负向镜像校验场景待 M6–M8 落地后回填，含缺失、截断、kind 不匹配、越界、CRC 错误整机拒绝；Phase 2 真板同语义待验）。**失效后果**：若校验被绕过或失败后仍启动，可能把非法/跨类型镜像装入分区，破坏 INV-3/INV-6 与 guest 隔离；负向夹具必须阻断此类改动。
+**证据 ID**：`EVID-IMAGE-VALIDATE`（证据状态：M6 已实现 QEMU 形态——`crates/hv-core/src/image.rs` 的 `parse_header`/`validate` 校验 magic、version、header_size、alignment、payload_size 与 64 MiB 上限、bounds、保留字节、CRC-32，并追加 `ImageError::KindMismatch`（0x10B）与 `ImageError::BeyondStaging`（0x10C）；`qemu-4vm-image-reject` 用真实 EL2 路径覆盖缺镜像、镜像 <64 字节、坏 magic、坏 version、kind 与 VM 不匹配、CRC 错、payload 超 64 MiB、payload 超 staging 上限八类，每类均整机拒绝并打印稳定错误码、无「部分 VM 已启动」且无 `TEST PASS`，恢复镜像后正常启动；`cargo test -p murus-hv-core` 覆盖 image 格式/边界/CRC 单测；Phase 2 真板同语义待验）。**失效后果**：若校验被绕过或失败后仍启动，可能把非法/跨类型镜像装入分区，破坏 INV-3/INV-6 与 guest 隔离；负向夹具必须阻断此类改动。
 
 ## AOU-040 staging 不映射进任何 guest stage-2（ADR-019）
 
@@ -419,7 +419,7 @@
 
 **为什么成立**：ADR-019 决定 4 明确 staging 是 EL2 私有资源；镜像内容与 staging 基址属于核心启动输入，guest 可见会导致伪造镜像源或泄露；该约束是 INV-2 的追加确认。现有 QEMU 控制/状态区不映射也是同类静态布局约束（AOU-033/035），但 staging 需独立证据。
 
-**证据 ID**：`EVID-IMAGE-STAGING`（证据状态：QEMU staging 布局校验与「staging 不进任何 guest stage-2」的映射断言待 M6–M8 落地后回填；Phase 2 真板待验）。**失效后果**：若 staging 被映射进 guest，guest 可读镜像或篡改 staging 内容（即使该 guest 自身不能触发重载，也可能影响其它 VM），破坏 INV-2 与镜像源可信假设 AOU-038。
+**证据 ID**：`EVID-IMAGE-STAGING`（证据状态：M6 已实现 QEMU 形态——`crates/hv-core/src/config.rs` 的 `valid_staging_descriptor` 与 `staging_conflicts` 拒绝 staging 与 hypervisor ELF、EL2 栈、locked stage-2、VM 分区/UART、virtio、IPC 共享区、MMIO、PCIe 四物理窗口及 SMMU base/stream table 的重叠，并拒绝两个 staging 源互叠；主机单测 `config::tests` 与 `crates/config-tool/tests` 负向夹具（staging_overlap_elf/stack/vm/locked_stage2/ipc/pcie_ecam）覆盖；`qemu-4vm-staging-hidden` 经 gdb 在 `enter_core` 断点转储 `VM_STAGE2`（4 个 VM）与 `SMMU_LOCKED_STAGE2` 真实表池并逐项解码，断言所有映射均不与任何 staging 源 `[base, base+max_len)` 重叠（4 个 VM 与 locked 表全部 staging_overlap=0）；Phase 2 真板待验）。**失效后果**：若 staging 被映射进 guest，guest 可读镜像或篡改 staging 内容（即使该 guest 自身不能触发重载，也可能影响其它 VM），破坏 INV-2 与镜像源可信假设 AOU-038。
 
 ## AOU-041 镜像重载路径共用校验且 SMMU 两阶段次序不变（ADR-019）
 
@@ -427,4 +427,4 @@
 
 **为什么成立**：ADR-019 决定 5/6 要求 INV-10「未锁定前不放行」不因镜像源改为 staging 被绕过，且重载不得成为校验旁路；四条路径复用同一函数可从代码结构与场景证据双向验证。
 
-**证据 ID**：`EVID-IMAGE-RELOAD`（证据状态：ADR-019 已于 2026-12-30 裁决（M6–M9 尚未实施），QEMU 重启/重载/二次拉起及 SMMU 序列场景待 M6–M8 落地后回填，并与既有 `qemu-4vm-vm-restart` 全量回归对照；Phase 2 真板待验）。**失效后果**：若任一路径跳过校验或提前装载 Linux，可能放行非法镜像或让未锁定 SMMU 进入新生命周期，破坏 INV-6/INV-10；相关回归与负例应阻断。
+**证据 ID**：`EVID-IMAGE-RELOAD`（证据状态：M6 已实现 QEMU 形态——`crates/hv-core/src/boot.rs` 以 `validate_staged_image`/`load_staged_image`、`validate_vm_image`/`load_vm_image`、`validate_shim_image`/`load_shim_image` 统一校验与拷贝；冷启动在任何 VM 进入前预校验全部 VM 与 shim 并在失败时整机退出，`reset_vm` 先重校验目标（或 shim）再清状态/重载，`smmu_handle_probe_fault` 在 SMMU 锁定与锁定后写探测完成后才调用 `load_vm_image`，`handle_psci` CPU_ON 二次拉起同一校验 helper 重新校验 staging（不覆盖运行中的 VM 内存，避免破坏 guest 状态）；`qemu-4vm-image-reload-reject` 在 guest1 staging 处破坏 CRC 后经外部重启触发 `reset_vm`，必须 `rebuild-failed` 且不完成，恢复后正常重载并完成 guest1 启动；`qemu-4vm-vm-restart` 等回归保持；Phase 2 真板待验）。**失效后果**：若任一路径跳过校验或提前装载 Linux，可能放行非法镜像或让未锁定 SMMU 进入新生命周期，破坏 INV-6/INV-10；相关回归与负例应阻断。
