@@ -7,6 +7,7 @@
 本目录保存 2026-12-28 自 Apache-2.0 的 `murus` 仓库 `doc/` 迁出的设计与档案文档（共 32 篇）。正本维护位置为本 `docs` 仓库，`murus` 仓库不再保留同名文件；`murus` 仓库的 `doc/` 只保留产品使用者文档。迁入文件保留原有 SPDX 头（Apache-2.0），除链接与路径修订外正文语义未改写。
 
 > 任务书按 33 篇核算，`murus/doc` 实际为 37 篇（5 篇保留 + 32 篇迁出），其中 `refactor-2026-12-22/` 实际 12 个文件；本目录按实际 32 篇迁移。
+> 2026-12-30 新增：`prompts/distinct-images-2026-12-30/` 收录 4-VM 独立镜像（ADR-019 / M6–M9）开发机会话提示词 7 篇（00 总览 + 01–06），不计入上述 2026-12-28 迁移的 32 篇。
 
 ## 分类索引
 
@@ -15,7 +16,7 @@
 | `design/` | 12 | `architecture-decisions.md`、`architecture-freeze.md`、`platform-trait-freeze.md`、`requirements.md`、`aou-assumptions.md`、`phase2-preflight.md`、`project-vision.md`、`dependencies.md`、`toolchain-setup.md`、`ferrocene-certified-subset.md`、`traceability-report.md`、`m5-tdm-report.md` | 架构决策（ADR）、架构与平台 trait 冻结、需求、AOU 假设、Phase 2 预检、项目愿景、依赖、工具链、Ferrocene 认证子集、需求追踪报告、M5 TDM 报告；开发与认证依据。 |
 | `audits/` | 2 | `phase1-audit.md`、`核查报告-2026-11-24.md` | Phase 1 审计与 2026-11-24 历史核查报告；审计证据。 |
 | `research/` | 3 | `车机Hypervisor调研-Rust实现.md`、`hypervisor-ecosystem-fragmentation.md`、`functional-safety-certification.md` | 车机 Hypervisor Rust 实现调研、生态碎片化分析、功能安全认证分析；技术选型与论证。 |
-| `prompts/` | 3 | `prompt.md`、`prompt-phase0.md`、`prompt-phase1.md` | 项目总纲与阶段 0/1 任务提示词；历史任务输入。 |
+| `prompts/` | 10 | `prompt.md`、`prompt-phase0.md`、`prompt-phase1.md`、`distinct-images-2026-12-30/`（7 篇会话提示词） | 项目总纲与阶段 0/1 任务提示词、2026-12-30 4-VM 独立镜像各会话启动提示词；历史与任务输入。 |
 | `refactor-2026-12-22/` | 12 | `ADR-017-ASIL-D仪表准入不变量-草案.md`、`ADR-018-安全岛重启命令接口-草案.md`、`开发机重构提示词-2026-12-22.md`、`开发机问题交接-2026-12-21.md`、`重构子提示词-2026-12-22/00-契约与坐标复核.md`、`重构子提示词-2026-12-22/01-基础层与4VM重排.md`、`重构子提示词-2026-12-22/02-SMMU回归复核.md`、`重构子提示词-2026-12-22/03-统一IPC多端点.md`、`重构子提示词-2026-12-22/04-console与单UART.md`、`重构子提示词-2026-12-22/05-CI文档与遗留项收口.md`、`重构子提示词-2026-12-22/06-ASIL-D准入不变量.md`、`重构子提示词-2026-12-22/07-故障遏制与恢复接口.md` | 2026-12-22 重构总纲、批次 0–7 子提示词、ADR-017/018 草案与问题交接；重构交接包。 |
 
 ## 原 murus/doc 路径 → 新路径映射

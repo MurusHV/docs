@@ -39,7 +39,7 @@
 - 设计与认证证据：`murus-archive/design/`
 - 审计与历史核查：`murus-archive/audits/`
 - 调研与分析：`murus-archive/research/`
-- 阶段任务提示词：`murus-archive/prompts/`
+- 阶段任务提示词：`murus-archive/prompts/`（含 4-VM 独立镜像会话提示词 `murus-archive/prompts/distinct-images-2026-12-30/`）
 - 2026-12-22 重构交接包：`murus-archive/refactor-2026-12-22/`
 
 仍不在本仓库的材料：
