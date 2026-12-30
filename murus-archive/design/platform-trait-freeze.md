@@ -93,3 +93,10 @@ python3 tools/check-platform-boundary.py
 - `platform-trait-1.1.0`（2026-12-21）：追加 `console_read`/`console_write`/`set_log_paused`/`set_console_focus` 四个带默认实现的交互 console 方法；不改变既有方法/枚举语义，见 ADR-015。
 - `platform-trait-1.2.0`（2026-12-26）：追加 `console_output_dropped`（默认返回 `0`），使单物理 UART 的静态有界 TX 环丢弃计数可被 EL2 状态查询；不改变既有方法/枚举语义，见 ADR-016。
 - `platform-trait-1.3.0`（2026-12-27）：追加 `poll_platform_command`（默认 `None`）、`publish_vm_state`（默认空）、`wait_for_idle`（默认 `WFI`）三个带默认实现的方法，接入外部安全岛单 VM 重启平台事件通道与 VM 状态发布；不改变既有方法/枚举语义，见 ADR-018。
+
+## 2026-12-30 追加说明（ADR-019 镜像源模型，草案）
+
+- ADR-019「4-VM 各自独立系统镜像」预期把镜像源从 ELF 内嵌改为静态 staging 物理内存：staging 布局来自构建期静态配置，QEMU 由 `-device loader` 预置、真板由引导器预置；这些均落在 `hv-core`/`config-tool` 与具体 `platform-*` 的内部实现与配置生成层面。
+- **本 ADR 预期不改 `Platform` trait 的方法签名或语义，不在 `platform-trait-1.3.0` 的冻结变更面内**；冻结版本保持 `platform-trait-1.3.0`。
+- 若 M6–M9 实施中确需新增平台接口（例如让平台参与 staging 布局声明），按本文件 EVOLUTION 规则追加带默认实现的方法，并在 ADR/CHANGELOG 记录、提升版本号；不得以镜像外置为由修改既有方法语义。
+- 本说明是 ADR-019 草案期的预期口径，不构成实现证据；实施后的状态以 M6–M9 证据与本文件版本记录为准。

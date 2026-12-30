@@ -65,6 +65,7 @@
 | --- | --- | --- |
 | Phase 0 机制原型 | QEMU 单核：EL2 启动、双 stub VM、stage-2、共享内存 IPC 桩、CI | 双 VM 轮转；手工 exit/注入延迟钩子（指示性、非基准） |
 | Phase 1 QEMU 多核与参考形态（M1–M5） | SMP 支持（PSCI、每核 GIC、每核调度）；最小 vGIC/vTimer（guest 定时器注入）；QEMU 4-VM 参考配置（M5，按 RK3588S 8 核预算映射，见下表）；QM 边缘超配验证（5 vCPU on 4 核：TDM 预算正确性 + Linux guest 抖动测量）；Linux 服务 VM + virtio 转发链（guest 前端 → 核心转发 → 服务 VM 设备模拟后端）；SMMU program-then-lock 原型（M4，QEMU smmuv3；服务 VM 的宿主 NIC/blk/vsock 走 PCIe 并置于 SMMU 后，Phase 1 完成完整五步）；声明式配置格式 + 验证器 v1、platform crate 边界定稿 | QEMU 4-VM 跑通 + virtio 转发链可用 + SMMU 五步验证记录 + 边缘超配测量报告 + 配置验证器可拒绝非法配置 |
+| Phase 1.5 QEMU 产品形态补全（M6–M9） | 4-VM 各自独立系统镜像：镜像源外置为 staging 区（EL2 校验）、按角色构建独立镜像、QEMU 累积形态承载、真板引导器/分区加载契约与证据收口；见 ADR-019 与 [`murus-distinct-images`](../../murus-distinct-images/README.md) | QEMU 4 个 VM 各从角色专属镜像启动、独立构建与替换；staging 布局/校验/隔离与重载语义有场景证据；真板前研契约登记 |
 | Phase 2 RK3588S 真板 | platform-rk3588s crate（UART/GIC/SMMU/定时器/DC 子集）；EL2 启动链（TF-A/U-Boot）；真板 4-VM（仪表 stub、Linux 服务 VM、ADAS stub、Android 占位）；真板硬件后端（eMMC/网络）；直通实验（DC/GPU/NPU 分配）；性能实测（ADR-010 预算校准）；SMMU 归属定案 | 真板 4-VM + virtio 设备可用 + 性能报告 + 移植手册 |
 | Phase 3 安全工具链 | 追踪框架、故障注入、覆盖率管线、安全手册骨架、Miri/Kani 覆盖 unsafe 核心的纯逻辑部分 | 干扰测量报告 + 证据包演示：覆盖一个示例需求到测试的全链路 |
 | Phase 4 生态 | LTS 分支策略、AVP 符合性子集、文档与教程体系 | 至少一个外部 SoC port 能在 CI 中构建并通过冒烟测试；至少一个采纳者完成证据包试用（访谈/issue 记录） |
@@ -86,6 +87,8 @@ Phase 0/1 的任务提示词见
 
 
 说明：“5 vCPU on 4 核”指 Android VM 持有 2 vCPU、在 QEMU 的 1 个 pCPU 上分时（TDM 预算验证 + Linux guest 抖动测量）；安全 vCPU（仪表/ADAS）一律 1:1 绑定、永不参与分时。**验证占位**：Hypervisor 验证的是隔离与调度机制，guest 内容是黑盒——服务 VM、ADAS、Android 位置均使用 Linux 实例（服务 VM 本身即为 Linux；ADAS/Android 保持 vCPU 数/内存/绑定方式不变）；本开发机无 Android 构建环境，不要求真实 Android 用户态，性能与抖动数字标注“占位 guest 测得”，Phase 2 真板再以真实 guest 复核。
+
+> **2026-12-30 说明（ADR-019）**：上表 M5 验证占位形态中服务 VM、ADAS、Android 位置共用同一份 Linux 镜像（role-aware `/init` 运行时区分）；目标形态是 4 个 VM 各持一份角色专属系统镜像（独立构建、独立身份、独立内容契约），vCPU 数/内存/绑定与关键性映射不变。该变化由 Phase 1.5（M6–M9）承载，见 ADR-019 与 [`murus-distinct-images`](../../murus-distinct-images/README.md)。
 
 ### Phase 1 五个里程碑（M1–M5，任务细节见 [prompt-phase1.md](../prompts/prompt-phase1.md)）
 | 里程碑 | 目标 |

@@ -15,6 +15,16 @@
 - [ ] 真实 Linux/Android guest 替换占位镜像；内核版本/驱动/rootfs 复核（Phase 1 只要求机制验证）。
 - [ ] 真板 QEMU/真实定时器下复测 TDM 边缘超配（p50/p99/max、预算偏差、exit/注入延迟）；Phase 1 数字只作指示。
 
+## 真板引导器/分区加载（ADR-019 新增，未完成前置项）
+
+- [ ] 镜像 staging 物理布局：在静态配置中确定每个 VM 的 staging 基址/长度上限/期望 kind；与 RK3588S BSP 保留内存、ATF/U-Boot 占用、VM 分区、EL2 栈、locked stage-2、MMIO 不重叠，并纳入内存图与 RAM 预算（ADR-019 决定 2/4）。
+- [ ] 引导器加载契约：U-Boot/TF-A 如何把 4 个角色镜像放到各自 staging（加载顺序、存放介质、可信来源、与安全启动链的关系）；真板不使用 ELF 内嵌镜像（ADR-019 决定 2/7）。
+- [ ] 失败出口：staging 镜像缺失/头部非法/version 或 kind 不匹配/payload 越界/CRC 错误时 EL2 整机拒绝启动、不部分启动；真板上与 QEMU 相同的稳定错误语义及验证方式（ADR-019 决定 2、INV-6）。
+- [ ] staging 不映射进任何 guest stage-2 的真板证据（与 QEMU 场景断言对照；ADR-019 决定 4、INV-2）。
+- [ ] 冷启动/PSCI CPU_ON/复位重建/外部重启四条重载路径共用同一「校验 + 拷贝」实现的真板证据（ADR-019 决定 5、INV-10）。
+- [ ] 独立镜像的构建与可替换性在真板链复核：4 个镜像分别构建、可独立替换，且构建期不再由 hypervisor ELF 内嵌；MURU 头、角色标记、SHA256 产物契约在真板流程中保持一致。
+- [ ] Phase 2 真实 Linux/Android 目标镜像按「各 VM 独立镜像」落地后复核（Phase 1 仍为占位镜像；本清单不提前勾选 M6–M9 收口项，收口后按里程碑结果更新）。
+
 ## Phase 1 遗留/已知偏差
 
 - [x] FP/SIMD 上下文：M4 静态 1:1 直接放行（AOU-019），M5 TDM 通过 EL1 helper 保存/恢复（AOU-029）；`fp-audit` 保持 0。

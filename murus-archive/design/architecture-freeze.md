@@ -19,6 +19,12 @@
 - **platform trait**：`platform-trait-1.3.0`，签名/语义/版本见 [platform-trait-freeze.md](./platform-trait-freeze.md)，反向依赖检查 CI 化。1.1.0 的交互 console 方法、1.2.0 的 `console_output_dropped` 与 1.3.0 的外部单 VM 重启/状态发布方法（`poll_platform_command`/`publish_vm_state`/`wait_for_idle`）均为默认实现，旧平台无需迁移。
 - **安全/需求证据链**：E1 覆盖表、unsafe 落点清单、fp-audit 零命中、AOU/ADR/NOTES/CHANGELOG、需求追踪报告。
 
+## 2026-12-30 追加说明（ADR-019 镜像源模型，草案）
+
+- ADR-019「4-VM 各自独立系统镜像」触及已冻结的「静态分区与配置驱动」与「Linux guest 平台」中**镜像来源/内嵌方式**这一面：镜像由 ELF 内嵌改为每 VM 静态 staging 物理内存 + 启动期 EL2 校验，配置生成与校验器新增 staging 布局/kind 校验。该判断仅说明变更面归属，不重写上述冻结历史正文。
+- 冻结的机制语义保持不变：静态分区与构建期配置驱动（INV-3）、stage-2 隔离（INV-2 追加 staging 不进任何 guest stage-2）、SMP/固定绑定、vGIC/vTimer、IPC、console、virtio 转发边界、SMMU program-then-lock 五步、TDM、`platform-trait-1.3.0` 的签名/语义（见 `platform-trait-freeze.md` 2026-12-30 说明）、AOU/ADR/证据链口径。
+- ADR-019 目前为草案，M6–M9 尚未实施；实施结果与证据（含新增 `unsafe` 围禁清单、需求 ID/E1、场景与 AOU/EVID 回填）在各里程碑完成后登记，本说明不提前构成实现证据或 Phase 2 真板结论。
+
 ## 批次 6 追加说明（2026-12-27，INV-7 中断语义）
 
 - vGIC 注入优先级从目标 vCPU 的 guest GIC 优先级寄存器读取（未实现位 `0xA0`），待注入队列按优先级出队并保留溢出计数；per-vCPU 虚拟中断状态为编译期静态池，不引入动态分配。

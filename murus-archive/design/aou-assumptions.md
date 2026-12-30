@@ -396,3 +396,35 @@
 **证据 ID**：`EVID-VM-ASYNC-FAULT`（`make test SCENARIO=qemu-4vm-vm-fault-isolation`：gdb 向目标核 GICR 注入 pending Group-0 SGI15，断言 `[Murus] guest async fault ...`、故障 VM 不再调度、其它 VM 启动/数据面继续、无 `platform exit status=3`/整机复位/意外 `TEST FAIL`；`make check` host 单测覆盖异步故障证据/状态编码）。
 
 **失效后果**：若异步故障继续整机退出或未 halt 整个 VM，会破坏其它 VM 连续性；若归因过宽导致 EL2/嵌套异常被误遏制，会掩盖 hypervisor 自身故障（INV-6 回归场景失败）。场景断言与 `qemu-4vm-stage2-fault`/`qemu-4vm-nested-el2-fault` 回归应阻断。
+
+## AOU-038 镜像 staging 由可信平台/引导器一次预置（ADR-019 草案）
+
+**假设**：每个 VM 的系统镜像在其首次启动前由可信平台/引导器写入静态配置声明的物理内存 staging 区（QEMU 形态：场景装载器在 VM 启动前写入；真板形态：ATF/U-Boot 等引导器按保留内存契约写入），并在整机生命周期内保持不变；EL2 与任何 guest 均不写 staging。staging 的基址、长度上限与期望 kind 来自构建期静态配置，不来自 guest 数据或运行时解析。
+
+**为什么成立**：ADR-019 决定 2/4/7 把镜像源模型定为「外置 staging + 静态布局」，以保持 INV-3 静态可审计与 INV-5 `primacy` 启动自包含；QEMU 用 `-device loader` 预置物理内存，与真板引导器模型同构。镜像来源的认证/签名不在本假设范围（ADR-019 决定 8 留 Phase 2）；本假设只承诺 staging 的写入者可信、一次写入且运行期不变。
+
+**证据 ID**：`EVID-IMAGE-STAGING`（证据状态：ADR-019 仍为草案，QEMU 证据待 M6–M8 落地后由场景/配置自检回填；Phase 2 真板引导器加载契约、保留内存与可信性证据待验）。**失效后果**：若平台/引导器未预置、多次改写或在运行期重写 staging，EL2 校验可能放行与声明不一致的镜像或读到撕裂数据，破坏镜像身份与 INV-3；若可疑写入者可行，须回到 Phase 2 安全决策补充身份/授权机制。
+
+## AOU-039 EL2 在装载前读取并校验 staging 镜像（ADR-019 草案）
+
+**假设**：EL2 在把镜像写入 VM 分区前，对 staging 内容执行 MURU 格式校验（magic、version、header_size、alignment、payload_size 与 64 MiB 上限、bounds、CRC-32），并追加镜像 kind 与 VM kind 匹配、payload 不超出该 VM staging 长度上限两项校验；任一失败即整机拒绝启动（沿用 `[Murus] config error: invalid image` + 非 0 退出语义），不得部分启动。hypervisor ELF 不内嵌镜像 payload，不持有期望 SHA-256，不解析镜像 payload 语义。
+
+**为什么成立**：ADR-019 决定 2/3/8 把镜像内容静态校验部分下沉为启动期 EL2 校验 + 构建期自检，以支持镜像脱离 hypervisor 独立重构建与替换；配置校验器在构建/启动前拒绝 staging 布局重叠、越界、对齐与上限错误。校验是格式/类型/边界自洽检查，不是来源认证（签名/期望哈希留 Phase 2）。
+
+**证据 ID**：`EVID-IMAGE-VALIDATE`（证据状态：ADR-019 仍为草案，QEMU 正向/负向镜像校验场景待 M6–M8 落地后回填，含缺失、截断、kind 不匹配、越界、CRC 错误整机拒绝；Phase 2 真板同语义待验）。**失效后果**：若校验被绕过或失败后仍启动，可能把非法/跨类型镜像装入分区，破坏 INV-3/INV-6 与 guest 隔离；负向夹具必须阻断此类改动。
+
+## AOU-040 staging 不映射进任何 guest stage-2（ADR-019 草案）
+
+**假设**：staging 物理区只由 EL2 读取/拷贝，不映射进任何 guest 的 stage-2（只读或可写均不允许）；静态配置校验器拒绝 staging 与 hypervisor ELF、EL2 栈、locked stage-2、VM 分区、MMIO/ECAM、共享区重叠，运行时映射构建不把 staging 纳入任何 guest 的 stage-2。EL2 不假设任何 guest 可写或可见 staging。
+
+**为什么成立**：ADR-019 决定 4 明确 staging 是 EL2 私有资源；镜像内容与 staging 基址属于核心启动输入，guest 可见会导致伪造镜像源或泄露；该约束是 INV-2 的追加确认。现有 QEMU 控制/状态区不映射也是同类静态布局约束（AOU-033/035），但 staging 需独立证据。
+
+**证据 ID**：`EVID-IMAGE-STAGING`（证据状态：QEMU staging 布局校验与「staging 不进任何 guest stage-2」的映射断言待 M6–M8 落地后回填；Phase 2 真板待验）。**失效后果**：若 staging 被映射进 guest，guest 可读镜像或篡改 staging 内容（即使该 guest 自身不能触发重载，也可能影响其它 VM），破坏 INV-2 与镜像源可信假设 AOU-038。
+
+## AOU-041 镜像重载路径共用校验且 SMMU 两阶段次序不变（ADR-019 草案）
+
+**假设**：冷启动、PSCI `CPU_ON` 二次拉起、`reset_vm` 重建（含 ADR-018 外部重启路径）以及 SMMU owner 锁定后的现场装载，四条路径共用同一「校验 + 拷贝」实现，重载来源统一为 staging，不绕过镜像校验；staging 在整机生命周期内保持不变。`service` 的 Linux 镜像仍在 SMMU 审计、锁定与锁定后写探测完成后才载入其分区，program-then-lock 五步的次序与语义不变（平台预置 staging 不视为写入分区）。
+
+**为什么成立**：ADR-019 决定 5/6 要求 INV-10「未锁定前不放行」不因镜像源改为 staging 被绕过，且重载不得成为校验旁路；四条路径复用同一函数可从代码结构与场景证据双向验证。
+
+**证据 ID**：`EVID-IMAGE-RELOAD`（证据状态：ADR-019 仍为草案，QEMU 重启/重载/二次拉起及 SMMU 序列场景待 M6–M8 落地后回填，并与既有 `qemu-4vm-vm-restart` 全量回归对照；Phase 2 真板待验）。**失效后果**：若任一路径跳过校验或提前装载 Linux，可能放行非法镜像或让未锁定 SMMU 进入新生命周期，破坏 INV-6/INV-10；相关回归与负例应阻断。
