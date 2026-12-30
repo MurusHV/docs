@@ -336,7 +336,7 @@
 
 **假设**：Linux guest 通过宿主构建期生成的 DTB 发现通用 IPC 端点。根节点携带 `murus,vm-index`；每个属于该 VM 的通道在 DTB 中生成一个 `ipc@<base>` 平台节点，携带 8 KiB `reg`、`murus,channel-id`、`murus,role`（sender/receiver）、`murus,peer-vm` 以及 receiver 的 GIC SPI 中断；EL2 仍只实现 AOU-030 的静态共享区与 `HVC #4` 门铃，不解析环形索引或业务 payload。Linux 侧使用内置 platform 驱动 `drivers/misc/murus-ipc.c`，把共享区映射为 `/dev/murus-ipcN`：sender 写共享区后通过 ioctl 执行 `HVC #4`，receiver 在虚拟 IRQ 后读取并 ACK。驱动必须以 built-in（`CONFIG_MURUS_IPC=y`）与内核一起构建，rootfs 中放置静态测试程序 `murus-ipc-test`；测试程序枚举本 VM 的全部端点并在单一线程事件循环中并发处理同 VM 的多发多收端点。`murus.ipc_test=1` bootarg 仅对拥有 IPC 端点的 VM 写入，没有端点的 `service` 不运行 IPC 测试。
 
-**为什么选择**：DTB 发现符合「host 生成 DTB、运行时 EL2 不解析 DTB/TOML」的边界；HVC 门铃与 bare-metal IPC 共用同一 capability/失败语义，避免为 Linux 复制 EL2 逻辑。**证据 ID**：`EVID-M3-IPC-LINUX`（`make test SCENARIO=qemu-4vm-ipc`：guest1/guest2 按 6 条通道逐条输出配对的 `send PASS channel=<idx> to=<vm>` / `recv PASS channel=<idx> from=<vm>`，`service` 只启动不跑 IPC；host DTB 单测覆盖 IPC 节点与 bootarg 门控；`murus-ipc-test` 已进入 `tarball/m3` 工件与 `SHA256SUMS`）。**失效后果**：driver/DTB ABI 不匹配时 Linux 设备无法 probe，测试直接失败；驱动或 guest 不遵守环形协议时只影响该通道，EL2 不介入 payload。
+**为什么选择**：DTB 发现符合「host 生成 DTB、运行时 EL2 不解析 DTB/TOML」的边界；HVC 门铃与 bare-metal IPC 共用同一 capability/失败语义，避免为 Linux 复制 EL2 逻辑。**证据 ID**：`EVID-M3-IPC-LINUX`（`make test SCENARIO=qemu-4vm-ipc`：guest1/guest2 按 6 条通道逐条输出配对的 `send PASS channel=<idx> to=<vm>` / `recv PASS channel=<idx> from=<vm>`，`service` 只启动不跑 IPC；host DTB 单测覆盖 IPC 节点与 bootarg 门控；`murus-ipc-test` 已进入 `tarball/artifacts` 工件与 `SHA256SUMS`）。**失效后果**：driver/DTB ABI 不匹配时 Linux 设备无法 probe，测试直接失败；驱动或 guest 不遵守环形协议时只影响该通道，EL2 不介入 payload。
 
 
 ## AOU-032 HVC #6 同 VM 跨 vCPU SGI 注入（批次 6）

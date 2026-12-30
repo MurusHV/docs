@@ -63,7 +63,7 @@
 - [x] CI 收敛为两个逻辑 job：`build-and-test`（PR/push/手动/nightly，`make check` + 免工件场景，不检出 sibling、不构建工件）与 `qemu-guest-scenarios`（push `develop`/nightly/手动，一次检出、一次共享 setup、一次 `build-all.sh`，经 `make test` 跑全部需工件场景）。
 - [x] `tools/check-rename.py`（§6.3 可机判检查）接入 `make check` 与 `build-and-test`。
 - [x] 文档拆分：门户 `README.md`、[`doc/README.md`](https://github.com/MurusHV/murus/blob/develop/doc/README.md)、[`doc/user/{quickstart,scenarios,console,troubleshooting}.md`](https://github.com/MurusHV/murus/blob/develop/doc/user)；`CONTRIBUTING`/`NOTES`/`CHANGELOG` 同步。
-- [x] 遗留项：guest 工件校验使用 `tarball/m3/SHA256SUMS` 构建产物且不提交；guest RAM `-m` 单一真值（`RAM_SIZE_MIB`）与场景超时短路由公共 `testlib` 覆盖。
+- [x] 遗留项：guest 工件校验使用 `tarball/artifacts/SHA256SUMS` 构建产物且不提交；guest RAM `-m` 单一真值（`RAM_SIZE_MIB`）与场景超时短路由公共 `testlib` 覆盖。
 - [x] `qemu-4vm-full` 累计参考场景接入 `tools/test-full.py`、`scenarios.json` 与 `qemu-guest-scenarios`（无批次 6/7 场景登记）。
 
 ### ASIL-D 仪表准入不变量（ADR-017 登记）
