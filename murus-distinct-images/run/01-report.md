@@ -77,7 +77,7 @@
 | `git -C docs diff --stat`（提交前） | rc 0 | 6 files changed, **92 insertions(+)**；仅 `murus-archive/design/{aou-assumptions,architecture-decisions,architecture-freeze,phase2-preflight,platform-trait-freeze,project-vision}.md` |
 | `grep -n "起草区位置\|随移交\|refactor-2026-12-22" murus-archive/design/{...}.md` | 期望**无输出**（rc 1 表示未匹配，不是失败） | 无输出 |
 | `grep -n "\.\./\.\./murus/" murus-archive/design/*.md` | 期望无输出（rc 1） | `no ../../murus/ links`（用 `\|\|` 回显，确认无工作区专用链接） |
-| python3 相对链接检查（提取 6 个改动文档中的 `](...)` 本地链接并解析存在性） | 期望 `bad relative links: none` | `bad relative links: none`（含新增的 `../../murus-distinct-images/README.md`） |
+| python3 相对链接检查（提取 6 个改动文档中的本地 Markdown 链接目标并解析存在性） | 期望 `bad relative links: none` | `bad relative links: none`（含新增的 `../../murus-distinct-images/README.md`） |
 | `git -C docs add <6 个文件>` + `git -C docs commit -m "docs(adr): add ADR-019 four distinct VM images"` | rc 0 | `9a572ccaa7565c63aa93dba31ad5b19b9615313b` |
 | `git -C docs push github develop && git -C docs push gitee develop` | rc 0 | `28bc72b..9a572cc  develop -> develop`（两远端） |
 | `git -C docs ls-remote github refs/heads/develop; git -C docs ls-remote gitee refs/heads/develop` | rc 0，两行同 hash | `9a572ccaa7565c63aa93dba31ad5b19b9615313b	refs/heads/develop`（两远端一致） |
