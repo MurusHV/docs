@@ -23,7 +23,7 @@
 
 - ADR-019「4-VM 各自独立系统镜像」触及已冻结的「静态分区与配置驱动」与「Linux guest 平台」中**镜像来源/内嵌方式**这一面：镜像由 ELF 内嵌改为每 VM 静态 staging 物理内存 + 启动期 EL2 校验，配置生成与校验器新增 staging 布局/kind 校验。该判断仅说明变更面归属，不重写上述冻结历史正文。
 - 冻结的机制语义保持不变：静态分区与构建期配置驱动（INV-3）、stage-2 隔离（INV-2 追加 staging 不进任何 guest stage-2）、SMP/固定绑定、vGIC/vTimer、IPC、console、virtio 转发边界、SMMU program-then-lock 五步、TDM、`platform-trait-1.3.0` 的签名/语义（见 `platform-trait-freeze.md` 2026-12-30 说明）、AOU/ADR/证据链口径。
-- ADR-019 已于 2026-12-30 裁决确认。M6（镜像外置，hypervisor 侧）已于 2026-12-30 在 QEMU 形态实现：staging 源模型、启动期镜像/布局校验、四条装载路径、staging 不映射进任何 guest stage-2 的场景证据与 ELF 尺寸记录（证据见 `aou-assumptions.md` AOU-038–041、`requirements.md` 与 `murus-distinct-images/run/03-report.md`）。M7（按角色独立镜像）也已在 QEMU 形态实现：4 份角色包装镜像、角色内容/标签自检、service 载荷解耦、stub 串口心跳与 Linux printk 时间戳证据见 AOU-042、`murus-distinct-images/run/04-report.md`；11 份 Linux 场景配置的独立镜像切换仍属 M8，M8–M9 尚未实施。实施结果与证据（含新增 `unsafe` 围禁清单、需求 ID/E1、场景与 AOU/EVID 回填）在各里程碑完成后登记，本说明不提前构成 Phase 2 真板结论。
+- ADR-019 已于 2026-12-30 裁决确认。M6（镜像外置，hypervisor 侧）已于 2026-12-30 在 QEMU 形态实现：staging 源模型、启动期镜像/布局校验、四条装载路径、staging 不映射进任何 guest stage-2 的场景证据与 ELF 尺寸记录（证据见 `aou-assumptions.md` AOU-038–041、`requirements.md` 与 `murus-distinct-images/run/03-report.md`）。M7（按角色独立镜像）也已在 QEMU 形态实现：4 份角色包装镜像、角色内容/标签自检、service 载荷解耦、stub 串口心跳与 Linux printk 时间戳证据见 AOU-042、`murus-distinct-images/run/04-report.md`；M8 已在 QEMU 形态把 11 份含 Linux VM 的场景配置切到角色镜像（`qemu-4vm.toml` 保持全 stub，`qemu-4vm-irq` 的 primacy 使用 `guest1-linux.img`），证据见 AOU-042、`murus-distinct-images/run/05-report.md`；M9 尚未实施。实施结果与证据（含新增 `unsafe` 围禁清单、需求 ID/E1、场景与 AOU/EVID 回填）在各里程碑完成后登记，本说明不提前构成 Phase 2 真板结论。
 
 ## 批次 6 追加说明（2026-12-27，INV-7 中断语义）
 
