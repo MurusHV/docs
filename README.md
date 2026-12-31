@@ -35,7 +35,7 @@
 
 ### 2026-12-30 4-VM 独立镜像执行记录
 
-- [`murus-distinct-images/README.md`](./murus-distinct-images/README.md) 是本系列（ADR-019 / Phase 1.5 M6–M9）的进度索引；`murus-distinct-images/run/01-report.md`–`06-report.md` 为各开发机会话提交的执行报告（尚未执行的会话对应文件不存在），报告模板见 [`murus-distinct-images/run/README.md`](./murus-distinct-images/run/README.md)。
+- [`murus-distinct-images/README.md`](./murus-distinct-images/README.md) 是本系列（ADR-019 / Phase 1.5 M6–M9）的进度索引；`murus-distinct-images/run/01-report.md`–`06-report.md` 为各开发机会话提交的执行报告（六次会话已于 2026-12-31 全部完成，[06 报告](./murus-distinct-images/run/06-report.md) 收口 M9），报告模板见 [`murus-distinct-images/run/README.md`](./murus-distinct-images/run/README.md)。
 - 会话提示词位于 [`murus-archive/prompts/distinct-images-2026-12-30/`](./murus-archive/prompts/distinct-images-2026-12-30/00-总览与跨会话交接约定.md)（`00` 总览 + `01`–`06`）；规范真值为 `review` 仓库的 `handoff-20261229-four-vm-distinct-images.md`。
 - 约定仿照 `murus-refactor/run/`：报告随各会话改动提交到本仓库 `develop` 并双推 `github`/`gitee`，供后续会话直接读取前序结论。
 
