@@ -150,3 +150,10 @@ $ cargo test --doc -- --list | grep -c ': test'                   # 26
 ### 6.4 自动化需求追踪
 
 `python3 tools/traceability.py --report ../docs/murus-archive/design/traceability-report.md --check` 从带 `# Examples` 的公共项生成需求清单，验证每项被 doctest 或书面豁免覆盖；`murus-archive/design/traceability-report.md` 为当前报告，CI 在构建后执行 `--check`。
+
+### 6.5 镜像 staging / 重载需求对账（2026-12-31 收口）
+
+- ADR-019 的镜像 staging、启动期校验、布局重叠、四条装载路径共用校验与重载一致性没有新增独立需求 ID：其行为落在既有 `murus_hv_core::image` 模块/函数需求（`validate`、`crc32`、`offsets`、`write_header`、`as_u16`；staging 物理内存读取与 `ImageSource`/`ImageInfo` 由同一模块需求承载）和既有 `murus_hv_core::config` 校验器需求（staging 描述符、重叠、越界/对齐/上限），配置生成侧由 `murus_config::load`/`generate`/`generate_code` 既有需求承载；`boot` 的重载路径由既有启动/安全需求与 AOU-041 覆盖。M6–M8 因此未增加 `# Examples` 段或需求 ID。
+- E1 对账保持 **95 项 = 26 个 doctest + 69 个书面降级**（列 0 58、缩进 4 37；`cargo test --doc -- --list` 26）；`traceability-report.md` 已按 `python3 tools/traceability.py --report ../docs/murus-archive/design/traceability-report.md` 重新生成，未覆盖 0、无检查弱化。
+- staging 新增 `unsafe` 物理内存读取站点登记在 `tools/unsafe-inventory.tsv`，由 `tools/unsafe_check.py` 与 `tools/fp-audit.sh` 校验（执行记录见 [03 报告](../../murus-distinct-images/run/03-report.md)、[06 报告](../../murus-distinct-images/run/06-report.md)）。
+- 对账结论：M6–M9 的镜像外置/角色镜像能力没有改变需求 ID 集合与 E1 计数；AOU-038–042、`architecture-decisions.md` ADR-019 实现说明与 `phase2-preflight.md` 真板引导器契约共同承载实现到证据的追踪。

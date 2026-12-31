@@ -50,9 +50,9 @@
 | `murus_hv_core::config::validate` | `crates/hv-core/src/config.rs:841` | 书面豁免（No runnable example） |
 | `murus_hv_core::image::as_u16` | `crates/hv-core/src/image.rs:101` | 书面豁免（No runnable example） |
 | `murus_hv_core::image::crc32` | `crates/hv-core/src/image.rs:143` | 书面豁免（No runnable example） |
-| `murus_hv_core::image::validate` | `crates/hv-core/src/image.rs:252` | 书面豁免（No runnable example） |
-| `murus_hv_core::image::offsets` | `crates/hv-core/src/image.rs:303` | 书面豁免（No runnable example） |
-| `murus_hv_core::image::write_header` | `crates/hv-core/src/image.rs:313` | 书面豁免（No runnable example） |
+| `murus_hv_core::image::validate` | `crates/hv-core/src/image.rs:250` | 书面豁免（No runnable example） |
+| `murus_hv_core::image::offsets` | `crates/hv-core/src/image.rs:301` | 书面豁免（No runnable example） |
+| `murus_hv_core::image::write_header` | `crates/hv-core/src/image.rs:311` | 书面豁免（No runnable example） |
 | `murus_hv_core::lifecycle::as_str` | `crates/hv-core/src/lifecycle.rs:41` | 书面豁免（No runnable example） |
 | `murus_hv_core::lifecycle::as_code` | `crates/hv-core/src/lifecycle.rs:58` | 书面豁免（No runnable example） |
 | `murus_hv_core::lifecycle::as_str` | `crates/hv-core/src/lifecycle.rs:106` | 书面豁免（No runnable example） |

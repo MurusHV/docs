@@ -405,6 +405,8 @@
 
 **证据 ID**：`EVID-IMAGE-STAGING`（证据状态：M6 已实现 QEMU 形态——`crates/hv-core/src/config.rs` 以静态 `image::ImageSource { base, max_len, kind }` 描述每个 VM/shim 的 staging 源，`tools/testlib.py` 的 `staging_images()` 按该配置注入 `-device loader,file=<img>,addr=<pa>,force-raw=on`，QEMU 在 VM 启动前一次预置、EL2 只读 staging；`qemu-4vm-image-reject` 验证缺失/截断/坏 magic/坏 version/kind 不匹配/CRC 错/超 64 MiB/超 staging 上限均整机拒绝；`qemu-4vm-staging-hidden` 证明 staging 不映射进 4 个 VM 的 stage-2；Phase 2 真板引导器加载契约、保留内存与「一次写入且运行期不变」的可信性证据待验，当前 QEMU 侧依赖受信场景装载器，不是 EL2 强制的一次性写入）。**失效后果**：若平台/引导器未预置、多次改写或在运行期重写 staging，EL2 校验可能放行与声明不一致的镜像或读到撕裂数据，破坏镜像身份与 INV-3；若可疑写入者可行，须回到 Phase 2 安全决策补充身份/授权机制。
 
+**当前状态（2026-12-31，Phase 1.5 收口）**：QEMU 形态已满足（场景装载器在 VM 启动前一次预置 staging，EL2 只读）；真板引导器加载契约、保留内存与「一次写入且运行期不变」的可信性保持「真板待验」。 证据与收口说明见 [06 报告](../../murus-distinct-images/run/06-report.md)。
+
 ## AOU-039 EL2 在装载前读取并校验 staging 镜像（ADR-019）
 
 **假设**：EL2 在把镜像写入 VM 分区前，对 staging 内容执行 MURU 格式校验（magic、version、header_size、alignment、payload_size 与 64 MiB 上限、bounds、CRC-32），并追加镜像 kind 与 VM kind 匹配、payload 不超出该 VM staging 长度上限两项校验；任一失败即整机拒绝启动（沿用 `[Murus] config error: invalid image` + 非 0 退出语义），不得部分启动。hypervisor ELF 不内嵌镜像 payload，不持有期望 SHA-256，不解析镜像 payload 语义。
@@ -412,6 +414,8 @@
 **为什么成立**：ADR-019 决定 2/3/8 把镜像内容静态校验部分下沉为启动期 EL2 校验 + 构建期自检，以支持镜像脱离 hypervisor 独立重构建与替换；配置校验器在构建/启动前拒绝 staging 布局重叠、越界、对齐与上限错误。校验是格式/类型/边界自洽检查，不是来源认证（签名/期望哈希留 Phase 2）。
 
 **证据 ID**：`EVID-IMAGE-VALIDATE`（证据状态：M6 已实现 QEMU 形态——`crates/hv-core/src/image.rs` 的 `parse_header`/`validate` 校验 magic、version、header_size、alignment、payload_size 与 64 MiB 上限、bounds、保留字节、CRC-32，并追加 `ImageError::KindMismatch`（0x10B）与 `ImageError::BeyondStaging`（0x10C）；`qemu-4vm-image-reject` 用真实 EL2 路径覆盖缺镜像、镜像 <64 字节、坏 magic、坏 version、kind 与 VM 不匹配、CRC 错、payload 超 64 MiB、payload 超 staging 上限八类，每类均整机拒绝并打印稳定错误码、无「部分 VM 已启动」且无 `TEST PASS`，恢复镜像后正常启动；`cargo test -p murus-hv-core` 覆盖 image 格式/边界/CRC 单测；Phase 2 真板同语义待验）。**失效后果**：若校验被绕过或失败后仍启动，可能把非法/跨类型镜像装入分区，破坏 INV-3/INV-6 与 guest 隔离；负向夹具必须阻断此类改动。
+
+**当前状态（2026-12-31，Phase 1.5 收口）**：QEMU 形态已满足（`qemu-4vm-image-reject` 八类负例与 `make -C murus check` 复跑）；真板同语义保持「真板待验」。 证据与收口说明见 [06 报告](../../murus-distinct-images/run/06-report.md)。
 
 ## AOU-040 staging 不映射进任何 guest stage-2（ADR-019）
 
@@ -421,6 +425,8 @@
 
 **证据 ID**：`EVID-IMAGE-STAGING`（证据状态：M6 已实现 QEMU 形态——`crates/hv-core/src/config.rs` 的 `valid_staging_descriptor` 与 `staging_conflicts` 拒绝 staging 与 hypervisor ELF、EL2 栈、locked stage-2、VM 分区/UART、virtio、IPC 共享区、MMIO、PCIe 四物理窗口及 SMMU base/stream table 的重叠，并拒绝两个 staging 源互叠；主机单测 `config::tests` 与 `crates/config-tool/tests` 负向夹具（staging_overlap_elf/stack/vm/locked_stage2/ipc/pcie_ecam）覆盖；`qemu-4vm-staging-hidden` 经 gdb 在 `enter_core` 断点转储 `VM_STAGE2`（4 个 VM）与 `SMMU_LOCKED_STAGE2` 真实表池并逐项解码，断言所有映射均不与任何 staging 源 `[base, base+max_len)` 重叠（4 个 VM 与 locked 表全部 staging_overlap=0）；Phase 2 真板待验）。**失效后果**：若 staging 被映射进 guest，guest 可读镜像或篡改 staging 内容（即使该 guest 自身不能触发重载，也可能影响其它 VM），破坏 INV-2 与镜像源可信假设 AOU-038。
 
+**当前状态（2026-12-31，Phase 1.5 收口）**：QEMU 形态已满足（`qemu-4vm-staging-hidden` 重跑，全部 stage-2 表池 staging_overlap=0）；真板证据保持「真板待验」。 证据与收口说明见 [06 报告](../../murus-distinct-images/run/06-report.md)。
+
 ## AOU-041 镜像重载路径共用校验且 SMMU 两阶段次序不变（ADR-019）
 
 **假设**：冷启动、PSCI `CPU_ON` 二次拉起、`reset_vm` 重建（含 ADR-018 外部重启路径）以及 SMMU owner 锁定后的现场装载，四条路径共用同一「校验 + 拷贝」实现，重载来源统一为 staging，不绕过镜像校验；staging 在整机生命周期内保持不变。`service` 的 Linux 镜像仍在 SMMU 审计、锁定与锁定后写探测完成后才载入其分区，program-then-lock 五步的次序与语义不变（平台预置 staging 不视为写入分区）。
@@ -429,6 +435,8 @@
 
 **证据 ID**：`EVID-IMAGE-RELOAD`（证据状态：M6 已实现 QEMU 形态——`crates/hv-core/src/boot.rs` 以 `validate_staged_image`/`load_staged_image`、`validate_vm_image`/`load_vm_image`、`validate_shim_image`/`load_shim_image` 统一校验与拷贝；冷启动在任何 VM 进入前预校验全部 VM 与 shim 并在失败时整机退出，`reset_vm` 先重校验目标（或 shim）再清状态/重载，`smmu_handle_probe_fault` 在 SMMU 锁定与锁定后写探测完成后才调用 `load_vm_image`，`handle_psci` CPU_ON 二次拉起同一校验 helper 重新校验 staging（不覆盖运行中的 VM 内存，避免破坏 guest 状态）；`qemu-4vm-image-reload-reject` 在 guest1 staging 处破坏 CRC 后经外部重启触发 `reset_vm`，必须 `rebuild-failed` 且不完成，恢复后正常重载并完成 guest1 启动；`qemu-4vm-vm-restart` 等回归保持；Phase 2 真板待验）。**失效后果**：若任一路径跳过校验或提前装载 Linux，可能放行非法镜像或让未锁定 SMMU 进入新生命周期，破坏 INV-6/INV-10；相关回归与负例应阻断。
 
+**当前状态（2026-12-31，Phase 1.5 收口）**：QEMU 形态已满足（`qemu-4vm-image-reload-reject` 与 `qemu-4vm-vm-restart` 等复跑；四条路径共用 helper）；真板证据保持「真板待验」。 证据与收口说明见 [06 报告](../../murus-distinct-images/run/06-report.md)。
+
 ## AOU-042 角色镜像标记是构建/观测契约，EL2 仅按 kind 校验（ADR-019，M7）
 
 **假设**：`service`、`guest1`、`guest2` 与 `primacy` 各自独立构建，角色专属的 `/etc/murus-role`、`/init` 标记、外置 `rootfs` 标签与 echo 日志用于构建自检、直接启动核验和 M8 的运行时可观测性断言，不是 EL2 认证输入。EL2 仍只校验 MURU 格式、CRC 与镜像 `kind`；staging 由受信平台写入（AOU-038），因此同 `kind` 的 Linux 角色镜像互换不被 EL2 拒绝，也不宣称是安全边界；不同 `kind`（如 bare-metal 镜像放入 Linux VM staging）仍由 EL2 拒绝。M7 阶段不切换 11 份 Linux 场景的 `image` 指向，既有场景继续消费过渡共享镜像；M8 起 11 份含 Linux VM 的 QEMU 场景配置已切换到各角色镜像（`qemu-4vm.toml` 保持 4 个 stub；`qemu-4vm-irq` 的 primacy 以 `guest1-linux.img` 运行 IRQ 自测，属单场景例外）。角色镜像的直接启动证据与 M8 场景切换前后的过渡状态须分别记录，不得混写。
@@ -436,3 +444,5 @@
 **为什么成立**：ADR-019 与交接把镜像来源认证留到 Phase 2；角色标记解决的是「这台 VM 启动的是哪份角色产物」和「服务后端与 guest 测试载荷不再混装」，而 EL2 的静态镜像合同只有格式/CRC/kind。若让 EL2 依赖角色内容，会把构建期测试标记误当成可信身份并扩大安全边界。现有 staging 写入者可信假设（AOU-038）才是同 kind 可替换的前提。
 
 **证据 ID**：`EVID-ROLE-IMAGES`（证据状态：M7 已实现 QEMU 形态——`guests/scripts/build-all.sh` 产出 `Image.service`/`Image.guest1`/`Image.guest2`、对应 initramfs/rootfs、`service-linux.img`/`guest1-linux.img`/`guest2-linux.img` 与 `primacy-stub.img`，并调用 `verify-artifacts.py --write-sums`；`verify-artifacts.py` 逐镜像校验 MURU 头/CRC/kind、嵌入式 initramfs 与 rootfs 归属、角色 `murus-role` 标记、服务后端与 guest 测试载荷互斥、预期 ext2 标签与 `primacy` < `0x1000`，22 项产物 SHA-256 登记且四份角色包装镜像互不相同；直接启动 `role-boot-{service,guest1,guest2}.log` 分别输出各自 `murus-role:` 与角色启动标记；`qemu-4vm-image-reject` 重跑确认不同 kind 等 EL2 负例仍整机拒绝；`qemu-4vm-image-reject`（全部 8 类镜像缺陷）与 `qemu-4vm-image-reload-reject` 复跑通过；M8 已把 11 份含 Linux VM 的场景配置切到各角色镜像，`qemu-4vm.toml` 保持 4 个 stub，`qemu-4vm-irq` 的 primacy 使用 `guest1-linux.img`；`qemu-4vm-full` 断言 4 个 VM 各自输出角色标记，其他含 Linux 场景以角色标记和配置一致性机判覆盖；`scenarios.json` staging 表与配置镜像一致且不再引用旧共享 `Image`/`guest-linux.img`/`initramfs.cpio.gz`/`rootfs.ext2`；缺角色镜像时 precheck 以缺失路径失败；`check-rename.py` 机判 service/guest1/guest2 角色镜像映射、irq 例外、旧共享路径禁止与 staging 元数据一致性；不含非 bypass PCIe blk 宿主的 guest 不追加 `root=/dev/vda`，改用自身嵌入 initramfs，避免切入 service 角色 rootfs；`qemu-4vm-single-uart` 连接改为 `wait=on` 以保留 EL2 启动横幅，测试断言未弱化。Phase 2 真板身份/签名待验）。**失效后果**：若把角色标记当作 EL2 认证，会声称同 kind 镜像互换是「被拒绝的负例」，掩盖受信 staging 可被替换的事实；若构建自检不校验载荷互斥或标记，可能把混合/错误角色镜像交付给 M8，导致运行时 `image/service` 错配且无法仅靠 EL2 `kind` 发现；修复方向是补构建契约与 M8 场景断言，而不是弱化 EL2 校验。
+
+**当前状态（2026-12-31，Phase 1.5 收口）**：QEMU 形态已满足（11 份含 Linux 场景切到角色镜像，M9 复跑相关场景）；真板身份/签名与独立替换流程保持「真板待验」。 证据与收口说明见 [06 报告](../../murus-distinct-images/run/06-report.md)。

@@ -25,6 +25,12 @@
 - 冻结的机制语义保持不变：静态分区与构建期配置驱动（INV-3）、stage-2 隔离（INV-2 追加 staging 不进任何 guest stage-2）、SMP/固定绑定、vGIC/vTimer、IPC、console、virtio 转发边界、SMMU program-then-lock 五步、TDM、`platform-trait-1.3.0` 的签名/语义（见 `platform-trait-freeze.md` 2026-12-30 说明）、AOU/ADR/证据链口径。
 - ADR-019 已于 2026-12-30 裁决确认。M6（镜像外置，hypervisor 侧）已于 2026-12-30 在 QEMU 形态实现：staging 源模型、启动期镜像/布局校验、四条装载路径、staging 不映射进任何 guest stage-2 的场景证据与 ELF 尺寸记录（证据见 `aou-assumptions.md` AOU-038–041、`requirements.md` 与 `murus-distinct-images/run/03-report.md`）。M7（按角色独立镜像）也已在 QEMU 形态实现：4 份角色包装镜像、角色内容/标签自检、service 载荷解耦、stub 串口心跳与 Linux printk 时间戳证据见 AOU-042、`murus-distinct-images/run/04-report.md`；M8 已在 QEMU 形态把 11 份含 Linux VM 的场景配置切到角色镜像（`qemu-4vm.toml` 保持全 stub，`qemu-4vm-irq` 的 primacy 使用 `guest1-linux.img`），证据见 AOU-042、`murus-distinct-images/run/05-report.md`；M9 尚未实施。实施结果与证据（含新增 `unsafe` 围禁清单、需求 ID/E1、场景与 AOU/EVID 回填）在各里程碑完成后登记，本说明不提前构成 Phase 2 真板结论。
 
+## 2026-12-31 追加说明（ADR-019 Phase 1.5 收口）
+
+- M9 已完成 Phase 1.5 收口：镜像源已从 ELF 内嵌固定为每 VM 静态 staging 物理内存 + 启动期 EL2 校验，四条装载/重载路径共用同一校验与拷贝 helper，staging 不映射进任何 guest stage-2；配置校验器新增 staging 布局/重叠/对齐/上限校验与稳定错误码。冻结机制语义（静态分区与配置驱动、stage-2 隔离、SMP/固定绑定、vGIC/vTimer、IPC、console、virtio 转发、SMMU program-then-lock、TDM、`platform-trait-1.3.0`）保持不变。
+- `Platform` trait 未变更（见 `platform-trait-freeze.md` 2026-12-31 确认），E1 保持 95 = 26 doctest + 69 书面降级、未覆盖 0（见 `requirements.md` 6.5 与 `traceability-report.md`），`unsafe`/`fp-audit`/边界检查通过。QEMU 形态证据见 AOU-038–042 与 [03 报告](../../murus-distinct-images/run/03-report.md)、[04 报告](../../murus-distinct-images/run/04-report.md)、[05 报告](../../murus-distinct-images/run/05-report.md)、[06 报告](../../murus-distinct-images/run/06-report.md)。
+- 真板引导器/保留内存/安全启动链与启动期校验实测仍属 Phase 2 证据门，未在本阶段勾选；本说明不构成真板结论。
+
 ## 批次 6 追加说明（2026-12-27，INV-7 中断语义）
 
 - vGIC 注入优先级从目标 vCPU 的 guest GIC 优先级寄存器读取（未实现位 `0xA0`），待注入队列按优先级出队并保留溢出计数；per-vCPU 虚拟中断状态为编译期静态池，不引入动态分配。

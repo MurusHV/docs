@@ -23,9 +23,38 @@
 - [ ] staging 不映射进任何 guest stage-2 的真板证据（与 QEMU 场景断言对照；ADR-019 决定 4、INV-2）。
 - [ ] 冷启动/PSCI CPU_ON/复位重建/外部重启四条重载路径共用同一「校验 + 拷贝」实现的真板证据（ADR-019 决定 5、INV-10）。
 - [ ] 独立镜像的构建与可替换性在真板链复核：4 个镜像分别构建、可独立替换，且构建期不再由 hypervisor ELF 内嵌；MURU 头、角色标记、SHA256 产物契约在真板流程中保持一致。
+- [ ] 真板启动期镜像校验/拷贝开销与启动时间预算实测：以本节 QEMU 形态测得的参考值为基线，在 RK3588S 上复测并登记测量方法与误差（真板待验）。
+- [ ] 真板 staging 常驻内存启用后在完整平台内存图中复核 2 GiB 与 `RAM_SIZE_MIB` 预算：确认不挤压 `primacy`/ASIL-D 分区及 BSP/ATF/U-Boot 保留区（真板待验）。
 - [ ] Phase 2 真实 Linux/Android 目标镜像按「各 VM 独立镜像」落地后复核（Phase 1 仍为占位镜像；本清单不提前勾选 M6–M9 收口项，收口后按里程碑结果更新）。
 
-> 2026-12-30 状态：M6 已在 QEMU 形态实现 staging 布局/校验、四条装载路径与 staging 不进入任何 guest stage-2 的场景证据（见 `murus-distinct-images/run/03-report.md`）；M7 已在 QEMU 形态实现 4 份角色独立镜像、角色内容契约/自检、service 载荷解耦、stub 串口心跳与 printk 时间戳（见 `murus-distinct-images/run/04-report.md`）。本节各真板前置项仍未勾选，待 Phase 2 真板链（RK3588S BSP/ATF/U-Boot 占用与加载契约）复核；M8 已在 QEMU 形态把 11 份含 Linux VM 的场景配置切到角色镜像（`qemu-4vm.toml` 保持 4 个 stub，`qemu-4vm-irq` 的 primacy 使用 `guest1-linux.img`），证据见 `murus-distinct-images/run/05-report.md`。
+> 2026-12-30 状态：M6 已在 QEMU 形态实现 staging 布局/校验、四条装载路径与 staging 不进入任何 guest stage-2 的场景证据（见 `murus-distinct-images/run/03-report.md`）；M7 已在 QEMU 形态实现 4 份角色独立镜像、角色内容契约/自检、service 载荷解耦、stub 串口心跳与 printk 时间戳（见 `murus-distinct-images/run/04-report.md`）。本节各真板前置项仍未勾选，待 Phase 2 真板链（RK3588S BSP/ATF/U-Boot 占用与加载契约）复核；M8 已在 QEMU 形态把 11 份含 Linux VM 的场景配置切到角色镜像（`qemu-4vm.toml` 保持 4 个 stub，`qemu-4vm-irq` 的 primacy 使用 `guest1-linux.img`），证据见 `murus-distinct-images/run/05-report.md`。2026-12-31 收口：M9 已把 QEMU 形态的 staging 布局/引导器契约、内存与启动影响、AOU/需求证据在本文档与 ADR-019 实现说明中固化（见 [06-report](../../murus-distinct-images/run/06-report.md)）；本节所有真板前置项仍未勾选，真板地址、引导器加载/可信链与实测数字均标「真板待验」。
+
+## 真板引导器/分区加载契约（ADR-019，QEMU 形态已固化）
+
+本节是 ADR-019 决定 2–7 在 Phase 1.5（QEMU 产品形态）收口后的实现契约，也是 Phase 2 真板引导器（ATF/U-Boot 等）对接 EL2 的输入。**QEMU 地址只用于说明契约形状与预算，不构成 RK3588S 真板地址结论；所有真板地址、加载介质、加载顺序与可信链保持「真板待验」。**
+
+### 保留 RAM 布局（QEMU virt 形态）
+
+- 物理 RAM：`RAM_BASE = 0x4000_0000`，`RAM_SIZE = 2048 MiB`（`RAM_SIZE_MIB = 2048` 为单一真值），区间 `[0x4000_0000, 0xC000_0000)`。
+- hypervisor 保留区：`[0x4000_0000, 0x4400_0000)`（64 MiB）；EL2 ELF 末地址必须在 `0x4400_0000` 之前（链接脚本断言 `__bss_end <= 0x4400_0000`）。
+- staging 基址：`STAGING_REGION_BASE = HYPERVISOR_ELF_END = 0x4400_0000`，默认槽距 `STAGING_SLOT_SIZE = 32 MiB`；默认每槽上限 `STAGING_MAX_LEN = 32 MiB`，绝对上限 `IMAGE_STAGING_MAX_LEN = 64 MiB + 4 KiB`（由 `IMAGE_MAX_PAYLOAD` 加一页头/对齐得出）。每个 staging 源在配置中显式给出 `{ base, max_len, kind }`。
+- 4-VM 角色槽位：`primacy` `0x4400_0000`、`service` `0x4600_0000`、`guest1` `0x4800_0000`、`guest2` `0x4A00_0000`；SMMU owner 的 shim 槽位 `0x4C00_0000`（仅 full/SMMU 配置存在）。staging 预留区最坏为 `[0x4400_0000, 0x4E00_0000)` 共 5 × 32 MiB = **160 MiB**，位于 EL2 栈区之前。
+- 对齐与边界：`base` 与 `max_len` 必须是 4096 的倍数，`max_len >= 4096` 且不超过上述绝对上限；源区间必须落在 RAM 内，且不得与 hypervisor ELF、EL2 栈区（`0x4EFC_0000–0x4F00_0000`，4 × 64 KiB）、locked stage-2 池（`0x4F10_0000` 起 64 KiB）、任何 VM 分区、UART、virtio、IPC 共享区、MMIO、PCIe 物理窗口、SMMU 表或另一个 staging 源重叠。布局由构建期配置生成并由校验器拒绝，运行期不解析 TOML。
+- 当前 `qemu-4vm-full` 实际声明：`primacy` 24 KiB + `service`/`guest1`/`guest2` 各 32 MiB + shim 32 MiB = **128 MiB + 24 KiB**；VM 分区总和（含 `primacy` 128 MiB、`service` 256 MiB、`guest1` 256 MiB、`guest2` 1024 MiB）仍为 1664 MiB，staging 与 hypervisor 保留区合计不超过 RAM，未改变 `RAM_SIZE_MIB` 与各 VM 分区边界。TDM/ASIL-D 的 CPU 预算不因 staging 改变；内存预算按上述常驻占用计入。真板需把 BSP/ATF/U-Boot 占用纳入同一张图复核（真板待验）。
+
+### 加载与校验顺序
+
+1. **冷启动（首个 VM 进入前）**：EL2 先对配置中的全部 VM 镜像执行一次只读校验（MURU magic/version/kind、header_size/对齐、payload_size 与 64 MiB 上限、staging 边界、期望 kind、CRC-32），再校验 shim 镜像；全部通过后才构建 VM 分区、stage-2 与 DTB，并按各 VM 角色/路径拷贝 payload。任一校验失败即整机拒绝启动，不进入任何 VM（`[Murus] config error code=0x... index=...`，QEMU 测试语义为 `exit(6)`）。
+2. **staging 一次性预置**：QEMU 形态由场景装载器在 VM 启动前以 `-device loader,file=<img>,addr=<pa>,force-raw=on` 写入；真板形态由可信引导器在进入 EL2 前写入一次，整机生命周期内 EL2 只读、不修改。引导器的加载顺序、介质、可信来源与安全启动链关系为真板待验。
+3. **四条装载路径共用「校验 + 拷贝」**：冷启动、PSCI `CPU_ON` 二次拉起、复位重建（`reset_vm`，含 ADR-018 外部重启）与 SMMU 锁定后现场装载，全部经 `validate_staged_image`/`load_staged_image`、`validate_vm_image`/`load_vm_image`、`validate_shim_image`/`load_shim_image` 统一 helper；`CPU_ON` 只重校验、不覆盖运行中的 VM 内存；`reset_vm` 在校验失败时不完成重建（`rebuild-failed`）；SMMU 锁定后装载只在审计、锁定与锁定后写探测完成后发生，program-then-lock 五步次序不变。
+4. **失败出口**：冷启动/镜像校验失败整机拒绝；SMMU 锁定后装载失败以 `[Murus] LOCK FAILED: invalid service Linux image` 一类稳定错误退出（QEMU 语义 `exit(2)`）；`reset_vm` 失败不产生部分初始化；`CPU_ON` 失败返回 PSCI 错误。任何路径不得部分启动或绕过校验；真板上平台对这些稳定错误的处置与复位/安全态接口待验。
+5. **staging 私有**：staging 不映射进任何 guest 的 stage-2（只读或可写均不允许）；配置校验器拒绝布局重叠，`qemu-4vm-staging-hidden` 解码全部 stage-2 表池断言 staging 映射数为 0。真板上的对应证据待验。
+6. **镜像身份边界**：EL2 只校验格式/CRC/kind 与 staging 边界，不校验角色内容、期望 SHA-256 或签名；同 kind 的 Linux 角色镜像互换不是安全边界（staging 写入者可信假设见 AOU-038、AOU-042）。强身份/签名/安全启动留 Phase 2（真板待验）。
+
+### 内存与启动影响参考值（QEMU TCG，非真板结论）
+
+- ELF 尺寸（M6 前后）：`12,781,480` 字节 → `290,328` 字节（约 97.73% 缩减；M9 收口重建值为记录见 [06-report](../../murus-distinct-images/run/06-report.md)）。
+- 冷启动 staging 校验耗时：在开发机（x86_64 Intel Core i5-5257U、QEMU 11.1.3 TCG、`qemu-4vm-full`）用 `CNTPCT_EL0` 包住「全部 VM 镜像 + shim 校验」循环实测，`staging validation ticks` 为 78,883,438–82,929,125（62.5 MHz 下约 1.26–1.33 s，4 次运行）；同机 `qemu-4vm`（4 个 stub，无 Linux/shim）为 55,750 ticks（约 0.0009 s）。该值包含 QEMU TCG 模拟与被测镜像尺寸影响，**不是真板启动时间结论**；真板必须用板载定时器复测（真板待验）。
 
 ## Phase 1 遗留/已知偏差
 

@@ -101,3 +101,8 @@ python3 tools/check-platform-boundary.py
 - 若 M6–M9 实施中确需新增平台接口（例如让平台参与 staging 布局声明），按本文件 EVOLUTION 规则追加带默认实现的方法，并在 ADR/CHANGELOG 记录、提升版本号；不得以镜像外置为由修改既有方法语义。
 - 本说明是 ADR-019 裁决时的预期口径，不构成实现证据；实施后的状态以 M6–M9 证据与本文件版本记录为准。
 - M6 实施结果（2026-12-30）：未新增或修改 `Platform` trait 方法，冻结版本保持 `platform-trait-1.3.0`；staging 布局、镜像校验与 QEMU `-device loader` 预置均在 `hv-core`/`config-tool`/`platform-qemu-virt` 的内部实现与配置生成层完成（证据见 `aou-assumptions.md` AOU-038–041 与 `murus-distinct-images/run/03-report.md`）。
+
+## 2026-12-31 M9 收口确认（ADR-019）
+
+- M6–M9 全程未新增或修改 `Platform` trait 方法、枚举变体或语义，冻结版本保持 `platform-trait-1.3.0`；staging 布局/校验与 QEMU 预置均在 `hv-core`/`config-tool`/`platform-qemu-virt` 内部实现与配置生成层完成。
+- `python3 tools/check-platform-boundary.py` 在 M9 收口时通过（`make -C murus check` 全绿，见 [06 报告](../../murus-distinct-images/run/06-report.md)）；真板的平台/引导器差异留给 Phase 2，不构成本 trait 的本阶段变更。
