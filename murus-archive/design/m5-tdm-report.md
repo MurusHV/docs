@@ -7,9 +7,9 @@
 
 ## 配置与测定方法
 
-- 配置：`crates/platform-qemu-virt/config/m5.toml`。仪表 1 vCPU@pCPU0、ADAS 1 vCPU@pCPU1、服务 VM 1 vCPU@pCPU2、Android Linux 替代 2 vCPU@pCPU3，共 5 vCPU / 4 pCPU。
+- 配置：`crates/platform-qemu-virt/config/m5.toml`。仪表 1 vCPU@pCPU0、ADAS 1 vCPU@pCPU1、服务 VM 1 vCPU@pCPU2、Android Linux 替代 2 vCPU@pCPU3，共 5 vCPU / 4 pCPU。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 - pCPU3 TDM：`period_us = 2000`，槽位依次为 Android vCPU0 1000us、vCPU1 1000us，预算之和等于 period，无安全 vCPU 参与。
-- 测量：以 `m5-measure.toml`（`tdm_measure = true`）运行，EL2 在每次 TDM 切换时读取 `CNTPCT_EL0`，记录当前槽位预算与自上次定时器重装以来的实际 ticks；使用 `tools/test-m5.py tdm` 解析。QEMU 11.1.3，Darwin x86_64（Apple TCG 主机），`-smp 4 -m 2048`。
+- 测量：以 `m5-measure.toml`（`tdm_measure = true`）运行，EL2 在每次 TDM 切换时读取 `CNTPCT_EL0`，记录当前槽位预算与自上次定时器重装以来的实际 ticks；使用 `tools/test-m5.py tdm` 解析。QEMU 11.1.3，Darwin x86_64（Apple TCG 主机），`-smp 4 -m 2048`。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 - 样本：本次记录共 2460 个 TDM 切换样本（vCPU0 1363、vCPU1 1097）。
 
 ## 预算符合性（budget = 1000us）
@@ -34,15 +34,15 @@
 
 ## 退出与注入延迟指示
 
-- **确定性退出延迟**：`m5.toml` + `test-run` 构建，从串口出现 `[Murus] TEST PASS` 到 QEMU 进程退出实测约 **15 ms**（TTY 轮询粒度 2 ms，单次样本）。
+- **确定性退出延迟**：`m5.toml` + `test-run` 构建，从串口出现 `[Murus] TEST PASS` 到 QEMU 进程退出实测约 **15 ms**（TTY 轮询粒度 2 ms，单次样本）。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 - **中断/定时器注入指示**：TDM 样本中「自定时器重装至下一次 EL2 进入」的实测值见上表；vCPU0 p50=6652us、vCPU1 p50=6996us（预算 1000us）。该数字是包含 guest 正常执行的上界，不是纯注入开销；纯注入开销未单独插桩，Phase 2 移出 TCG 后复测。
-- **服务 VM 停机故障注入**：由 M3 `make test-m3-sa004` 验证（`virtio write dropped` 与 `guest alive` 日志）；本报告不重复测量其时延。
+- **服务 VM 停机故障注入**：由 M3 `make test-m3-sa004` 验证（`virtio write dropped` 与 `guest alive` 日志）；本报告不重复测量其时延。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 ## 复现
 
 ```console
-make test-m5          # boot + tdm + test-run
-python3 tools/test-m5.py tdm
+make test-m5          # boot + tdm + test-run  # （历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
+python3 tools/test-m5.py tdm  # （历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 ```
 
 输出位于临时目录的 QEMU 串口日志；`tdm-measure` 行格式为：

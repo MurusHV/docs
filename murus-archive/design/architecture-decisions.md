@@ -283,12 +283,12 @@
 
 - **背景**：M5 要求固定 4-VM 基线（5 vCPU / 4 pCPU）验证静态 TDM 预算执行、测量边缘超配，并冻结 platform trait；M4 的 SMMU 原型与 4-VM 配置同时落地。
 - **决定**：
-  1. 固定参考配置 `crates/platform-qemu-virt/config/m5.toml`：仪表/ADAS/服务 VM 独占 pCPU0–2，Android Linux 替代 VM 的 2 vCPU 在 pCPU3 上按 `period_us=2000`、每槽 `budget_us=1000` 静态分时；安全 vCPU 永不入表。
+  1. 固定参考配置 `crates/platform-qemu-virt/config/m5.toml`：仪表/ADAS/服务 VM 独占 pCPU0–2，Android Linux 替代 VM 的 2 vCPU 在 pCPU3 上按 `period_us=2000`、每槽 `budget_us=1000` 静态分时；安全 vCPU 永不入表。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
   2. TDM 调度器按槽位选择 vCPU，并在每次切换末尾以槽位预算重装 CNTHP；测量用 `tdm_measure` 记录 `CNTPCT_EL0`，报告脚本产出预算偏差/抖动分布；QEMU TCG 数字仅作指示，不作为真板实时性结论（AOU-027/028）。
   3. platform trait 以 `platform-trait-1.0.0` 冻结：`Platform` 方法集 + `El2Irq` 枚举；允许带默认方法/枚举变体的最小演化；`tools/check-platform-boundary.py` 在 CI 静态断言 platform 只引用 `Platform`/`El2Irq`/`config`/`boot`。
   4. 需求追踪工具 `tools/traceability.py` 作为 M5 交付，生成 `murus-archive/design/traceability-report.md`；当前覆盖 90 个 `# Examples` 公共项（25 doctest + 65 书面豁免），未覆盖即 CI 失败。
 - **后果**：M5 验收以 QEMU 机制与报告证据为准；真实 guest/真板时延与性能留 Phase 2 复核。EL2 对 owner virtio 页只做原始写转发与服务 mailbox 通知（owner 读为只读直接映射）；feature/queue 语义由服务 VM 维护（ADR-004 的 M3 实现偏差已消除）。M5 的 vCPU 分时复用由 EL1 FP helper 保存/恢复 guest FP 上下文（AOU-029）。
-- **证据**：`murus-archive/design/m5-tdm-report.md`、`murus-archive/design/platform-trait-freeze.md`、`murus-archive/design/architecture-freeze.md`、`murus-archive/design/phase2-preflight.md`、`tools/test-m5.py`、`.github/workflows/ci.yml`。
+- **证据**：`murus-archive/design/m5-tdm-report.md`、`murus-archive/design/platform-trait-freeze.md`、`murus-archive/design/architecture-freeze.md`、`murus-archive/design/phase2-preflight.md`、`tools/test-m5.py`、`.github/workflows/ci.yml`。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 ## ADR-013：通用 IPC——静态共享通道 + HVC #4 doorbell（2026-12）
 
@@ -320,14 +320,14 @@
 - **决定**：
   1. 交互 console 作为 **platform 可选能力**：platform trait 追加 `console_read`、`console_write`、`set_log_paused`、`set_console_focus`（全部默认实现，`platform-trait-1.1.0`），由平台实现字节 I/O，EL2 只保存焦点/暂停状态并路由。
   2. QEMU 保持两条物理串口：UART0 输出 hypervisor 日志；UART1 作为所有 VM 虚拟 UART 的共享后端并暴露为 TCP chardev。EL2 在 UART1 上游做 mux 状态机：`console_escape`（默认 `Ctrl-A`）后 `0` 回日志、`N` 聚焦 VM N-1、`p` 暂停/恢复日志、`?` 帮助；焦点不影响调度/绑定。
-  3. 默认配置仍为纯 stub 场景；`m3-console.toml` 显式启用 `console_shell=true` 与 console 配置，`make console` 使用它。CI/回归默认使用 raw stdio，避免 mux 转义污染断言；`make test-console` 覆盖聚焦、暂停、双 VM shell。
+  3. 默认配置仍为纯 stub 场景；`m3-console.toml` 显式启用 `console_shell=true` 与 console 配置，`make console` 使用它。CI/回归默认使用 raw stdio，避免 mux 转义污染断言；`make test-console` 覆盖聚焦、暂停、双 VM shell。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
   4. service VM 的登录/提示符由 guest 侧初始化脚本决定；console 不改变 PSCI/shutdown、安全路径或 FP 策略。Phase 1 的配置矩阵把该场景独立列出，不视为 M1–M3 验收的默认输出。
 - **后果**：用户可以在 Phase 1 的 Linux guest 中交互调试；额外复杂度仅限 platform 字节接口与 EL2 mux 状态，无动态配置/解析负载。代价是 console 只在带 `console_shell` 的 Linux 配置中有 shell，stub 默认配置仍无 shell；独立 TCP per VM 留作后续扩展而非验收要求。
 - **备选**：每 VM 一个 TCP server（QEMU 仅两条物理串口，会增加平台配置复杂度）；只用 QEMU monitor 发字符（没有 EL2 mux，无法满足串口焦点语义）；把 console 塞进服务 VM 用户态（安全 VM 日志路径依赖服务 VM 存活，违反 Phase 1 约束）。
-- **证据**：`crates/platform-qemu-virt/src/uart.rs`、`crates/hv-core/src/platform.rs`、`crates/hv-core/src/boot.rs`、`crates/platform-qemu-virt/config/m3-console.toml`、`tools/test-console.py`、`make console`/`make test-console`、`murus-archive/design/platform-trait-freeze.md` 1.1.0。
+- **证据**：`crates/platform-qemu-virt/src/uart.rs`、`crates/hv-core/src/platform.rs`、`crates/hv-core/src/boot.rs`、`crates/platform-qemu-virt/config/m3-console.toml`、`tools/test-console.py`、`make console`/`make test-console`、`murus-archive/design/platform-trait-freeze.md` 1.1.0。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 - **2026-12-26 追加更正（批次 4，当前口径）**：下文更正替代本文旧配置/目标/连接/退出说明；历史正文保留不改。
   1. 双 UART 语义：UART0 是完整日志通道（EL2 日志 + 所有 VM 带 `[vmname]` 标签的输出，含焦点 VM 镜像行）；UART1 只输出焦点 VM 原始字节流与 `[murus-console]` 控制消息，非焦点 VM 不向 UART1 输出；`log-only` 时 UART1 只有控制消息、所有 guest 行带标签进 UART0。前缀 + `p` 只暂停/恢复 UART0 日志中的 guest 行，不影响 EL2 日志与焦点 VM 的 UART1 交互流；前缀 + `?` 显示各 VM `rx-dropped` 与 `tx-dropped`；双按前缀向焦点 guest 发送字面前缀字节；前缀 + `0`/`1..n` 对应 log-only 与配置中的通用 VM 名。
-  2. 4-VM 通用基线：console 场景为 `qemu-4vm-console`（`primacy` stub + `service`/`guest1`/`guest2` Linux），所有入口/配置/场景命名以 `scenarios.json` 为单一真值；不再保留 `m3-console.toml`、`make console`、`make test-console`。焦点列表、帮助与状态输出均从配置读取通用 VM 名。
+  2. 4-VM 通用基线：console 场景为 `qemu-4vm-console`（`primacy` stub + `service`/`guest1`/`guest2` Linux），所有入口/配置/场景命名以 `scenarios.json` 为单一真值；不再保留 `m3-console.toml`、`make console`、`make test-console`。焦点列表、帮助与状态输出均从配置读取通用 VM 名。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
   3. escape 前缀可配置：默认 `0x01`（Ctrl-A），通过 `[hypervisor] console_escape` 或构建期 `CONSOLE_ESCAPE` 覆盖（`make run`/`make test` 入口支持，接受 `0x1d`、`Ctrl-]`、`^]` 等）；允许非打印控制字节，拒绝 `0x00`、可打印字节以及 CR/LF/TAB/退格/ESC/Ctrl-C/Ctrl-D/Ctrl-Q/Ctrl-S/Ctrl-Z；非法值在配置生成阶段报错并列出允许范围与示例。`console_help`、`unknown command`、`no such VM`、焦点与状态提示始终显示当前生效前缀名称；`Plan:`/启动日志打印实际前缀字节与按键名。
   4. QEMU 兼容与退出：`make run SCENARIO=qemu-4vm-console` 使用可移植的 `-monitor stdio`；当前终端是 QEMU monitor，输入 `quit` 回车退出 QEMU，不再使用 `Ctrl-A x`/`Ctrl-C` 退出说法。QEMU mux escape 经 `-echr` 设为与 EL2 前缀不同的字节（默认 `0x1d`，EL2 前缀为 `0x1d` 时改用 `0x02`），EL2 前缀只从 `nc`/TCP console 通道消费，不会被 QEMU monitor 吞掉。CI 固定 QEMU 10.2.1、开发机 11.1.3；本机仅可用 11.1.3 的实测记录见批次 4 报告。
   5. 连接方式：统一 `nc 127.0.0.1 4444`（`CONSOLE_PORT`/`--console-port` 覆盖端口），不再要求额外串口转发工具；终端行规程/回显问题可用 `stty raw -echo` 后 `nc`、结束再 `stty sane`，不回退安装串口工具。

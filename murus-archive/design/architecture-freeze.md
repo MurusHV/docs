@@ -39,7 +39,7 @@
 
 ## 已知偏差（已在 AOU/ADR 记录）
 
-- **FP/SIMD**：guest 直通；M4 静态 1:1 绑定直接放行（AOU-019），M5 TDM vCPU 分时由 EL1 helper 保存/恢复 `q0–q31`/`FPCR`/`FPSR`（AOU-029）。`fp-audit` 仍要求 EL2 自身 0 条 FP/SIMD 指令。
+- **FP/SIMD**：guest 直通；M4 静态 1:1 绑定直接放行（AOU-019），M5 TDM vCPU 分时由 EL1 helper 保存/恢复 `q0–q31`/`FPCR`/`FPSR`（AOU-029）。判据只看同一 pCPU 是否存在 vCPU 复用，SMMU 不阻断 helper。`fp-audit` 仍要求 EL2 自身 0 条 FP/SIMD 指令。
 - **virtio 寄存器语义**：owner 读写全部触发 EL2，EL2 只转发原始寄存器写并通过服务 mailbox 通知服务 VM；feature/queue/每队列视图语义由服务 VM 维护（ADR-004 的 M3 实现偏差已消除）。
 - **QEMU TCG 时间**：TDM/中断延迟数字只作指示性测量，见 M5 报告；不作为真板实时性结论。
 - **gdb 测试**：本机 gdb 环境如受影响，按 [`doc/user/troubleshooting.md`](https://github.com/MurusHV/murus/blob/develop/doc/user/troubleshooting.md) 检查；标准入口为 `make test SCENARIO=qemu-4vm-stage2-fault` 与 `make test SCENARIO=qemu-4vm-nested-el2-fault`，CI 使用 Linux runner 并保留门禁。

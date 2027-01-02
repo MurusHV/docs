@@ -69,7 +69,7 @@
 
 ## 里程碑配置与继承
 
-- [x] Phase 1 的 `m3`/`m4`/`m5` 配置是独立验收夹具：`m5.toml`（4 VM、5 vCPU、TDM）不继承 `m4.toml` 的 SMMU/PCIe host 设备，避免提前固化 Phase 2 真板组合；M4 与 M5 分别由 `qemu-4vm-smmu-pcie`/`qemu-4vm-tdm` 覆盖。
+- [x] Phase 1 的 `m3`/`m4`/`m5` 配置是独立验收夹具：`m5.toml`（4 VM、5 vCPU、TDM）不继承 `m4.toml` 的 SMMU/PCIe host 设备，避免提前固化 Phase 2 真板组合；M4 与 M5 分别由 `qemu-4vm-smmu-pcie`/`qemu-4vm-tdm` 覆盖。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 - [x] QEMU 产品形态**累积参考配置** `qemu-4vm-full`（4-VM + TDM + IPC + virtio + SMMU/PCIe + console）已在批次 5 作为参考场景实跑并通过；见 [`doc/user/scenarios.md`](https://github.com/MurusHV/murus/blob/develop/doc/user/scenarios.md)。
 - [ ] **真板平台累积参考配置**：在 Phase 2 真板上同时启用 SMMU/PCIe 宿主设备 + 4-VM/TDM + console；在此之前不要把 M5 配置误当作完整量产组合。
 

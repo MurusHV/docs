@@ -178,9 +178,9 @@
 
 ## AOU-016 vGICv3 LR 注入、维护中断与溢出队列（M2）
 
-**假设**：QEMU `cortex-a72` 的 `ICH_VTR_EL2.Num_LRs = 4`；EL2 用 `ICH_HCR_EL2.En` 使能 vGIC，`ICH_VMCR_EL2` 使能 Group 1；注入的 Group 1 LR 同时置 EOI 位（bit 41），以便 guest EOI 时产生维护中断（PPI 25）。vGIC 维护中断是 level 语义：只要已完成 LR 的 EOI 位未清，中断保持；EL2 在维护中断处理中读 `ICH_MISR_EL2/ICH_EISR_EL2` 并把 State=Invalid 且 EOI=1 的 LR 清零。LR 满时每个 VM 有 8 项软件待注入队列（FIFO、去重、满时丢弃），在下次注入机会排空。
+**假设**：QEMU `cortex-a72` 的 `ICH_VTR_EL2.Num_LRs = 4`；EL2 用 `ICH_HCR_EL2.En` 使能 vGIC（不置 `VGrp1DIE`），`ICH_VMCR_EL2` 使能 Group 1；注入的 Group 1 LR 同时置 EOI 位（bit 41），以便 guest EOI 时产生维护中断（PPI 25）；维护由 `ICH_EISR_EL2`/`ICH_ELRSR_EL2` 中的已完成 LR 和该 LR 的 EOI 位跟踪，guest 清 `ICC_IGRPEN1_EL1`（VENG1）不产生维护风暴。vGIC 维护中断是 level 语义：只要已完成 LR 的 EOI 位未清，中断保持；EL2 在维护中断处理中读 `ICH_MISR_EL2/ICH_EISR_EL2` 并把 State=Invalid 且 EOI=1 的 LR 清零。LR 满时每个 VM 有 8 项软件待注入队列（FIFO、去重、满时丢弃），在下次注入机会排空。
 
-**为什么成立**：QEMU vGIC 实现中，不设 LR EOI 位则 guest EOI 不会触发维护中断（M2 调试实测，缺 EOI 位导致维护风暴/无维护交付）；异步清理已完成 LR 是避免 level 维护中断风暴的必要步骤。**2026-12-27 批次 6 追加更正**：上述“只注入虚拟定时器 INTID 27；SPI/SGI 注入、优先级/抢占尚未接入”为 M2 时点状态；批次 6 已实现按 guest GIC 优先级排序的 per-vCPU 静态待注入队列（容量仍为 8、溢出显式计数）、统一优先级来源（未实现位默认 `0xA0`）、按 `[[irq]]` 路由的通用 SPI 注入及 `HVC #6` 同 VM 跨 vCPU SGI 注入，优先级/抢占/EOI 语义以 `qemu-4vm-irq` 实跑为准（见 `../murus-refactor/run/06-report.md`）。
+**为什么成立**：QEMU vGIC 实现中，不设 LR EOI 位则 guest EOI 不会触发维护中断（M2 调试实测，缺 EOI 位导致维护风暴/无维护交付）；异步清理已完成 LR 是避免 level 维护中断风暴的必要步骤。**2027-01-02 第十一轮**：`ICH_HCR_EL2` 只保留 `En`，去掉 `VGrp1DIE`（bit 7）；guest 清空 `ICC_IGRPEN1_EL1.VENG1` 后不再持续触发 Group 1 deactivation 维护 PPI，`make test SCENARIO=qemu-4vm-irq` 的 guest Group 1 禁用/恢复回归与 TDM 场景无维护风暴。**2026-12-27 批次 6 追加更正**：上述“只注入虚拟定时器 INTID 27；SPI/SGI 注入、优先级/抢占尚未接入”为 M2 时点状态；批次 6 已实现按 guest GIC 优先级排序的 per-vCPU 静态待注入队列（容量仍为 8、溢出显式计数）、统一优先级来源（未实现位默认 `0xA0`）、按 `[[irq]]` 路由的通用 SPI 注入及 `HVC #6` 同 VM 跨 vCPU SGI 注入，优先级/抢占/EOI 语义以 `qemu-4vm-irq` 实跑为准（见 `../murus-refactor/run/06-report.md`）。
 
 **证据 ID**：`EVID-VGIC-MAINT`（M2：`make test-run` 日志出现 `[vgic maint]`，三个 VM 均收到 vtimer，无维护风暴）
 
@@ -212,7 +212,7 @@
 
 **为什么选择**：Linux 内核与用户态（busybox/net tools/vsock 测试）需要 FP/SIMD；M3 的静态 1:1 绑定下物理核的 FP 状态天然属于唯一 VM。与 M1 的 deny-and-hide 相比，本策略放宽了 guest 能力，但仍保持 EL2 不碰 FP 的硬门禁。**这不是完整虚拟化 FP 上下文的验收**；M4 多 VM 静态配置仍沿用直接 FP，M5 TDM 切换 vCPU 时由 AOU-029 的 EL1 helper 保存/恢复上下文。
 
-**证据 ID**：`EVID-M3-FP-DIRECT`（M3：`tools/fp-audit.sh` 0 命中；Linux guest 正常运行；`make test-m3` PASS）
+**证据 ID**：`EVID-M3-FP-DIRECT`（M3：`tools/fp-audit.sh` 0 命中；Linux guest 正常运行；`make test-m3` PASS）（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 ---
 
@@ -222,7 +222,7 @@
 
 **为什么选择**：满足 SA-004-1/3 的权限与 cache/ordering 要求，同时让 Linux virtio 驱动在无 host PCIe/SMMU 的 M3 能用标准 virtio-mmio 启动。
 
-**证据 ID**：`EVID-M3-VIRTIO-ATTR`（`virtio_stage2_attributes`）与 `EVID-SA004-1`（M3 `tools/test-m3.py sa004` 的 50 次 ping 压测 PASS）。
+**证据 ID**：`EVID-M3-VIRTIO-ATTR`（`virtio_stage2_attributes`）与 `EVID-SA004-1`（M3 `tools/test-m3.py sa004` 的 50 次 ping 压测 PASS）。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 ---
 
@@ -232,7 +232,7 @@
 
 **为什么选择**：满足 prompt 的「DTB 在 host 构建期生成」与 Linux 对 GICv3 的初始化要求，同时保持运行时无 TOML/DTB 解析依赖。
 
-**证据 ID**：`EVID-M3-BOOT`（M3：Linux 日志显示 GICv3 988 SPIs / 16 PPIs、`ttyAMA0`、rootfs 挂载；`tools/test-m3.py normal` PASS）。
+**证据 ID**：`EVID-M3-BOOT`（M3：Linux 日志显示 GICv3 988 SPIs / 16 PPIs、`ttyAMA0`、rootfs 挂载；`tools/test-m3.py normal` PASS）。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 ---
 
@@ -240,7 +240,7 @@
 
 **假设**：服务 VM 处于 halted 状态时，owner 对 virtio 寄存器的写（status=0 复位除外）由 EL2 直接丢弃并累加 `VIRTIO_DROPPED`；首次丢弃打印一次 `[Murus] virtio write dropped: service backend halted`；guest 应依靠驱动超时/设备复位恢复。服务 VM 停机后其共享页映射仍保留，允许 guest 完成 status=0 复位。该简化语义覆盖 SA-004-2 的「服务未就绪/崩溃时确定失败」，不实现跨 VM 重试状态机；服务 VM 的后端进程崩溃（而非整 VM halt）目前由 guest 侧超时观察，尚无独立的崩溃检测回调。
 
-**为什么选择**：M3 目标是最小可验证的失败路径，避免把可恢复的重试状态机引入 TCB；`tools/test-m3.py sa004` 已覆盖服务 VM 经 guest1 显式 `vsock-test --halt` 握手停机后的 drop 日志与 guest 存活。
+**为什么选择**：M3 目标是最小可验证的失败路径，避免把可恢复的重试状态机引入 TCB；`tools/test-m3.py sa004` 已覆盖服务 VM 经 guest1 显式 `vsock-test --halt` 握手停机后的 drop 日志与 guest 存活。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 **证据 ID**：`EVID-SA004-2`（M3：guest 输出 `service halt observed`、`guest still alive`，EL2 输出 drop 日志）。
 
@@ -254,7 +254,7 @@
 
 **为什么选择**：构建期把 S2TTB 固定到专用 64 KiB 段（`SMMU_STE_STAGE2_S2TTB = 0x4F10_0000`，链接脚本 `.stage2_locked`）才能与构建期流表一致；服务 VM 的 locked stage-2 同时服务 CPU 与 SMMU 的 host PCIe DMA。M4 端到端测试覆盖 stage-2 转换下的 host blk/net/serial 数据面；QEMU 无 EL3/别名/power 通道，故这些项显式记 N/A 而非静默忽略。
 
-**证据 ID**：`EVID-M4-SMMU-WINDOW`、`EVID-M4-SA003-1`、`EVID-M4-SA003-3`、`EVID-M4-S2-STE`（`tools/test-m4.py normal|sa003`；SID 0x8/0x10/0x18 STEs 为 S2；`[smmu] enumerate channels: ... alias=N/A ... secure_el3=N/A ... power_clock_reset=N/A`）。
+**证据 ID**：`EVID-M4-SMMU-WINDOW`、`EVID-M4-SA003-1`、`EVID-M4-SA003-3`、`EVID-M4-S2-STE`（`tools/test-m4.py normal|sa003`；SID 0x8/0x10/0x18 STEs 为 S2；`[smmu] enumerate channels: ... alias=N/A ... secure_el3=N/A ... power_clock_reset=N/A`）。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 ---
 
@@ -264,7 +264,7 @@
 
 **为什么选择**：32-bit stage-2 输出地址在映射 4 GiB 以上 ECAM 时触发 translation fault（实测），QEMU PCIe host 的 64-bit MMIO 需经 IPA 别名才能被 guest 的 32-bit CPU 地址空间访问；guest DT 不暴露 SMMU 以免 Linux SMMU 驱动探测/写入。
 
-**证据 ID**：`EVID-M4-PCIE`（`tools/test-m4.py normal`：`pci-host-generic` 枚举 00:01.0/02.0/03.0、virtio-pci 绑定、host virtio-blk 出 `[vda]`）。
+**证据 ID**：`EVID-M4-PCIE`（`tools/test-m4.py normal`：`pci-host-generic` 枚举 00:01.0/02.0/03.0、virtio-pci 绑定、host virtio-blk 出 `[vda]`）。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 **4-VM 重排复核（批次 2，2026-12-26）**：PCIe 平台坐标（ECAM/MMIO/IO/64-bit MMIO 与设备 RID 0x8/0x10/0x18）不变；`host_vm` 按 VM 名解析为 `service`（index 1/pCPU1），legacy INTx 路由为 SPI 35..38，service DTB 地址 `0x67ffe000`、`descriptor_base=0x65000000`、`uart_base=0x0a001000`/IRQ 33；service DT 仍不含 SMMU 节点/iommu-map。新证据命令为 `make test SCENARIO=qemu-4vm-smmu-pcie`（原 `tools/test-m4.py normal` 为历史记录）。
 
@@ -284,11 +284,11 @@
 
 ## AOU-026 服务 VM 宿主 PCIe 数据面边界（M4）
 
-**假设**：QEMU 11.1.3 无 `vhost-vsock-pci`，M4 用 `virtio-blk-pci`（host ext2 disk）、`virtio-net-pci`（socket netdev）与 `virtio-serial-pci`+Unix chardev 作为 host-facing PCIe 设备示例；guest 前端仍是 virtio-mmio 经服务 VM 转发。host PCIe 设备由 service Linux 枚举并绑定 virtio-pci；服务 VM 用户态 `murus-service` 使用 host ext2 块设备、socket netdev、Unix chardev（作为 vsock 宿主桥等价物）实现后端。`make test-m4` 验证 ADAS rootfs 挂载及 net/vsock 端到端；QEMU 11.1.3 无 `vhost-vsock-pci` 的限制保留。host PCIe DMA 使用 AOU-023 的 stage-2 STE 与固定 locked stage-2 root。
+**假设**：QEMU 11.1.3 无 `vhost-vsock-pci`，M4 用 `virtio-blk-pci`（host ext2 disk）、`virtio-net-pci`（socket netdev）与 `virtio-serial-pci`+Unix chardev 作为 host-facing PCIe 设备示例；guest 前端仍是 virtio-mmio 经服务 VM 转发。host PCIe 设备由 service Linux 枚举并绑定 virtio-pci；服务 VM 用户态 `murus-service` 使用 host ext2 块设备、socket netdev、Unix chardev（作为 vsock 宿主桥等价物）实现后端。`make test-m4` 验证 ADAS rootfs 挂载及 net/vsock 端到端；QEMU 11.1.3 无 `vhost-vsock-pci` 的限制保留。host PCIe DMA 使用 AOU-023 的 stage-2 STE 与固定 locked stage-2 root。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 **为什么选择**：M4 的可验证范围聚焦 SMMU 五步与平台 PCIe 暴露，通过服务 VM 用户态后端完成 host 设备数据面，同时保留 QEMU 模型子集的明确限制；QEMU 11.1.3 的 `vhost-vsock-pci` 缺失使 vsock 宿主通道改用串行字符设备等价路径，并在文档中标注。
 
-**证据 ID**：`EVID-M4-HOST-DATA`（`make test-m4`：`[adas] net test: PASS`、`[adas] vsock test: PASS`、rootfs 挂载）、`EVID-M4-PCIE`（service Linux 枚举与 virtio-pci 绑定）、`EVID-M3-BOOT`（guest 内部后端回归仍通过）。
+**证据 ID**：`EVID-M4-HOST-DATA`（`make test-m4`：`[adas] net test: PASS`、`[adas] vsock test: PASS`、rootfs 挂载）、`EVID-M4-PCIE`（service Linux 枚举与 virtio-pci 绑定）、`EVID-M3-BOOT`（guest 内部后端回归仍通过）。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 **4-VM 重排复核（批次 2，2026-12-26）**：旧 `[adas]` 标签历史称呼现为 `[guest1]`；host-facing PCIe 设备与 `murus-service` 后端边界不变，证据命令改为 `make test SCENARIO=qemu-4vm-smmu-pcie`（断言 `[guest1] net test: PASS`、`[guest1] vsock test: PASS`）与 `make test SCENARIO=qemu-4vm-smmu-audit-reject`（断言审计拒绝、不进入 service Linux）。QEMU 11.1.3 无 `vhost-vsock-pci` 的限制保留。
 
@@ -303,24 +303,24 @@
 
 **假设**：QEMU `-smp 4` 下按固定参考表运行 4 VM：仪表 1 vCPU@pCPU0、ADAS 1 vCPU@pCPU1、服务 VM 1 vCPU@pCPU2 独占，Android Linux 替代 2 vCPU@pCPU3 分时；5 vCPU on 4 pCPU，安全 vCPU 永不进入 TDM。pCPU3 的静态预算为 `{vm=3,vcpu=0,1000us}`、`{vm=3,vcpu=1,1000us}`，period=2000us。
 
-**为什么成立**：M1 验证器保证 TDM 槽位合法、安全 vCPU 不在表中；M5 调度器按槽位选择 vCPU 并验证 vCPU1 经 PSCI CPU_ON 上线。**证据**：`m5.toml`、`config::validate`、`Scheduler::pick_next_live_slot`、`make test-m5`（boot/tdm/test-run）、`murus-archive/design/m5-tdm-report.md`。**失效后果**：超配预算或 vCPU 绑定错误会被验证器/测试拒绝；真板性能不受此假设保证。
+**为什么成立**：M1 验证器保证 TDM 槽位合法、安全 vCPU 不在表中；M5 调度器按槽位选择 vCPU 并验证 vCPU1 经 PSCI CPU_ON 上线。**证据**：`m5.toml`、`config::validate`、`Scheduler::pick_next_live_slot`、`make test-m5`（boot/tdm/test-run）、`murus-archive/design/m5-tdm-report.md`。**失效后果**：超配预算或 vCPU 绑定错误会被验证器/测试拒绝；真板性能不受此假设保证。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 ## AOU-028 QEMU TCG 时间测量仅作指示性数字（M5）
 
 **假设**：Phase 1 的 TDM 实际分配、抖动、退出与注入延迟均在 QEMU TCG（本机 Darwin x86_64、QEMU 11.1.3）测得；TCG 定时器粒度与主机调度使实测值显著大于配置预算。该数字只证明机制可观测与预算装载，不作为硬实时/真板性能结论。
 
-**为什么成立**：prompt-phase1 明确 TCG 下只记录实测值；M5 报告标注「占位 guest 测得」并给出环境。**证据**：`murus-archive/design/m5-tdm-report.md`、`tools/test-m5.py tdm`、`tdm_measure` 日志。**失效后果**：若把它作为实时性承诺会误导 Phase 2；Phase 2 必须在真板复测。
+**为什么成立**：prompt-phase1 明确 TCG 下只记录实测值；M5 报告标注「占位 guest 测得」并给出环境。**证据**：`murus-archive/design/m5-tdm-report.md`、`tools/test-m5.py tdm`、`tdm_measure` 日志。**失效后果**：若把它作为实时性承诺会误导 Phase 2；Phase 2 必须在真板复测。（历史记录：Phase 1 时点历史命令；现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 
 ---
 
 ## AOU-029 M5 TDM vCPU 切换的 EL1 FP 上下文 helper（M5）
 
-**假设**：启用 TDM 且同一物理核复用多个 vCPU 时，hypervisor 通过 EL1 helper（`arch/fp.rs` + `fp_helper.bin`）保存/恢复 `q0–q31`、`FPCR`、`FPSR`；helper 以 EL1 权限在映射的 scratch/状态页上执行，EL2 只用 `HVC #5` 处理请求并返回，不包含任何 FP/SIMD 指令。M4 静态独占配置继续直接放行 FP（AOU-019），不启用 helper。`fp-audit` 仍为 0，`tools/test-m5.py` 的 TDM 测试覆盖 vCPU 切换。
+**假设**：启用 TDM 且同一物理核复用多个 vCPU 时，hypervisor 通过 EL1 helper（`arch/fp.rs` + `fp_helper.bin`）保存/恢复 `q0–q31`、`FPCR`、`FPSR`；helper 以 EL1 权限在映射的 scratch/状态页上执行，EL2 只用 `HVC #5` 处理请求并返回，不包含任何 FP/SIMD 指令。判据只看同一 pCPU 是否存在 vCPU 复用（TDM 或 `vcpus>1`），与是否启用 SMMU 无关；静态独占配置继续直接放行 FP（AOU-019），不启用 helper。`fp-audit` 仍为 0，TDM 场景的 FP 状态测试覆盖 vCPU 切换。
 
 **为什么选择**：EL2 禁止 FP 是项目硬门禁；把 FP 保存/恢复下沉到 EL1 helper 能在不引入 EL2 FP 指令的前提下满足 M5 的 vCPU 分时复用，同时保持 M4 的静态 1:1 路径。helper 的代码/状态页由 host 构建期静态链接，不解析 guest 数据。
 
-**证据 ID**：`EVID-M5-FP`（`arch/fp.rs`、`fp_helper.bin`、`fp-audit` 0 命中、`make test-m5` PASS）。
+**证据 ID**：`EVID-M5-FP`（`arch/fp.rs`、`fp_helper.bin`、`fp-audit` 0 命中；现行验证 `make test SCENARIO=qemu-4vm-tdm-smp` 的 `guests/tests/murus-fp-test.c` guest2 双 vCPU FP 状态测试，以及 `qemu-4vm-full`/`qemu-4vm-smmu-pcie` 场景；原 `make test-m5` 为历史命令（Phase 1 时点），现行命令见 `murus/README.md` 与 `scenarios.json`）
 
 ## AOU-030 通用 IPC：静态共享通道与 HVC #4 doorbell（M3）
 
